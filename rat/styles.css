@@ -753,7 +753,7 @@ h2 {
 .sub {
   font-size: 17.5px;
   color: var(--ink2);
-  max-width: 38em;
+  max-width: 100%;
   margin: 0 0 36px;
 }
 
@@ -1118,6 +1118,7 @@ pre .c {
 }
 
 .final-sub {
+  max-width: 38em;
   margin: 0 auto 28px;
 }
 
