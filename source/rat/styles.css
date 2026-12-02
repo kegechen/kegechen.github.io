@@ -392,7 +392,7 @@ nav .links a:hover {
 
 .hero-copy {
   text-align: center;
-  max-width: 760px;
+  max-width: 920px;
   margin: 0 auto 44px;
 }
 
@@ -424,7 +424,8 @@ nav .links a:hover {
   font-size: 18px;
   color: var(--ink2);
   margin: 0 auto 26px;
-  max-width: 36em;
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 .hero p.lede code,
@@ -1118,8 +1119,9 @@ pre .c {
 }
 
 .final-sub {
-  max-width: 38em;
+  max-width: 100%;
   margin: 0 auto 28px;
+  text-wrap: balance;
 }
 
 .final .cta {
