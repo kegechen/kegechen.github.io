@@ -8,66 +8,41 @@
   const I18N = {
     zh: {
       'meta.title': 'Remote Assist Tool：一个协助码，AI Agent 与 SSH 直达任意远端',
-      'nav.channels': '通道',
-      'nav.how': '连接路径',
-      'nav.mcp': 'MCP 接入',
-      'nav.security': '安全模型',
-      'nav.features': '特性',
-      'nav.cli': '上手与自建',
       'nav.download': '下载',
       'common.copy': '复制',
       'common.copied': '已复制',
       'hero.title': '一个协助码，直达任意远端。<span>AI Agent 与 SSH 都能用。</span>',
-      'hero.lede': '无需公网 IP，无需配置 OpenSSH。远端运行 <code>remote</code> 拿到协助码，本地的 Claude Code、Codex、Cursor 或 SSH 就能通过分层加密隧道直接排查日志、执行命令和传输文件。',
-      'hero.ctaDownload': '下载 {version}',
-      'hero.ctaMcp': '接入 AI Agent (MCP)',
+      'hero.lede': '无需公网 IP，无需配置 OpenSSH。远端运行 <code>remote</code> 拿到协助码，本地的 AI Agent 或 SSH 就能通过分层加密隧道直接排查日志、执行命令、传输文件与按需操控桌面。',
+      'install.cf': 'Cloudflare 加速',
       'hero.meta': '开源 MIT 协议 · Linux / macOS / Windows 单文件 · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a>',
       'demo.tabMcp': 'MCP 调试',
       'demo.tabSsh': 'SSH 隧道',
       'demo.tabLan': 'LAN 直连',
+      'demo.pause': '暂停',
+      'demo.resume': '继续',
       'demo.replay': '重播',
-      'agents.label': '支持任意 MCP 客户端与经典 SSH',
       'ch.eyebrow': '两种通道',
       'ch.title': 'AI 远程调试，或经典 SSH，一个工具全包。',
       'ch.sub': '客户端两端用同一个二进制：远端跑 <code>share</code>，本地跑 <code>help</code>。无需在被协助机器上折腾防火墙或安装额外服务端。',
       'ch.c1Title': '标准 MCP 工具通道',
-      'ch.c1Desc': '运行 <code>remote help --mcp-stdio</code> 即成标准 stdio MCP Server，向 Claude Code、Codex 等暴露 12 个远程工具：执行命令、翻日志、正则检索、分块上传下载。',
+      'ch.c1Desc': '运行 <code>remote help --mcp-stdio</code> 即成标准 stdio MCP Server，向 Claude Code、Codex、豆包等暴露 21 个远程工具：执行命令、翻日志、正则检索、分块传输与按需看屏操控。',
       'ch.c2Title': '经典 SSH 隧道',
       'ch.c2Desc': '习惯自己进终端？同一条加密隧道直接把远端 SSH 端口映射到本机回环地址，直接 <code>ssh user@127.0.0.1 -p 2222</code> 登入。',
       'ch.c3Title': '浏览器 WebUI 控制台',
-      'ch.c3Desc': '提供可选的 <code>remote-assist-webui</code>，在后台复用同一套 MCP 工具，不接 AI 也能在浏览器里直接查看进程、浏览文件与运行命令。',
+      'ch.c3Desc': '提供可选的 <code>remote-assist-webui</code>，复用同一套 MCP 工具，不接 AI 也能在浏览器里查看进程、传文件、跑命令，配合 <code>--enable-desktop</code> 还可流畅远程桌面。',
+      'desk.badge': '可选能力 · 默认关闭',
+      'desk.title': '按需开启 <code>--enable-desktop</code>：让 AI 看屏操作 GUI，也支持低延迟远程桌面。',
+      'desk.desc': '默认完全关闭屏幕与键鼠权限；仅在被协助端显式加参数启动时开放 <code>screen_capture</code>、<code>list_windows</code>、<code>focus_window</code> 与 <code>input</code>（支持局部截屏与中文剪贴板输入）。WebUI 桌面流优先走 QUIC DATAGRAM（整帧 AEAD + 自适应 FEC/ABR），每次会话首次看屏与首次操控都会在远端终端醒目提示，随时 <code>Ctrl+C</code> 切断。',
+      'desk.cmdLabel': '被协助端显式开启',
+      'desk.p1': '<b>AI 看屏排障：</b>看报错弹窗、定位窗口并注入点击与输入',
+      'desk.p2': '<b>QUIC 低延迟流：</b>协议 v3 数据报 + RS(32+8) 自适应 FEC，P2P 直连优先',
+      'desk.p3': '<b>知情可控：</b>默认关闭不越权，首次看屏/键鼠操作终端实时告警',
       'how.eyebrow': '连接路径',
       'how.title': '三种连法，按网络自动选最好的。',
       'how.sub': '公网自动选签名节点并尝试 STUN 打洞直连，失败无缝回落中转；局域网用 <code>--standalone</code>，流量不离内网。',
       'how.modeP2p': 'P2P NAT 穿透',
       'how.modeRelay': '公网 / 自建 Relay',
       'how.modeLan': 'LAN --standalone',
-      'mcp.eyebrow': 'MCP 接入',
-      'mcp.title': '配一次 MCP，换机器也不用重启。',
-      'mcp.sub': '采用 Bootstrap 模式：配置里不写协助码、也不写死服务器地址。每次排障直接把协助码发给 AI，换台机器再说新码即可。',
-      'mcp.p1': '<b>自然语言直接连。</b>远端跑 <code>remote share</code> 时已把整段协助信息复制到剪贴板，直接粘贴给 AI 说“连上去”，它会自动调用 <code>connect</code> 完成握手。',
-      'mcp.p2': '<b>不用重启 Agent。</b>协助码过期、网络中断或换一台机器，远端重新生成码后再发给 AI 即可，会话不断、上下文不丢。',
-      'mcp.p3': '<b>交给 AI 自动装。</b>首次配置可直接把仓库里的 <a href="https://github.com/kegechen/remote-assist-tool/blob/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer"><code>MCP_SETUP.md</code></a> 发给你的助手，由它自动下载并注册 <code>remote-debug</code>。',
-      'mcp.toolsTitle': '内置 12 个远程调试工具',
-      'mcp.colTool': '工具名',
-      'mcp.colArgs': '主要参数',
-      'mcp.colDesc': '说明',
-      'tool.connect': '凭协助码动态配对，支持指定自建 Relay 或 LAN 地址',
-      'tool.exec': '直接传 argv 执行（不经过 shell），受黑/白名单护栏保护',
-      'tool.tail': '读取日志文件末尾 N 行，快速定位最新报错',
-      'tool.grep': '远端正则全文检索，默认上限 1000 条匹配',
-      'tool.rw': '分页读取（支持文本/二进制）与小文件写入/追加',
-      'tool.xfer': '512 KiB 分块传输，自动重试与断点续传，适合大日志与 dump',
-      'tool.fs': '列出目录结构、查看文件元信息或按通配符查找路径',
-      'tool.proc': '查看并过滤远端运行中的进程列表',
-      'sec.eyebrow': '安全模型',
-      'sec.title': '安全模型透明，信任边界讲清楚。',
-      'sec.sub': '不做模糊的黑盒承诺。协助码由哪台 Relay 签发，哪台 Relay 就在信任边界内——敏感环境随时可以 30 秒自建私有 Relay。',
-      'sec.s1': '<b>分层加密 + 抗重放。</b>Relay 链路走 TLS，MCP 工具通道额外以协助码派生密钥做 XChaCha20-Poly1305 AEAD，协议 v2 强制 AAD 绑定与抗重放校验。',
-      'sec.s2': '<b>默认不降级。</b>仅在用户显式允许兼容旧版时才放宽协议下限，并打印醒目告警，绝不静默降级安全性。',
-      'sec.s3': '<b>被协助端零监听、实时可见。</b><code>share</code> 只主动发起出站连接；每条远程工具调用都会实时显示在本机终端上，随时 Ctrl+C 切断。',
-      'sec.s4': '<b>防手滑护栏。</b>支持 <code>--deny-exec</code>（默认拦截 rm/shutdown/reboot/mkfs/dd）、<code>--allow-exec</code> 白名单与 <code>--root</code> 目录约束。',
-      'sec.cardTitle': '带护栏启动 share 示例',
       'feat.eyebrow': '细节打磨',
       'feat.title': '小巧、克制、不打扰。',
       'feat.sub': '为临时排障和日常运维做减法：用完即走，不留后台常驻，不污染系统环境。',
@@ -83,109 +58,54 @@
       'feat.f5Desc': '内置全局与每 IP 连接限流、读写超时防 Slowloris、单消息大小上限与完整审计日志，可直接部署到公网。',
       'feat.f6Title': '全平台零依赖单文件',
       'feat.f6Desc': 'Go 编译，无运行时依赖。提供 Linux、macOS、Windows 的 amd64 与 arm64 预编译二进制，开箱即用。',
-      'cli.eyebrow': '上手与自建',
-      'cli.title': '三步上手，也能 30 秒自建。',
-      'cli.sub': '公共节点开箱即用；如果需要更低延迟或自己掌控信任边界，下载单文件 <code>remote-assist-relay</code> 即可自托管。',
-      'cli.quickTitle': '快速协助（3 步）',
-      'cli.relayTitle': '自建私有 Relay 服务器',
-      'cmp.title': '与类似工具的定位差异',
-      'cmp.colFeature': '特性',
-      'cmp.r1': '核心定位',
-      'cmp.r1v': '<strong>SSH / MCP 远程协助</strong>',
-      'cmp.frp1': '反向代理',
-      'cmp.zt1': '虚拟局域网',
-      'cmp.ng1': '内网穿透',
-      'cmp.r2': '配置复杂度',
-      'cmp.r2v': '<strong>极低（一个协助码）</strong>',
-      'cmp.med': '中等',
-      'cmp.low': '低',
-      'cmp.r3': 'AI 原生集成',
-      'cmp.r3v': '<strong>✓ 标准 MCP（12 工具）</strong>',
-      'cmp.r4': '连接方式',
-      'cmp.r4v': 'Relay / P2P / LAN 直连',
-      'cmp.frp4': '仅 Relay',
-      'cmp.zt4': 'P2P 优先',
-      'cmp.ng4': '仅 Relay',
-      'cmp.r5': '自建服务',
-      'cmp.yes': '✓ 单文件自托管',
-      'cmp.yesSimple': '✓ 支持',
-      'cmp.zt5': '有自托管版',
-      'cmp.ng5': '依赖官方',
-      'cmp.r6': '单次临时协助',
-      'cmp.r6v': '✓ 专为临时设计，自动过期',
-      'cmp.long': '偏长期',
-      'cmp.temp': '✓ 临时',
       'cta.title': '把协助码发给 AI，剩下的交给它。',
-      'cta.desc': '完全开源，MIT 协议，单文件开箱即用。从 GitHub Releases 下载 {version}，或用一行命令安装。',
-      'cta.download': '前往 GitHub Releases ({version})',
-      'cta.mirror': 'Cloudflare（加速下载）',
-      'cta.mcpDoc': '查看 MCP_SETUP.md',
+      'cta.desc': '完全开源，MIT 协议，单文件开箱即用。',
+      'cta.dlGh': '下载 {version}（GitHub）',
+      'cta.dlCf': '下载 {version}（Cloudflare 加速）',
+      'cta.mcpDocGh': '查看 MCP_SETUP.md（GitHub）',
+      'cta.mcpDocCf': '查看 MCP_SETUP.md（Cloudflare 加速）',
       'footer.copy': 'Remote Assist Tool · MIT License · © 2026 kegechen',
       'footer.docs': '中文文档',
+      'footer.mcpCf': 'MCP_SETUP.md (加速)',
       'footer.deploy': '部署指南'
     },
     en: {
       'meta.title': 'Remote Assist Tool: One Assist Code for AI Agents & SSH',
-      'nav.channels': 'Channels',
-      'nav.how': 'Routing',
-      'nav.mcp': 'MCP',
-      'nav.security': 'Security',
-      'nav.features': 'Features',
-      'nav.cli': 'Quick Start',
       'nav.download': 'Download',
       'common.copy': 'Copy',
       'common.copied': 'Copied',
       'hero.title': 'One assist code, any remote host.<span>For both AI agents and SSH.</span>',
-      'hero.lede': 'No public IP, no OpenSSH setup. Run <code>remote</code> on the target machine to get a code—then Claude Code, Codex, Cursor, or SSH connects over a layered encrypted tunnel to inspect logs, run commands, and transfer files.',
-      'hero.ctaDownload': 'Download {version}',
-      'hero.ctaMcp': 'Connect AI Agent (MCP)',
+      'hero.lede': 'No public IP, no OpenSSH setup. Run <code>remote</code> on the target machine to get a code—then your AI agent or SSH connects over a layered encrypted tunnel to inspect logs, run commands, transfer files, and optionally control the desktop.',
+      'install.cf': 'Cloudflare Mirror',
       'hero.meta': 'MIT Open Source · Single binary for Linux / macOS / Windows · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">SHA256SUMS verified</a>',
       'demo.tabMcp': 'MCP Debug',
       'demo.tabSsh': 'SSH Tunnel',
       'demo.tabLan': 'LAN Direct',
+      'demo.pause': 'Pause',
+      'demo.resume': 'Resume',
       'demo.replay': 'Replay',
-      'agents.label': 'Works with any MCP client and classic SSH',
       'ch.eyebrow': 'Two Channels',
       'ch.title': 'AI remote debugging or classic SSH—in one binary.',
       'ch.sub': 'Both sides use the exact same binary: <code>share</code> on the remote host, <code>help</code> locally. Zero firewall changes or extra daemons.',
       'ch.c1Title': 'Standard MCP Tool Channel',
-      'ch.c1Desc': '<code>remote help --mcp-stdio</code> exposes 12 remote tools over standard stdio MCP to Claude Code, Codex, or Cursor: exec, log tailing, regex grep, and resumable file transfer.',
+      'ch.c1Desc': '<code>remote help --mcp-stdio</code> exposes 21 remote tools over standard stdio MCP to Claude Code, Codex, or Doubao: exec, log tailing, regex grep, resumable transfers, and opt-in screen control.',
       'ch.c2Title': 'Classic SSH Tunnel',
       'ch.c2Desc': 'Prefer your own terminal? The same encrypted tunnel forwards the remote SSH port to localhost so you can run <code>ssh user@127.0.0.1 -p 2222</code> directly.',
       'ch.c3Title': 'Browser WebUI Console',
-      'ch.c3Desc': 'Optional <code>remote-assist-webui</code> wraps the same MCP tools in a local browser UI—inspect processes, browse files, and run commands without an AI agent.',
+      'ch.c3Desc': 'Optional <code>remote-assist-webui</code> wraps the same MCP tools in a local browser UI—inspect processes, transfer files, run commands, and stream remote desktops with <code>--enable-desktop</code>.',
+      'desk.badge': 'Opt-in · Off by Default',
+      'desk.title': 'Add <code>--enable-desktop</code> for AI screen control &amp; low-latency remote desktop.',
+      'desk.desc': 'Screen viewing and mouse/keyboard injection stay strictly off unless explicitly enabled on the target host. Unlocks <code>screen_capture</code>, <code>list_windows</code>, <code>focus_window</code>, and <code>input</code> (with region cropping &amp; clipboard text paste). WebUI streams over protocol v3 QUIC DATAGRAMs (AEAD + adaptive FEC/ABR), and the remote terminal prints a clear alert on first view or input—press <code>Ctrl+C</code> anytime to sever.',
+      'desk.cmdLabel': 'Enable explicitly on target',
+      'desk.p1': '<b>AI GUI Debugging:</b> Inspect error dialogs, focus windows, and click or type directly',
+      'desk.p2': '<b>QUIC Datagram Stream:</b> Protocol v3 + RS(32+8) adaptive FEC, P2P direct preferred',
+      'desk.p3': '<b>Explicit &amp; Visible:</b> Off by default, with live terminal alerts on first screen view or input',
       'how.eyebrow': 'Connection Path',
       'how.title': 'Three ways to connect, picked automatically.',
       'how.sub': 'Auto mode picks a signed relay node and attempts STUN P2P hole punching with seamless fallback; LAN <code>--standalone</code> keeps all traffic strictly local.',
       'how.modeP2p': 'P2P NAT Traversal',
       'how.modeRelay': 'Public / Self-Host Relay',
       'how.modeLan': 'LAN --standalone',
-      'mcp.eyebrow': 'MCP Integration',
-      'mcp.title': 'Configure MCP once. Switch hosts without restarting.',
-      'mcp.sub': 'Bootstrap mode keeps codes and server addresses out of your config. Just paste the assist code into your AI chat whenever you need to connect.',
-      'mcp.p1': '<b>Connect in natural language.</b> <code>remote share</code> copies the full assist block to your clipboard—paste it to your AI and it calls <code>connect</code> automatically.',
-      'mcp.p2': '<b>Zero agent restarts.</b> When a code expires or you switch to another machine, simply paste the new code in the same conversation.',
-      'mcp.p3': '<b>Let your AI install it.</b> Hand <a href="https://github.com/kegechen/remote-assist-tool/blob/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer"><code>MCP_SETUP.md</code></a> to your assistant and it will download <code>remote</code> and register <code>remote-debug</code> for you.',
-      'mcp.toolsTitle': '12 Built-in Remote MCP Tools',
-      'mcp.colTool': 'Tool',
-      'mcp.colArgs': 'Key Arguments',
-      'mcp.colDesc': 'Description',
-      'tool.connect': 'Dynamic pairing by assist code, with optional custom/LAN server',
-      'tool.exec': 'Direct argv execution (no shell), protected by allow/deny guardrails',
-      'tool.tail': 'Read the last N lines of a log file to pinpoint recent errors',
-      'tool.grep': 'Remote regex search with glob filters (up to 1000 matches)',
-      'tool.rw': 'Paginated file read (text/binary) and small file write/append',
-      'tool.xfer': '512 KiB chunked transfer with auto-retry and resume for logs & dumps',
-      'tool.fs': 'List directories, inspect file metadata, or match paths with globs',
-      'tool.proc': 'List and filter running processes on the remote host',
-      'sec.eyebrow': 'Security Model',
-      'sec.title': 'Transparent security. Honest trust boundaries.',
-      'sec.sub': 'No vague promises. Whichever relay issues the assist code is inside your trust boundary—self-host your own relay in 30 seconds for sensitive environments.',
-      'sec.s1': '<b>Layered encryption + anti-replay.</b> TLS on the relay link plus XChaCha20-Poly1305 AEAD derived from the assist code on the MCP channel, with v2 AAD binding.',
-      'sec.s2': '<b>Safe defaults, no silent downgrade.</b> Legacy compatibility requires explicit opt-in and prints prominent warnings—never silently weakened.',
-      'sec.s3': '<b>Outbound-only, live visibility.</b> <code>share</code> opens zero listening ports and prints every remote tool call live to your terminal. Press Ctrl+C anytime to sever.',
-      'sec.s4': '<b>Slip-up guardrails.</b> Built-in <code>--deny-exec</code> (blocks rm/shutdown/reboot/mkfs/dd by default), <code>--allow-exec</code> allowlist, and <code>--root</code> path confinement.',
-      'sec.cardTitle': 'Starting share with guardrails',
       'feat.eyebrow': 'Details',
       'feat.title': 'Small, restrained, out of your way.',
       'feat.sub': 'Built for ephemeral debugging: leave no background daemons behind when the session ends.',
@@ -201,51 +121,27 @@
       'feat.f5Desc': 'Global + per-IP connection rate limits, read/write timeouts against slowloris, message size caps, and complete audit logging.',
       'feat.f6Title': 'Zero-dependency single binary',
       'feat.f6Desc': 'Compiled Go binaries with no runtime dependencies for Linux, macOS, and Windows across amd64 and arm64.',
-      'cli.eyebrow': 'Quick Start & Self-Host',
-      'cli.title': 'Up in 3 steps. Self-hosted in 30 seconds.',
-      'cli.sub': 'Works out of the box with public nodes, or deploy your own <code>remote-assist-relay</code> binary to own the trust boundary.',
-      'cli.quickTitle': 'Quick Assist (3 Steps)',
-      'cli.relayTitle': 'Self-Hosted Private Relay',
-      'cmp.title': 'How it compares',
-      'cmp.colFeature': 'Feature',
-      'cmp.r1': 'Core focus',
-      'cmp.r1v': '<strong>SSH / MCP Remote Assist</strong>',
-      'cmp.frp1': 'Reverse proxy',
-      'cmp.zt1': 'Virtual LAN',
-      'cmp.ng1': 'Ingress tunnel',
-      'cmp.r2': 'Setup effort',
-      'cmp.r2v': '<strong>Minimal (1 code)</strong>',
-      'cmp.med': 'Medium',
-      'cmp.low': 'Low',
-      'cmp.r3': 'Native AI / MCP',
-      'cmp.r3v': '<strong>✓ Standard MCP (12 tools)</strong>',
-      'cmp.r4': 'Transport',
-      'cmp.r4v': 'Relay / P2P / LAN Direct',
-      'cmp.frp4': 'Relay only',
-      'cmp.zt4': 'P2P first',
-      'cmp.ng4': 'Relay only',
-      'cmp.r5': 'Self-hosting',
-      'cmp.yes': '✓ Single binary',
-      'cmp.yesSimple': '✓ Supported',
-      'cmp.zt5': 'Self-host fork',
-      'cmp.ng5': 'Hosted only',
-      'cmp.r6': 'Ephemeral design',
-      'cmp.r6v': '✓ Auto-expiring sessions',
-      'cmp.long': 'Long-lived',
-      'cmp.temp': '✓ Ephemeral',
       'cta.title': 'Send the code to your AI. Let it debug.',
-      'cta.desc': '100% open source under MIT, single binary out of the box. Grab {version} from GitHub Releases or install in one line.',
-      'cta.download': 'GitHub Releases ({version})',
-      'cta.mirror': 'Cloudflare (Fast Mirror)',
-      'cta.mcpDoc': 'Read MCP_SETUP.md',
+      'cta.desc': '100% open source under MIT, single binary out of the box.',
+      'cta.dlGh': 'Download {version} (GitHub)',
+      'cta.dlCf': 'Download {version} (Cloudflare)',
+      'cta.mcpDocGh': 'MCP_SETUP.md (GitHub)',
+      'cta.mcpDocCf': 'MCP_SETUP.md (Cloudflare)',
       'footer.copy': 'Remote Assist Tool · MIT License · © 2026 kegechen',
       'footer.docs': 'Chinese Docs',
+      'footer.mcpCf': 'MCP_SETUP.md (CF)',
       'footer.deploy': 'Deployment Guide'
     }
   };
 
+  const VERSION_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+  const MCP_DOC_URLS = {
+    cf: 'https://gh.ifly.qzz.io/remote-assist-tool/master/MCP_SETUP.md',
+    github: 'https://raw.githubusercontent.com/kegechen/remote-assist-tool/master/MCP_SETUP.md'
+  };
+
   let currentLang = 'zh';
-  let latestVersion = 'v1.4.1';
+  let latestVersion = 'v2.0.3';
   try {
     const saved = localStorage.getItem('rat_lang');
     if (saved === 'en' || saved === 'zh') currentLang = saved;
@@ -253,6 +149,16 @@
 
   function formatCopy(str) {
     return str.includes('{version}') ? str.replaceAll('{version}', latestVersion) : str;
+  }
+
+  function applyVersionText() {
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] && dict[key].includes('{version}')) {
+        el.textContent = formatCopy(dict[key]);
+      }
+    });
   }
 
   function applyI18n(lang) {
@@ -264,7 +170,7 @@
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) el.innerHTML = formatCopy(dict[key]);
+      if (dict[key] !== undefined) el.textContent = formatCopy(dict[key]);
     });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const key = el.getAttribute('data-i18n-html');
@@ -273,6 +179,11 @@
 
     const langBtn = document.getElementById('langToggle');
     if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+
+    const brandEl = document.getElementById('ratBrand');
+    if (brandEl) brandEl.title = lang === 'zh' ? '点击触发猫鼠彩蛋' : 'Click for Cat & Mouse Easter Egg';
+    const replayEl = document.getElementById('replayDemo');
+    if (replayEl) replayEl.title = lang === 'zh' ? '重播' : 'Replay';
 
     updateThemeTooltip();
     updateArchMode(currentArchMode);
@@ -284,10 +195,15 @@
     const CACHE_KEY = 'rat_latest_release';
     try {
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && cached.tag && Date.now() - cached.ts < 10 * 60 * 1000) {
+      if (
+        cached &&
+        typeof cached.tag === 'string' &&
+        VERSION_RE.test(cached.tag) &&
+        Date.now() - cached.ts < 10 * 60 * 1000
+      ) {
         if (cached.tag !== latestVersion) {
           latestVersion = cached.tag;
-          applyI18n(currentLang);
+          applyVersionText();
         }
         return;
       }
@@ -303,12 +219,12 @@
       clearTimeout(timer);
       if (!res.ok) return;
       const data = await res.json();
-      if (typeof data.tag_name === 'string' && /^v\d+\.\d+\.\d+/.test(data.tag_name)) {
+      if (typeof data.tag_name === 'string' && VERSION_RE.test(data.tag_name)) {
         latestVersion = data.tag_name;
         try {
           sessionStorage.setItem(CACHE_KEY, JSON.stringify({ tag: latestVersion, ts: Date.now() }));
         } catch {}
-        applyI18n(currentLang);
+        applyVersionText();
       }
     } catch {
       // Offline or rate-limited: silently keep fallback version
@@ -368,115 +284,362 @@
     });
   });
 
-  // --- MCP Config Tabs ---
-  const MCP_CONFIGS = {
-    claude: `claude mcp add --transport stdio --scope user remote-debug -- remote help --mcp-stdio`,
-    codex: `codex mcp add remote-debug -- remote help --mcp-stdio\n\n# ~/.codex/config.toml\n[mcp_servers.remote-debug]\ncommand = "remote"\nargs = ["help", "--mcp-stdio"]`,
-    json: `{\n  "mcpServers": {\n    "remote-debug": {\n      "command": "remote",\n      "args": ["help", "--mcp-stdio"]\n    }\n  }\n}`
+  // --- Install Script Mirror Toggle (GitHub / Cloudflare) ---
+  const INSTALL_URLS = {
+    github: 'https://raw.githubusercontent.com/kegechen/remote-assist-tool/master/install.sh',
+    cf: 'https://gh.ifly.qzz.io/remote-assist-tool/master/install.sh'
   };
+  let currentInstallSrc = 'github';
 
-  document.querySelectorAll('[data-config]').forEach((tab) => {
+  function getInstallCmd() {
+    return `curl -fsSL ${INSTALL_URLS[currentInstallSrc]} | sh`;
+  }
+
+  document.querySelectorAll('[data-install-src]').forEach((tab) => {
     tab.addEventListener('click', () => {
-      tab.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById('mcpConfigCode').textContent = MCP_CONFIGS[tab.getAttribute('data-config')];
+      const src = tab.getAttribute('data-install-src');
+      if (!INSTALL_URLS[src]) return;
+      currentInstallSrc = src;
+      tab.parentElement.querySelectorAll('.seg-btn').forEach((b) => {
+        const active = b === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const cmdEl = document.getElementById('installCmd');
+      if (cmdEl) cmdEl.textContent = getInstallCmd();
+      runDemo(currentDemo);
     });
   });
 
-  // --- Interactive Hero Terminal Demo ---
+  // --- Interactive Hero Terminal Demo (Download -> Share -> Auto MCP Setup -> Debug) ---
+  const DEMO_OS = {
+    win: {
+      file: 'remote-assist-cli-windows-amd64.exe',
+      host: 'WIN11-DEV-04',
+      code: 'W7M2-9X4P-Q8RN',
+      logPath: 'C:\\\\app\\\\logs\\\\worker.log',
+      logDisplay: 'C:\\app\\logs\\worker.log',
+      latency: '11ms'
+    },
+    mac: {
+      file: 'remote-assist-cli-darwin-arm64',
+      host: 'MacBook-Pro.local',
+      code: 'M4K8-3P9W-R2TN',
+      logPath: '~/Library/Logs/app/worker.log',
+      logDisplay: '~/Library/Logs/app/worker.log',
+      latency: '9ms'
+    },
+    linux: {
+      file: 'remote-assist-cli-linux-amd64',
+      host: 'prod-worker-02',
+      code: 'K7M2-9X4P-Q8RN',
+      logPath: '/var/log/app/worker.log',
+      logDisplay: '/var/log/app/worker.log',
+      latency: '12ms'
+    }
+  };
+
+  function getRemoteSetupSteps(osKey, lang, extraFlag) {
+    const zh = lang === 'zh';
+    const osCfg = DEMO_OS[osKey] || DEMO_OS.win;
+    const dlUrl = currentInstallSrc === 'cf'
+      ? 'https://gh.ifly.qzz.io/remote-assist-tool/download/latest'
+      : 'https://github.com/kegechen/remote-assist-tool/releases/latest';
+    const flagSuffix = extraFlag ? ` ${extraFlag}` : '';
+
+    if (osKey === 'win') {
+      return [
+        {
+          side: 'left',
+          delay: 900,
+          html: `<div class="t-box"><span class="t-muted">${zh ? '浏览器下载' : 'Browser'}:</span> <span class="t-url">${dlUrl}</span><br><span class="t-accent">↓</span> ${osCfg.file} <span class="t-accent">100%</span></div>`
+        },
+        {
+          side: 'left',
+          delay: 1050,
+          html: `<span class="t-muted">PS&gt;</span> <span class="t-strong">.\\${osCfg.file}${flagSuffix}</span> <span class="t-muted">(${zh ? '双击默认 share' : 'double-click = share'})</span>`
+        }
+      ];
+    }
+    const installLine = extraFlag
+      ? `${getInstallCmd()} -s -- share${flagSuffix}`
+      : getInstallCmd();
+    return [
+      {
+        side: 'left',
+        delay: 950,
+        html: `<span class="t-muted">$</span> <span class="t-strong">${installLine}</span>`
+      },
+      {
+        side: 'left',
+        delay: 1050,
+        html: `<span class="t-accent">✓</span> ${osCfg.file} · SHA256SUMS OK → <span class="t-strong">remote share${flagSuffix}</span>`
+      }
+    ];
+  }
+
   function getScenarios(lang) {
     const zh = lang === 'zh';
+    const osCfg = DEMO_OS[currentDemoOs] || DEMO_OS.win;
+    const mcpDocUrl = MCP_DOC_URLS[currentInstallSrc];
+
     return {
       mcp: {
-        leftHost: 'prod-worker-02 · linux/arm64',
-        rightTag: 'LOCAL · MCP Agent',
-        rightHost: 'Claude Code',
-        bridge: 'TLS + XChaCha20-Poly1305 · P2P',
+        rightTag: 'LOCAL · AI Agent (MCP)',
+        rightHost: zh ? '任意 MCP Agent · 自动配置' : 'Any MCP Agent · Auto Setup',
         steps: [
-          { side: 'left', html: '<span class="t-muted">$</span> <span class="t-strong">remote share --root /var/log/app</span>' },
-          { side: 'left', html: `${zh ? '协助码' : 'Code'}: <span class="t-pill">K7M2-9X4P-Q8RN</span> <span class="t-muted">(${zh ? '30m 有效 · 已复制' : 'TTL 30m · copied'})</span>` },
-          { side: 'right', html: `<span class="t-strong">${zh ? '用户:' : 'User:'}</span> ${zh ? '协助码 K7M2-9X4P-Q8RN，帮我查一下 OOM 报错' : 'Code K7M2-9X4P-Q8RN, check OOM logs'}` },
-          { side: 'right', html: '<span class="t-accent">▶ connect</span>({ code: "K7M2-9X4P-Q8RN" })' },
-          { side: 'left', html: '<span class="t-accent">✓</span> ToolHello v2 · P2P UDP direct (11ms)' },
-          { side: 'right', html: '<span class="t-accent">▶ tail_log</span>({ path: "/var/log/app/worker.log", lines: 80 })' },
-          { side: 'left', html: '<span class="t-muted">[audit]</span> tail_log /var/log/app/worker.log → 200 OK' },
-          { side: 'right', html: `<span class="t-strong">AI:</span> ${zh ? '已定位：worker PID 4812 在 10:42 触发缓存未释放。' : 'Found: worker PID 4812 leaked cache at 10:42.'}` }
+          ...getRemoteSetupSteps(currentDemoOs, lang, ''),
+          {
+            side: 'left',
+            delay: 1350,
+            html: `<div class="t-box t-box-accent">${zh ? '协助码' : 'Code'}: <span class="t-pill">${osCfg.code}</span> <span class="t-muted">(${zh ? '30m 有效 · 已复制' : 'TTL 30m · copied'})</span><br><span class="t-muted">${zh ? '本机标识' : 'Host'}: ${osCfg.host} · ${zh ? '仅出站连接' : 'outbound-only'}</span></div>`
+          },
+          {
+            side: 'right',
+            delay: 1650,
+            html: `<div class="t-box"><span class="t-strong">${zh ? '用户:' : 'User:'}</span> ${zh
+              ? `协助码 <span class="t-pill">${osCfg.code}</span>，帮我查一下报错。若尚未配置 remote-debug MCP，请先参考：<span class="t-url">${mcpDocUrl}</span>，按说明自动下载安装 remote 并配置 MCP，然后再连接。`
+              : `Code <span class="t-pill">${osCfg.code}</span>, check the errors. If remote-debug MCP is not configured yet, follow <span class="t-url">${mcpDocUrl}</span> to auto-install remote, configure MCP, and then connect.`}</div>`
+          },
+          {
+            side: 'right',
+            delay: 1350,
+            html: `<span class="t-accent">▶</span> ${zh ? '读取 MCP_SETUP.md → 自动安装 remote 并注册' : 'Reading MCP_SETUP.md → installing remote & registering'} <span class="t-strong">remote-debug</span> MCP <span class="t-accent">✓</span>`
+          },
+          {
+            side: 'right',
+            delay: 1100,
+            html: `<span class="t-accent">▶ connect</span>({ code: "${osCfg.code}" })`
+          },
+          {
+            side: 'left',
+            delay: 950,
+            html: `<span class="t-accent">✓</span> ToolHello v2 · P2P UDP direct (${osCfg.latency})`
+          },
+          {
+            side: 'right',
+            delay: 1100,
+            html: `<span class="t-accent">▶ tail_log</span>({ path: "${osCfg.logPath}", lines: 80 })`
+          },
+          {
+            side: 'left',
+            delay: 950,
+            html: `<span class="t-muted">[audit]</span> tail_log ${osCfg.logDisplay} → <span class="t-accent">200 OK</span>`
+          },
+          {
+            side: 'right',
+            delay: 1200,
+            html: `<span class="t-strong">AI:</span> ${zh ? '已定位：worker PID 4812 在 10:42 触发缓存未释放，需要我直接帮你重启吗？' : 'Found: worker PID 4812 leaked cache at 10:42. Want me to restart it?'}`
+          }
         ]
       },
       ssh: {
-        leftHost: 'edge-box-07 (Ubuntu 24.04)',
         rightTag: 'LOCAL · SSH Client',
-        rightHost: 'macOS Terminal',
-        bridge: 'TLS 1.3 · P2P Direct',
+        rightHost: 'Local Terminal',
         steps: [
-          { side: 'left', html: '<span class="t-muted">$</span> <span class="t-strong">remote share --ssh-port 22</span>' },
-          { side: 'left', html: `${zh ? '协助码' : 'Code'}: <span class="t-pill">M4N8-2V6T-R3WJ</span> <span class="t-muted">(SSH ready)</span>` },
-          { side: 'right', html: '<span class="t-muted">$</span> <span class="t-strong">remote help --code M4N8-2V6T-R3WJ</span>' },
-          { side: 'left', html: '<span class="t-accent">✓</span> peer joined · P2P UDP tunnel active' },
-          { side: 'right', html: '<span class="t-accent">✓</span> forwarding <span class="t-strong">127.0.0.1:2222</span> → edge-box-07:22' },
-          { side: 'right', html: '<span class="t-muted">$</span> <span class="t-strong">ssh ops@127.0.0.1 -p 2222</span>' },
-          { side: 'left', html: '<span class="t-muted">[audit]</span> ssh stream opened (127.0.0.1:22)' },
-          { side: 'right', html: '<span class="t-muted">ops@edge-box-07:~$</span> uptime → load average: 0.14, 0.18, 0.15' }
+          ...getRemoteSetupSteps(currentDemoOs, lang, '--ssh-port 22'),
+          {
+            side: 'left',
+            delay: 1100,
+            html: `${zh ? '协助码' : 'Code'}: <span class="t-pill">${osCfg.code}</span> <span class="t-muted">(SSH ready · ${osCfg.host})</span>`
+          },
+          {
+            side: 'right',
+            delay: 1000,
+            html: `<span class="t-muted">$</span> <span class="t-strong">remote help --code ${osCfg.code} --legacy-ssh</span>`
+          },
+          {
+            side: 'left',
+            delay: 900,
+            html: `<span class="t-accent">✓</span> peer joined · P2P UDP tunnel active (${osCfg.latency})`
+          },
+          {
+            side: 'right',
+            delay: 950,
+            html: `<span class="t-accent">✓</span> forwarding <span class="t-strong">127.0.0.1:2222</span> → ${osCfg.host}:22`
+          },
+          {
+            side: 'right',
+            delay: 950,
+            html: '<span class="t-muted">$</span> <span class="t-strong">ssh ops@127.0.0.1 -p 2222</span>'
+          },
+          {
+            side: 'left',
+            delay: 850,
+            html: '<span class="t-muted">[audit]</span> ssh stream opened (127.0.0.1:22)'
+          },
+          {
+            side: 'right',
+            delay: 900,
+            html: `<span class="t-muted">ops@${osCfg.host}:~$</span> uptime → load average: 0.14, 0.18, 0.15`
+          }
         ]
       },
       lan: {
-        leftHost: '192.168.1.23 (Windows 11)',
         rightTag: 'LOCAL · AI Agent (LAN)',
         rightHost: zh ? '局域网零外部依赖' : 'Same LAN · Zero Relay',
-        bridge: 'In-Process TLS · LAN Direct',
         steps: [
-          { side: 'left', html: '<span class="t-muted">&gt;</span> <span class="t-strong">remote share --standalone</span>' },
-          { side: 'left', html: 'TLS listening: <span class="t-strong">192.168.1.23:8443</span>' },
-          { side: 'left', html: `${zh ? '协助码' : 'Code'}: <span class="t-pill">P9Q3-7K2L-X5HM</span>` },
-          { side: 'right', html: '<span class="t-accent">▶ connect</span>({ code: "P9Q3-7K2L-X5HM", server: "192.168.1.23:8443" })' },
-          { side: 'left', html: '<span class="t-accent">✓</span> LAN peer verified (TOFU cert pinned)' },
-          { side: 'right', html: '<span class="t-accent">▶ download_file</span>({ remote_path: "C:\\\\dumps\\\\app.dmp" })' },
-          { side: 'left', html: '<span class="t-muted">[audit]</span> download_file 48.2 MiB (512 KiB chunks)' },
-          { side: 'right', html: `<span class="t-accent">✓</span> ${zh ? '0.9s 下载完成（局域网直传）' : 'Downloaded in 0.9s over LAN'}` }
+          ...getRemoteSetupSteps(currentDemoOs, lang, '--standalone'),
+          {
+            side: 'left',
+            delay: 1000,
+            html: `TLS listening: <span class="t-strong">192.168.1.23:8443</span> · ${zh ? '协助码' : 'Code'}: <span class="t-pill">${osCfg.code}</span>`
+          },
+          {
+            side: 'right',
+            delay: 1050,
+            html: `<span class="t-accent">▶ connect</span>({ code: "${osCfg.code}", server: "192.168.1.23:8443" })`
+          },
+          {
+            side: 'left',
+            delay: 950,
+            html: '<span class="t-accent">✓</span> LAN peer verified (TOFU cert pinned)'
+          },
+          {
+            side: 'right',
+            delay: 1000,
+            html: '<span class="t-accent">▶ download_file</span>({ remote_path: "dumps/app.dmp" })'
+          },
+          {
+            side: 'left',
+            delay: 950,
+            html: '<span class="t-muted">[audit]</span> download_file 48.2 MiB (512 KiB chunks)'
+          },
+          {
+            side: 'right',
+            delay: 950,
+            html: `<span class="t-accent">✓</span> ${zh ? '0.9s 下载完成（局域网直传）' : 'Downloaded in 0.9s over LAN'}`
+          }
         ]
       }
     };
   }
 
   let currentDemo = 'mcp';
-  let demoTimers = [];
+  let currentDemoOs = 'win';
+  let demoTimer = null;
+  let demoStepIdx = 0;
+  let demoStepsCache = [];
+  let demoPlaying = true;
+
+  function updateDemoToggleBtn() {
+    const btn = document.getElementById('toggleDemo');
+    if (!btn) return;
+    btn.classList.toggle('playing', demoPlaying);
+    const span = btn.querySelector('span');
+    if (span) {
+      span.textContent = I18N[currentLang][demoPlaying ? 'demo.pause' : 'demo.resume'];
+    }
+  }
+
+  function scheduleDemoStep() {
+    clearTimeout(demoTimer);
+    if (!demoPlaying) return;
+    const leftEl = document.getElementById('demoLeft');
+    const rightEl = document.getElementById('demoRight');
+    if (!leftEl || !rightEl) return;
+
+    if (demoStepIdx >= demoStepsCache.length) {
+      demoTimer = setTimeout(() => {
+        if (demoPlaying) runDemo(currentDemo);
+      }, 3600);
+      return;
+    }
+
+    const step = demoStepsCache[demoStepIdx];
+    const delay = demoStepIdx === 0 ? 180 : (step.delay || 900);
+    demoTimer = setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 't-line';
+      div.innerHTML = step.html;
+      (step.side === 'left' ? leftEl : rightEl).appendChild(div);
+      demoStepIdx++;
+      scheduleDemoStep();
+    }, delay);
+  }
 
   function runDemo(mode) {
     currentDemo = mode;
-    demoTimers.forEach(clearTimeout);
-    demoTimers = [];
+    clearTimeout(demoTimer);
+
+    const termCard = document.getElementById('termCard');
+    if (termCard) termCard.dataset.os = currentDemoOs;
 
     const sc = getScenarios(currentLang)[mode];
     const leftEl = document.getElementById('demoLeft');
     const rightEl = document.getElementById('demoRight');
+    if (!leftEl || !rightEl) return;
     leftEl.innerHTML = '';
     rightEl.innerHTML = '';
 
-    document.getElementById('demoLeftHost').textContent = sc.leftHost;
+    const leftHostEl = document.getElementById('demoLeftHost');
+    if (leftHostEl) leftHostEl.textContent = (DEMO_OS[currentDemoOs] || DEMO_OS.win).host;
     document.getElementById('demoRightTag').textContent = sc.rightTag;
     document.getElementById('demoRightHost').textContent = sc.rightHost;
-    document.getElementById('demoBridgeText').textContent = sc.bridge;
 
-    sc.steps.forEach((step, idx) => {
-      const t = setTimeout(() => {
+    demoStepsCache = sc.steps;
+    demoStepIdx = 0;
+    updateDemoToggleBtn();
+
+    if (demoPlaying) {
+      scheduleDemoStep();
+    } else {
+      sc.steps.forEach((step) => {
         const div = document.createElement('div');
         div.className = 't-line';
         div.innerHTML = step.html;
         (step.side === 'left' ? leftEl : rightEl).appendChild(div);
-      }, idx * 240);
-      demoTimers.push(t);
-    });
+      });
+      demoStepIdx = sc.steps.length;
+    }
   }
 
   document.querySelectorAll('[data-demo]').forEach((tab) => {
     tab.addEventListener('click', () => {
-      tab.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
-      tab.classList.add('active');
+      tab.parentElement.querySelectorAll('.seg-btn').forEach((b) => {
+        const active = b === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      demoPlaying = true;
       runDemo(tab.getAttribute('data-demo'));
     });
   });
 
-  document.getElementById('replayDemo').addEventListener('click', () => runDemo(currentDemo));
+  document.querySelectorAll('[data-demo-os]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      currentDemoOs = tab.getAttribute('data-demo-os');
+      tab.parentElement.querySelectorAll('.seg-btn').forEach((b) => {
+        const active = b === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      demoPlaying = true;
+      runDemo(currentDemo);
+    });
+  });
+
+  const toggleDemoBtn = document.getElementById('toggleDemo');
+  if (toggleDemoBtn) {
+    toggleDemoBtn.addEventListener('click', () => {
+      demoPlaying = !demoPlaying;
+      updateDemoToggleBtn();
+      if (demoPlaying) {
+        if (demoStepIdx >= demoStepsCache.length) {
+          runDemo(currentDemo);
+        } else {
+          scheduleDemoStep();
+        }
+      } else {
+        clearTimeout(demoTimer);
+      }
+    });
+  }
+
+  document.getElementById('replayDemo').addEventListener('click', () => {
+    demoPlaying = true;
+    runDemo(currentDemo);
+  });
 
   // --- Interactive Architecture Diagram ---
   const ARCH_MODES = {
@@ -562,16 +725,16 @@
     if (rPaths) rPaths.style.opacity = cfg.relayPathsOpacity;
     if (pL) {
       pL.style.strokeWidth = cfg.relayStroke;
-      pL.style.stroke = cfg.relayActive ? 'var(--ink)' : 'var(--ink3)';
+      pL.style.stroke = cfg.relayActive ? 'var(--accent)' : 'var(--ink3)';
     }
     if (pR) {
       pR.style.strokeWidth = cfg.relayStroke;
-      pR.style.stroke = cfg.relayActive ? 'var(--ink)' : 'var(--ink3)';
+      pR.style.stroke = cfg.relayActive ? 'var(--accent)' : 'var(--ink3)';
     }
     if (dGroup) dGroup.style.opacity = cfg.directOpacity;
     if (pD) {
       pD.style.strokeWidth = cfg.directStroke;
-      pD.style.stroke = cfg.directActive ? 'var(--ink)' : 'var(--ink3)';
+      pD.style.stroke = cfg.directActive ? 'var(--accent)' : 'var(--ink3)';
     }
 
     setPillActive(rBadge, cfg.relayActive);
@@ -587,8 +750,11 @@
 
   document.querySelectorAll('[data-arch]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+      btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
       updateArchMode(btn.getAttribute('data-arch'));
     });
   });
@@ -944,9 +1110,29 @@
     }
   }
 
+  // --- Subtle Apple-Style Scroll Reveal ---
+  function initScrollReveal() {
+    const els = document.querySelectorAll('.reveal');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    els.forEach((el) => io.observe(el));
+  }
+
   // --- Initialize ---
   applyI18n(currentLang);
   fetchLatestRelease();
   startTunnelRat();
   initCatAndMouse();
+  initScrollReveal();
 })();

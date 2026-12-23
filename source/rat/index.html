@@ -6,7 +6,7 @@
   <title data-i18n="meta.title">Remote Assist Tool：一个协助码，AI Agent 与 SSH 直达任意远端</title>
   <meta name="description" content="开源命令行远程协助工具：通过 Relay、P2P 或 LAN 直连建立加密隧道，原生支持标准 MCP Server 让 Claude Code、Codex、Cursor 等 AI Agent 直接远程调试，也支持经典 SSH 隧道。" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fafafa" />
+  <meta name="theme-color" content="#ffffff" />
   <script>
     (() => {
       let mode = 'system';
@@ -16,7 +16,7 @@
         const resolved = mode === 'system' ? (mq.matches ? 'dark' : 'light') : mode;
         document.documentElement.dataset.theme = resolved;
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = resolved === 'dark' ? '#0b0b0c' : '#fafafa';
+        if (meta) meta.content = resolved === 'dark' ? '#000000' : '#ffffff';
         document.querySelectorAll('.theme-btn').forEach((b) => { b.dataset.mode = mode; });
       };
       mq.addEventListener('change', () => { if (mode === 'system') apply(); });
@@ -37,23 +37,18 @@
       <a class="brand" href="#" id="ratBrand" title="点击触发猫鼠彩蛋">
         <span class="rat-logo" id="ratLogo" data-mood="curious" aria-hidden="true">
           <svg viewBox="0 0 36 32" fill="none">
-            <!-- Big round ears (Octocat-style monochrome cutout) -->
             <circle cx="10" cy="10" r="5.6" fill="currentColor"/>
             <circle cx="10.4" cy="10.2" r="2.6" fill="var(--bg)"/>
             <circle cx="24" cy="10" r="5.6" fill="currentColor"/>
             <circle cx="23.6" cy="10.2" r="2.6" fill="var(--bg)"/>
-            <!-- Chubby round head/body -->
             <ellipse cx="17" cy="19" rx="9.2" ry="7.8" fill="currentColor"/>
-            <!-- Slender curly tail -->
             <path class="rat-tail" d="M25.2 23.6 C 30.2 23.8, 33 19.6, 30.8 17 C 29.4 15.4, 27.6 16.9, 28.8 18.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <!-- Curious face (default) -->
             <g class="face-curious">
               <circle cx="13.8" cy="17.8" r="1.45" fill="var(--bg)"/>
               <circle cx="20.2" cy="17.8" r="1.45" fill="var(--bg)"/>
               <ellipse cx="17" cy="21" rx="1.65" ry="1.15" fill="var(--bg)"/>
               <path d="M10.5 20.6 L6.8 19.8 M10.5 22 L7 22.6 M23.5 20.6 L27.2 19.8 M23.5 22 L27 22.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
             </g>
-            <!-- Panicked face (when GitHub Octocat is hovered!) -->
             <g class="face-panic">
               <circle cx="13.8" cy="17.5" r="2.1" fill="var(--bg)"/>
               <circle cx="14.3" cy="17.5" r="0.75" fill="currentColor"/>
@@ -62,7 +57,6 @@
               <circle cx="17" cy="21.6" r="1.35" fill="var(--bg)"/>
               <path class="sweat-drop" d="M27.8 9.2 C 27.8 9.2, 29.6 11.4, 29.6 12.6 A 1.8 1.8 0 1 1 26 12.6 C 26 11.4, 27.8 9.2, 27.8 9.2 Z" fill="var(--accent)"/>
             </g>
-            <!-- Peeking face (hiding behind burrow rim) -->
             <g class="face-peek">
               <circle cx="13.8" cy="17" r="1.45" fill="var(--bg)"/>
               <circle cx="20.2" cy="17" r="1.45" fill="var(--bg)"/>
@@ -75,13 +69,6 @@
         </span>
         <span>Remote Assist Tool</span>
       </a>
-
-      <div class="links">
-        <a href="#channels" data-i18n="nav.channels">通道</a>
-        <a href="#how" data-i18n="nav.how">连接路径</a>
-        <a href="#mcp" data-i18n="nav.mcp">MCP 接入</a>
-        <a href="#features" data-i18n="nav.features">特性</a>
-      </div>
 
       <div class="nav-tools">
         <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
@@ -128,7 +115,6 @@
             <circle cx="5.2" cy="0.6" r="1.5" fill="var(--bg)"/>
             <circle cx="5.6" cy="0.6" r="0.6" fill="currentColor"/>
             <circle cx="8.6" cy="2.2" r="1.1" fill="currentColor"/>
-            <!-- Cheese wedge -->
             <polygon points="9.5,3 17,0 16,6" fill="var(--cheese)"/>
             <circle cx="13.8" cy="2.8" r="0.9" fill="var(--cheese-hole)"/>
           </svg>
@@ -145,327 +131,379 @@
     </div>
   </nav>
 
-  <main class="wrap">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="hero-copy">
-        <h1 data-i18n-html="hero.title">一个协助码，直达任意远端。<span>AI Agent 与 SSH 都能用。</span></h1>
-        <p class="lede" data-i18n="hero.lede">无需公网 IP，无需配置 OpenSSH。远端运行 <code>remote</code> 拿到协助码，本地的 Claude Code、Codex、Cursor 或 SSH 就能通过分层加密隧道直接排查日志、执行命令和传输文件。</p>
+  <main>
+    <!-- Band 1: Hero Stage -->
+    <header class="band band-hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1 data-i18n-html="hero.title">一个协助码，直达任意远端。<span>AI Agent 与 SSH 都能用。</span></h1>
+          <p class="lede" data-i18n-html="hero.lede">无需公网 IP，无需配置 OpenSSH。远端运行 <code>remote</code> 拿到协助码，本地的 AI Agent 或 SSH 就能通过分层加密隧道直接排查日志、执行命令、传输文件与按需操控桌面。</p>
 
-        <div class="install">
-          <code id="installCmd">curl -fsSL https://raw.githubusercontent.com/kegechen/remote-assist-tool/master/install.sh | sh</code>
-          <button class="copy" data-copy-target="installCmd" type="button" data-i18n="common.copy">复制</button>
-        </div>
-
-        <div class="cta">
-          <a class="btn" href="#download" data-i18n="hero.ctaDownload">下载 v1.4.1</a>
-          <a class="btn ghost" href="#mcp" data-i18n="hero.ctaMcp">接入 AI Agent (MCP)</a>
-        </div>
-
-        <p class="meta" data-i18n-html="hero.meta">开源 MIT 协议 · Linux / macOS / Windows 单文件 · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a></p>
-      </div>
-
-      <!-- Interactive Live Terminal Card -->
-      <div class="hero-demo">
-        <div class="term-card">
-          <div class="term-bar">
-            <div class="seg" role="tablist">
-              <button class="seg-btn active" data-demo="mcp" type="button" data-i18n="demo.tabMcp">MCP 调试</button>
-              <button class="seg-btn" data-demo="ssh" type="button" data-i18n="demo.tabSsh">SSH 隧道</button>
-              <button class="seg-btn" data-demo="lan" type="button" data-i18n="demo.tabLan">LAN 直连</button>
+          <div class="cta-rows" id="download">
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.dlGh">下载 v2.0.3（GitHub）</a>
+              <a class="btn ghost" href="https://github.com/kegechen/remote-assist-tool/blob/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="cta.mcpDocGh">查看 MCP_SETUP.md（GitHub）</a>
             </div>
-            <span class="term-bridge-pill" id="demoBridgeText">TLS + XChaCha20-Poly1305 · P2P</span>
-            <button class="replay-btn" id="replayDemo" type="button" title="Replay">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span data-i18n="demo.replay">重播</span>
-            </button>
+            <div class="cta-row">
+              <a class="btn btn-cf" href="https://gh.ifly.qzz.io/remote-assist-tool/download/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.dlCf">下载 v2.0.3（Cloudflare 加速）</a>
+              <a class="btn ghost" href="https://gh.ifly.qzz.io/remote-assist-tool/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="cta.mcpDocCf">查看 MCP_SETUP.md（Cloudflare 加速）</a>
+            </div>
           </div>
 
-          <div class="term-split">
-            <div class="term-section">
-              <div class="term-label">
-                <span class="dot-live"></span>
-                <span>REMOTE · share</span>
-                <span class="term-host" id="demoLeftHost">prod-worker-02</span>
+          <div class="install-card">
+            <div class="install-bar">
+              <div class="seg" role="tablist" aria-label="Install mirror">
+                <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-install-src="github">GitHub</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-install-src="cf" data-i18n="install.cf">Cloudflare 加速</button>
               </div>
-              <div class="term-lines" id="demoLeft"></div>
+              <button class="copy" data-copy-target="installCmd" type="button" data-i18n="common.copy">复制</button>
+            </div>
+            <div class="install">
+              <code id="installCmd">curl -fsSL https://raw.githubusercontent.com/kegechen/remote-assist-tool/master/install.sh | sh</code>
+            </div>
+          </div>
+
+          <p class="meta" data-i18n-html="hero.meta">开源 MIT 协议 · Linux / macOS / Windows 单文件 · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a></p>
+        </div>
+
+        <!-- Flagship Interactive Live Stage -->
+        <div class="hero-demo">
+          <div class="term-card" id="termCard" data-os="win">
+            <div class="term-bar">
+              <div class="term-bar-left">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="seg" role="tablist" aria-label="Demo mode">
+                  <button class="seg-btn active" data-demo="mcp" type="button" role="tab" aria-selected="true" data-i18n="demo.tabMcp">MCP 调试</button>
+                  <button class="seg-btn" data-demo="ssh" type="button" role="tab" aria-selected="false" data-i18n="demo.tabSsh">SSH 隧道</button>
+                  <button class="seg-btn" data-demo="lan" type="button" role="tab" aria-selected="false" data-i18n="demo.tabLan">LAN 直连</button>
+                </div>
+              </div>
+              <div class="seg demo-os-tabs" role="tablist" aria-label="Target OS">
+                <button class="seg-btn icon-tab active" type="button" role="tab" aria-selected="true" data-demo-os="win">
+                  <svg class="os-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 2.6 7.4 1.8v5.6H1.5V2.6zm6.8-.9L14.5.8v6.6H8.3V1.7zM1.5 8.6h5.9v5.6l-5.9-.8V8.6zm6.8 0h6.2v6.6l-6.2-.9V8.6z"/></svg>
+                  <span>Win</span>
+                </button>
+                <button class="seg-btn icon-tab" type="button" role="tab" aria-selected="false" data-demo-os="mac">
+                  <svg class="os-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.6 8.4c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6-.5 0-1.3-.6-2.2-.6-1.1 0-2.1.6-2.7 1.6-1.2 2-.3 5 .8 6.6.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5 1 0 1.3.5 2.2.5.9 0 1.5-.8 2-1.6.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-2.6zM9.9 3.5c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2.1.8.1 1.5-.4 2-.9z"/></svg>
+                  <span>macOS</span>
+                </button>
+                <button class="seg-btn icon-tab" type="button" role="tab" aria-selected="false" data-demo-os="linux">
+                  <svg class="os-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.6" y="2.4" width="12.8" height="11.2" rx="2"/><path d="M4.5 6.2 6.8 8l-2.3 1.8M8.3 9.8h3.1"/></svg>
+                  <span>Linux</span>
+                </button>
+              </div>
+              <div class="term-bar-right">
+                <div class="term-actions">
+                  <button class="replay-btn playing" id="toggleDemo" type="button">
+                    <span data-i18n="demo.pause">暂停</span>
+                  </button>
+                  <button class="replay-btn" id="replayDemo" type="button" title="Replay">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span data-i18n="demo.replay">重播</span>
+                  </button>
+                </div>
+                <span class="win-btns" aria-hidden="true">
+                  <span class="win-btn"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8"/></svg></span>
+                  <span class="win-btn"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg></span>
+                  <span class="win-btn win-btn-close"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"/></svg></span>
+                </span>
+              </div>
             </div>
 
-            <div class="term-section">
-              <div class="term-label">
-                <span class="dot-local"></span>
-                <span id="demoRightTag">LOCAL · AI Agent (MCP)</span>
-                <span class="term-host" id="demoRightHost">Claude Code</span>
+            <div class="term-split">
+              <div class="term-section">
+                <div class="term-label">
+                  <span class="dot-live"></span>
+                  <span>REMOTE · share</span>
+                  <span class="term-host" id="demoLeftHost">WIN11-DEV-04</span>
+                </div>
+                <div class="term-lines" id="demoLeft"></div>
               </div>
-              <div class="term-lines" id="demoRight"></div>
+
+              <div class="term-section">
+                <div class="term-label">
+                  <span class="dot-local"></span>
+                  <span id="demoRightTag">LOCAL · AI Agent (MCP)</span>
+                  <span class="term-host" id="demoRightHost">Auto MCP Setup</span>
+                </div>
+                <div class="term-lines" id="demoRight"></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Compatible Agents Strip -->
-    <div class="agents">
-      <p data-i18n="agents.label">支持任意 MCP 客户端与经典 SSH</p>
-      <ul>
-        <li>Claude Code</li>
-        <li>Codex</li>
-        <li>Cursor</li>
-        <li>Cline</li>
-        <li>Trae</li>
-        <li>OpenSSH</li>
-        <li>WebUI Console</li>
-      </ul>
-    </div>
-
-    <!-- Section 1: Dual Channels -->
-    <section id="channels">
-      <p class="eyebrow" data-i18n="ch.eyebrow">两种通道</p>
-      <h2 data-i18n="ch.title">AI 远程调试，或经典 SSH，一个工具全包。</h2>
-      <p class="sub" data-i18n="ch.sub">客户端两端用同一个二进制：远端跑 <code>share</code>，本地跑 <code>help</code>。无需在被协助机器上折腾防火墙或安装额外服务端。</p>
-
-      <div class="grid">
-        <div>
-          <h3 data-i18n="ch.c1Title">标准 MCP 工具通道</h3>
-          <p data-i18n-html="ch.c1Desc">运行 <code>remote help --mcp-stdio</code> 即成标准 stdio MCP Server，向 Claude Code、Codex 等暴露 12 个远程工具：执行命令、翻日志、正则检索、分块上传下载。</p>
-        </div>
-        <div>
-          <h3 data-i18n="ch.c2Title">经典 SSH 隧道</h3>
-          <p data-i18n-html="ch.c2Desc">习惯自己进终端？同一条加密隧道直接把远端 SSH 端口映射到本机回环地址，直接 <code>ssh user@127.0.0.1 -p 2222</code> 登入。</p>
-        </div>
-        <div>
-          <h3 data-i18n="ch.c3Title">浏览器 WebUI 控制台</h3>
-          <p data-i18n-html="ch.c3Desc">提供可选的 <code>remote-assist-webui</code>，在后台复用同一套 MCP 工具，不接 AI 也能在浏览器里直接查看进程、浏览文件与运行命令。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Interactive Connection Path -->
-    <section id="how">
-      <p class="eyebrow" data-i18n="how.eyebrow">连接路径</p>
-      <h2 data-i18n="how.title">三种连法，按网络自动选最好的。</h2>
-      <p class="sub" data-i18n="how.sub">公网自动选签名节点并尝试 STUN 打洞直连，失败无缝回落中转；局域网用 <code>--standalone</code>，流量不离内网。</p>
-
-      <div class="arch-box">
-        <div class="arch-bar">
-          <div class="seg" role="tablist">
-            <button class="seg-btn active" data-arch="p2p" type="button" data-i18n="how.modeP2p">P2P NAT 穿透</button>
-            <button class="seg-btn" data-arch="relay" type="button" data-i18n="how.modeRelay">公网 / 自建 Relay</button>
-            <button class="seg-btn" data-arch="standalone" type="button" data-i18n="how.modeLan">LAN --standalone</button>
-          </div>
-          <span class="arch-status" id="archStatus">P2P Direct · Active</span>
+    <!-- Band 2: Dual Channels & Flagship Desktop Callout (Apple Surface Band) -->
+    <section class="band band-surface" id="channels">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="ch.eyebrow">两种通道</p>
+          <h2 data-i18n="ch.title">AI 远程调试，或经典 SSH，一个工具全包。</h2>
+          <p class="sub" data-i18n-html="ch.sub">客户端两端用同一个二进制：远端跑 <code>share</code>，本地跑 <code>help</code>。无需在被协助机器上折腾防火墙或安装额外服务端。</p>
         </div>
 
-        <div class="arch-canvas">
-          <svg class="arch-svg" viewBox="0 0 920 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connection Architecture">
-            <!-- Left Node -->
-            <g class="svg-node">
-              <rect x="16" y="106" width="240" height="116" rx="12" class="svg-card"/>
-              <text x="36" y="135" class="svg-kicker">LOCAL · HELP</text>
-              <text x="36" y="160" class="svg-heading">AI Agent / SSH / WebUI</text>
-              <text x="36" y="183" class="svg-mono">remote help --mcp-stdio</text>
-              <text x="36" y="203" class="svg-muted">MCP stdio · XChaCha20 AEAD</text>
-            </g>
-
-            <!-- Top Center Node: Relay -->
-            <g class="svg-node svg-fade" id="svgRelayNode">
-              <rect x="340" y="12" width="240" height="92" rx="12" class="svg-card"/>
-              <text x="360" y="39" class="svg-kicker">RELAY · TLS :8443</text>
-              <text x="360" y="63" class="svg-heading">Signed Node / Self-Host</text>
-              <text x="360" y="85" class="svg-mono">Pairing · STUN · Fallback</text>
-            </g>
-
-            <!-- Right Node -->
-            <g class="svg-node">
-              <rect x="664" y="106" width="240" height="116" rx="12" class="svg-card"/>
-              <text x="684" y="135" class="svg-kicker">REMOTE · SHARE</text>
-              <text x="684" y="160" class="svg-heading">Target Machine</text>
-              <text x="684" y="183" class="svg-mono">remote share [--root]</text>
-              <text x="684" y="203" class="svg-muted">Outbound only · Live Audit</text>
-            </g>
-
-            <!-- Relay Curves -->
-            <g class="svg-fade" id="svgRelayPaths">
-              <path id="svgPathRelayL" d="M256 142 C 300 142, 296 58, 340 58" class="svg-line svg-line-relay" stroke-dasharray="5 5"/>
-              <path id="svgPathRelayR" d="M580 58 C 624 58, 620 142, 664 142" class="svg-line svg-line-relay" stroke-dasharray="5 5"/>
-              <circle cx="256" cy="142" r="3.5" class="svg-dot-relay"/>
-              <circle cx="340" cy="58" r="3.5" class="svg-dot-relay"/>
-              <circle cx="580" cy="58" r="3.5" class="svg-dot-relay"/>
-              <circle cx="664" cy="142" r="3.5" class="svg-dot-relay"/>
-            </g>
-
-            <!-- Direct Horizontal Line (solid stroke token, never invisible) -->
-            <g class="svg-fade" id="svgDirectGroup">
-              <path id="svgPathDirect" d="M256 190 L664 190" class="svg-line svg-line-direct" stroke-dasharray="7 5"/>
-              <circle cx="256" cy="190" r="4" class="svg-dot-direct"/>
-              <circle cx="664" cy="190" r="4" class="svg-dot-direct"/>
-            </g>
-
-            <!-- Relay Pill Badge -->
-            <g class="svg-fade" id="svgRelayBadge">
-              <rect x="295" y="124" width="330" height="28" rx="14" class="svg-pill"/>
-              <text id="svgRelayLabel" x="460" y="142" text-anchor="middle" class="svg-pill-text">Signaling &amp; STUN Hole Punching</text>
-            </g>
-
-            <!-- Direct Pill Badge -->
-            <g class="svg-fade" id="svgDirectBadge">
-              <rect x="295" y="208" width="330" height="28" rx="14" class="svg-pill svg-pill-active"/>
-              <text id="svgDirectLabel" x="460" y="226" text-anchor="middle" class="svg-pill-text svg-pill-text-active">P2P UDP Direct · AEAD Encrypted</text>
-            </g>
-
-            <!-- Cute RAT Carrying Cheese (Data Packet) along the active tunnel! -->
-            <g id="svgRatRunner" transform="translate(380, 182)">
-              <g id="svgRatFlip">
-                <!-- Slender curly tail -->
-                <path d="M-11 2.5 C -16.5 2.5, -19.5 -2.5, -15.5 -4.5 C -13.5 -5.5, -12 -3.6, -13.5 -2.2" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                <!-- Chubby round body -->
-                <ellipse cx="-2" cy="1.5" rx="9.2" ry="6" fill="var(--ink)"/>
-                <!-- Big round cartoon ear -->
-                <circle cx="3" cy="-4.8" r="4.1" fill="var(--ink)"/>
-                <circle cx="3.3" cy="-4.8" r="1.9" fill="var(--card)"/>
-                <!-- Bright curious eye -->
-                <circle cx="5" cy="0.3" r="1.35" fill="var(--card)"/>
-                <!-- Cute snout & nose -->
-                <circle cx="8.6" cy="2" r="1.15" fill="var(--ink)"/>
-                <!-- Tiny running paws -->
-                <ellipse cx="-5" cy="7" rx="2.1" ry="1.2" fill="var(--ink)"/>
-                <ellipse cx="3.5" cy="7" rx="2.1" ry="1.2" fill="var(--ink)"/>
-                <!-- Golden Swiss cheese wedge (encrypted data!) -->
-                <polygon points="9.2,2.8 18,-0.8 17,6.2" fill="var(--cheese)" stroke="var(--ink)" stroke-width="0.7" stroke-linejoin="round"/>
-                <circle cx="13.8" cy="2.5" r="1" fill="var(--cheese-hole)"/>
-                <circle cx="15.8" cy="4.4" r="0.7" fill="var(--cheese-hole)"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <p class="arch-caption" id="archCaption"></p>
-      </div>
-    </section>
-
-    <!-- Section 3: AI & MCP -->
-    <section id="mcp">
-      <p class="eyebrow" data-i18n="mcp.eyebrow">MCP 接入</p>
-      <h2 data-i18n="mcp.title">配一次 MCP，换机器也不用重启。</h2>
-      <p class="sub" data-i18n="mcp.sub">采用 Bootstrap 模式：配置里不写协助码、也不写死服务器地址。每次排障直接把协助码发给 AI，换台机器再说新码即可。</p>
-
-      <div class="stack">
-        <div class="code-card">
-          <div class="code-bar">
-            <div class="seg" role="tablist">
-              <button class="seg-btn active" data-config="claude" type="button">Claude Code</button>
-              <button class="seg-btn" data-config="codex" type="button">Codex</button>
-              <button class="seg-btn" data-config="json" type="button">Cursor / JSON</button>
+        <div class="bento-grid bento-3">
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="bento-metric">21</span>
             </div>
-            <button class="copy" data-copy-target="mcpConfigCode" type="button" data-i18n="common.copy">复制</button>
+            <h3 data-i18n="ch.c1Title">标准 MCP 工具通道</h3>
+            <p data-i18n-html="ch.c1Desc">运行 <code>remote help --mcp-stdio</code> 即成标准 stdio MCP Server，向 Claude Code、Codex、豆包等暴露 21 个远程工具：执行命令、翻日志、正则检索、分块传输与按需看屏操控。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2.5L7 15M12 15h5"/></svg>
+              </span>
+              <span class="bento-metric">SSH</span>
+            </div>
+            <h3 data-i18n="ch.c2Title">经典 SSH 隧道</h3>
+            <p data-i18n-html="ch.c2Desc">习惯自己进终端？同一条加密隧道直接把远端 SSH 端口映射到本机回环地址，直接 <code>ssh user@127.0.0.1 -p 2222</code> 登入。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
+              </span>
+              <span class="bento-metric">WebUI</span>
+            </div>
+            <h3 data-i18n="ch.c3Title">浏览器 WebUI 控制台</h3>
+            <p data-i18n-html="ch.c3Desc">提供可选的 <code>remote-assist-webui</code>，复用同一套 MCP 工具，不接 AI 也能在浏览器里查看进程、传文件、跑命令，配合 <code>--enable-desktop</code> 还可流畅远程桌面。</p>
+          </article>
+        </div>
+
+        <!-- Flagship Dark Feature Spotlight (--enable-desktop) -->
+        <div class="desktop-callout reveal">
+          <div class="desktop-callout-copy">
+            <div class="desktop-callout-eyebrow">
+              <span class="callout-pill" data-i18n="desk.badge">可选能力 · 默认关闭</span>
+              <span class="callout-platforms">Windows · macOS · Linux (X11)</span>
+            </div>
+            <h3 data-i18n-html="desk.title">按需开启 <code>--enable-desktop</code>：让 AI 看屏操作 GUI，也支持低延迟远程桌面。</h3>
+            <p data-i18n-html="desk.desc">默认完全关闭屏幕与键鼠权限；仅在被协助端显式加参数启动时开放 <code>screen_capture</code>、<code>list_windows</code>、<code>focus_window</code> 与 <code>input</code>（支持局部截屏与中文剪贴板输入）。WebUI 桌面流优先走 QUIC DATAGRAM（整帧 AEAD + 自适应 FEC/ABR），每次会话首次看屏与首次操控都会在远端终端醒目提示，随时 <code>Ctrl+C</code> 切断。</p>
           </div>
-          <pre><code id="mcpConfigCode">claude mcp add --transport stdio --scope user remote-debug -- remote help --mcp-stdio</code></pre>
-        </div>
-
-        <div class="grid">
-          <div><p data-i18n-html="mcp.p1"><b>自然语言直接连。</b>远端跑 <code>remote share</code> 时已把整段协助信息复制到剪贴板，直接粘贴给 AI 说“连上去”，它会自动调用 <code>connect</code> 完成握手。</p></div>
-          <div><p data-i18n-html="mcp.p2"><b>不用重启 Agent。</b>协助码过期、网络中断或换一台机器，远端重新生成码后再发给 AI 即可，会话不断、上下文不丢。</p></div>
-          <div><p data-i18n-html="mcp.p3"><b>交给 AI 自动装。</b>首次配置可直接把仓库里的 <a href="https://github.com/kegechen/remote-assist-tool/blob/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer"><code>MCP_SETUP.md</code></a> 发给你的助手，由它自动下载并注册 <code>remote-debug</code>。</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Features Grid -->
-    <section id="features">
-      <p class="eyebrow" data-i18n="feat.eyebrow">细节打磨</p>
-      <h2 data-i18n="feat.title">小巧、克制、不打扰。</h2>
-      <p class="sub" data-i18n="feat.sub">为临时排障和日常运维做减法：用完即走，不留后台常驻，不污染系统环境。</p>
-
-      <div class="grid">
-        <div>
-          <h3 data-i18n="feat.f1Title">协助码自动过期</h3>
-          <p data-i18n-html="feat.f1Desc">54 字符去混淆随机生成，默认 30 分钟过期；Relay 支持 <code>--code-max-age 24h</code> 绝对寿命上限，防止泄露码长期有效。</p>
-        </div>
-        <div>
-          <h3 data-i18n="feat.f2Title">签名节点目录与指纹钉扎</h3>
-          <p data-i18n="feat.f2Desc">自动模式用内置根公钥验签官方节点列表，不匹配证书直接跳过；自建模式支持首次信任钉扎（TOFU）或正式 CA 校验。</p>
-        </div>
-        <div>
-          <h3 data-i18n="feat.f3Title">512 KiB 断点续传</h3>
-          <p data-i18n="feat.f3Desc">文件上传与下载自动分块、重试并支持断点续传，跨网拉取几十 MB 的日志包或崩溃 dump 同样稳定。</p>
-        </div>
-        <div>
-          <h3 data-i18n="feat.f4Title">SHA256 校验与原地更新</h3>
-          <p data-i18n-html="feat.f4Desc">一键安装脚本自动核对 <code>SHA256SUMS</code>，已安装时对比 <code>--version</code>，一致跳过、过期原地升级。</p>
-        </div>
-        <div>
-          <h3 data-i18n="feat.f5Title">Relay 服务端加固</h3>
-          <p data-i18n="feat.f5Desc">内置全局与每 IP 连接限流、读写超时防 Slowloris、单消息大小上限与完整审计日志，可直接部署到公网。</p>
-        </div>
-        <div>
-          <h3 data-i18n="feat.f6Title">全平台零依赖单文件</h3>
-          <p data-i18n="feat.f6Desc">Go 编译，无运行时依赖。提供 Linux、macOS、Windows 的 amd64 与 arm64 预编译二进制，开箱即用。</p>
+          <div class="desktop-callout-cmd">
+            <span class="callout-cmd-label" data-i18n="desk.cmdLabel">被协助端显式开启</span>
+            <div class="callout-cmd-box">
+              <code id="enableDesktopCmd">remote share --enable-desktop</code>
+              <button class="copy" data-copy-target="enableDesktopCmd" type="button" data-i18n="common.copy">复制</button>
+            </div>
+            <ul class="callout-points">
+              <li data-i18n-html="desk.p1"><b>AI 看屏排障：</b>看报错弹窗、定位窗口并注入点击与输入</li>
+              <li data-i18n-html="desk.p2"><b>QUIC 低延迟流：</b>协议 v3 数据报 + RS(32+8) 自适应 FEC，P2P 直连优先</li>
+              <li data-i18n-html="desk.p3"><b>知情可控：</b>默认关闭不越权，首次看屏/键鼠操作终端实时告警</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA & Platform Downloads -->
-    <section class="final" id="download">
-      <div class="final-mascot-wrap">
-        <button class="final-mascot" id="finalMascot" type="button" aria-label="RAT Mascot">
-          <svg viewBox="0 0 72 56" fill="none">
-            <!-- Burrow rim -->
-            <ellipse cx="36" cy="48" rx="26" ry="5.5" fill="currentColor" opacity="0.1"/>
-            <g class="mascot-body">
-              <!-- Big round ears -->
-              <circle cx="21" cy="18" r="10.5" fill="currentColor"/>
-              <circle cx="21.8" cy="18.4" r="5" fill="var(--bg)"/>
-              <circle cx="51" cy="18" r="10.5" fill="currentColor"/>
-              <circle cx="50.2" cy="18.4" r="5" fill="var(--bg)"/>
-              <!-- Round head -->
-              <ellipse cx="36" cy="34" rx="17" ry="14" fill="currentColor"/>
-              <!-- Curious eyes -->
-              <circle cx="29.5" cy="31.5" r="2.7" fill="var(--bg)"/>
-              <circle cx="42.5" cy="31.5" r="2.7" fill="var(--bg)"/>
-              <!-- Cute nose -->
-              <ellipse cx="36" cy="37" rx="3" ry="2" fill="var(--bg)"/>
-              <!-- Whiskers -->
-              <path d="M23 36 L14 34.5 M23 39 L15 40.5 M49 36 L58 34.5 M49 39 L57 40.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <!-- Slender curly tail -->
-              <path d="M51 42 C 61 42, 66 34, 62 29 C 59.5 26, 56 28.5, 58.2 31.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            </g>
-            <!-- Tiny golden cheese beside burrow -->
-            <polygon points="8,47 18,41 17.5,48.5" fill="var(--cheese)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-            <circle cx="13.8" cy="45.2" r="1.2" fill="var(--cheese-hole)"/>
-            <!-- Paws gripping burrow edge -->
-            <ellipse cx="26" cy="46.5" rx="3.8" ry="2.2" fill="currentColor"/>
-            <ellipse cx="46" cy="46.5" rx="3.8" ry="2.2" fill="currentColor"/>
-          </svg>
-        </button>
-        <span class="mascot-bubble" id="mascotBubble"></span>
-      </div>
-      <h2 data-i18n="cta.title">把协助码发给 AI，剩下的交给它。</h2>
-      <p class="sub final-sub" data-i18n="cta.desc">完全开源，MIT 协议，单文件开箱即用。从 GitHub Releases 下载 v1.4.1，或用一行命令安装。</p>
-      <div class="cta">
-        <a class="btn" href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.download">前往 GitHub Releases (v1.4.1)</a>
-        <a class="btn ghost" href="https://gh.ifly.qzz.io/remote-assist-tool/download/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.mirror">Cloudflare（加速下载）</a>
-        <a class="btn ghost" href="https://github.com/kegechen/remote-assist-tool/blob/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="cta.mcpDoc">查看 MCP_SETUP.md</a>
-      </div>
+    <!-- Band 3: Interactive Connection Path -->
+    <section class="band band-plain" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="how.eyebrow">连接路径</p>
+          <h2 data-i18n="how.title">三种连法，按网络自动选最好的。</h2>
+          <p class="sub" data-i18n-html="how.sub">公网自动选签名节点并尝试 STUN 打洞直连，失败无缝回落中转；局域网用 <code>--standalone</code>，流量不离内网。</p>
+        </div>
 
-      <div class="plats">
-        <div>
-          <b>Linux</b>
-          <span>glibc / static</span>
-          <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">amd64 · arm64</a>
-          <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">CLI / Relay</a>
+        <div class="arch-box reveal">
+          <div class="arch-bar">
+            <div class="seg" role="tablist" aria-label="Connection path">
+              <button class="seg-btn active" data-arch="p2p" type="button" role="tab" aria-selected="true" data-i18n="how.modeP2p">P2P NAT 穿透</button>
+              <button class="seg-btn" data-arch="relay" type="button" role="tab" aria-selected="false" data-i18n="how.modeRelay">公网 / 自建 Relay</button>
+              <button class="seg-btn" data-arch="standalone" type="button" role="tab" aria-selected="false" data-i18n="how.modeLan">LAN --standalone</button>
+            </div>
+            <span class="arch-status" id="archStatus">P2P Direct · Active</span>
+          </div>
+
+          <div class="arch-canvas">
+            <svg class="arch-svg" viewBox="0 0 920 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connection Architecture">
+              <g class="svg-node">
+                <rect x="16" y="106" width="240" height="116" rx="16" class="svg-card"/>
+                <text x="36" y="135" class="svg-kicker">LOCAL · HELP</text>
+                <text x="36" y="160" class="svg-heading">AI Agent / SSH / WebUI</text>
+                <text x="36" y="183" class="svg-mono">remote help --mcp-stdio</text>
+                <text x="36" y="203" class="svg-muted">MCP stdio · XChaCha20 AEAD</text>
+              </g>
+
+              <g class="svg-node svg-fade" id="svgRelayNode">
+                <rect x="340" y="12" width="240" height="92" rx="16" class="svg-card"/>
+                <text x="360" y="39" class="svg-kicker">RELAY · TLS :8443</text>
+                <text x="360" y="63" class="svg-heading">Signed Node / Self-Host</text>
+                <text x="360" y="85" class="svg-mono">Pairing · STUN · Fallback</text>
+              </g>
+
+              <g class="svg-node">
+                <rect x="664" y="106" width="240" height="116" rx="16" class="svg-card"/>
+                <text x="684" y="135" class="svg-kicker">REMOTE · SHARE</text>
+                <text x="684" y="160" class="svg-heading">Target Machine</text>
+                <text x="684" y="183" class="svg-mono">remote share [--root]</text>
+                <text x="684" y="203" class="svg-muted">Outbound only · Live Audit</text>
+              </g>
+
+              <g class="svg-fade" id="svgRelayPaths">
+                <path id="svgPathRelayL" d="M256 142 C 300 142, 296 58, 340 58" class="svg-line svg-line-relay" stroke-dasharray="5 5"/>
+                <path id="svgPathRelayR" d="M580 58 C 624 58, 620 142, 664 142" class="svg-line svg-line-relay" stroke-dasharray="5 5"/>
+                <circle cx="256" cy="142" r="3.5" class="svg-dot-relay"/>
+                <circle cx="340" cy="58" r="3.5" class="svg-dot-relay"/>
+                <circle cx="580" cy="58" r="3.5" class="svg-dot-relay"/>
+                <circle cx="664" cy="142" r="3.5" class="svg-dot-relay"/>
+              </g>
+
+              <g class="svg-fade" id="svgDirectGroup">
+                <path id="svgPathDirect" d="M256 190 L664 190" class="svg-line svg-line-direct" stroke-dasharray="7 5"/>
+                <circle cx="256" cy="190" r="4" class="svg-dot-direct"/>
+                <circle cx="664" cy="190" r="4" class="svg-dot-direct"/>
+              </g>
+
+              <g class="svg-fade" id="svgRelayBadge">
+                <rect x="295" y="124" width="330" height="28" rx="14" class="svg-pill"/>
+                <text id="svgRelayLabel" x="460" y="142" text-anchor="middle" class="svg-pill-text">Signaling &amp; STUN Hole Punching</text>
+              </g>
+
+              <g class="svg-fade" id="svgDirectBadge">
+                <rect x="295" y="208" width="330" height="28" rx="14" class="svg-pill svg-pill-active"/>
+                <text id="svgDirectLabel" x="460" y="226" text-anchor="middle" class="svg-pill-text svg-pill-text-active">P2P UDP Direct · AEAD Encrypted</text>
+              </g>
+
+              <g id="svgRatRunner" transform="translate(380, 182)">
+                <g id="svgRatFlip">
+                  <path d="M-11 2.5 C -16.5 2.5, -19.5 -2.5, -15.5 -4.5 C -13.5 -5.5, -12 -3.6, -13.5 -2.2" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="-2" cy="1.5" rx="9.2" ry="6" fill="var(--ink)"/>
+                  <circle cx="3" cy="-4.8" r="4.1" fill="var(--ink)"/>
+                  <circle cx="3.3" cy="-4.8" r="1.9" fill="var(--card)"/>
+                  <circle cx="5" cy="0.3" r="1.35" fill="var(--card)"/>
+                  <circle cx="8.6" cy="2" r="1.15" fill="var(--ink)"/>
+                  <ellipse cx="-5" cy="7" rx="2.1" ry="1.2" fill="var(--ink)"/>
+                  <ellipse cx="3.5" cy="7" rx="2.1" ry="1.2" fill="var(--ink)"/>
+                  <polygon points="9.2,2.8 18,-0.8 17,6.2" fill="var(--cheese)" stroke="var(--ink)" stroke-width="0.7" stroke-linejoin="round"/>
+                  <circle cx="13.8" cy="2.5" r="1" fill="var(--cheese-hole)"/>
+                  <circle cx="15.8" cy="4.4" r="0.7" fill="var(--cheese-hole)"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <p class="arch-caption" id="archCaption"></p>
         </div>
-        <div>
-          <b>macOS</b>
-          <span>Apple Silicon &amp; Intel</span>
-          <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">arm64 · amd64</a>
-          <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">CLI / Relay</a>
+      </div>
+    </section>
+
+    <!-- Band 4: Features Bento Grid (Apple Surface Band) -->
+    <section class="band band-surface" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="feat.eyebrow">细节打磨</p>
+          <h2 data-i18n="feat.title">小巧、克制、不打扰。</h2>
+          <p class="sub" data-i18n="feat.sub">为临时排障和日常运维做减法：用完即走，不留后台常驻，不污染系统环境。</p>
         </div>
-        <div>
-          <b>Windows</b>
-          <span>x64 &amp; ARM64</span>
-          <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">amd64 · arm64</a>
-          <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">CLI / WebUI / Relay</a>
+
+        <div class="bento-grid bento-3">
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span class="bento-tag">30m TTL</span>
+            </div>
+            <h3 data-i18n="feat.f1Title">协助码自动过期</h3>
+            <p data-i18n-html="feat.f1Desc">54 字符去混淆随机生成，默认 30 分钟过期；Relay 支持 <code>--code-max-age 24h</code> 绝对寿命上限，防止泄露码长期有效。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="bento-tag">TOFU · Sig</span>
+            </div>
+            <h3 data-i18n="feat.f2Title">签名节点目录与指纹钉扎</h3>
+            <p data-i18n="feat.f2Desc">自动模式用内置根公钥验签官方节点列表，不匹配证书直接跳过；自建模式支持首次信任钉扎（TOFU）或正式 CA 校验。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span class="bento-tag">512 KiB</span>
+            </div>
+            <h3 data-i18n="feat.f3Title">512 KiB 断点续传</h3>
+            <p data-i18n="feat.f3Desc">文件上传与下载自动分块、重试并支持断点续传，跨网拉取几十 MB 的日志包或崩溃 dump 同样稳定。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              </span>
+              <span class="bento-tag">SHA256</span>
+            </div>
+            <h3 data-i18n="feat.f4Title">SHA256 校验与原地更新</h3>
+            <p data-i18n-html="feat.f4Desc">一键安装脚本自动核对 <code>SHA256SUMS</code>，已安装时对比 <code>--version</code>，一致跳过、过期原地升级。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="bento-tag">Hardened</span>
+            </div>
+            <h3 data-i18n="feat.f5Title">Relay 服务端加固</h3>
+            <p data-i18n="feat.f5Desc">内置全局与每 IP 连接限流、读写超时防 Slowloris、单消息大小上限与完整审计日志，可直接部署到公网。</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </span>
+              <span class="bento-tag">0 Deps</span>
+            </div>
+            <h3 data-i18n="feat.f6Title">全平台零依赖单文件</h3>
+            <p data-i18n="feat.f6Desc">Go 编译，无运行时依赖。提供 Linux、macOS、Windows 的 amd64 与 arm64 预编译二进制，开箱即用。</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Quiet Closing Mascot -->
+    <section class="band band-plain final">
+      <div class="wrap reveal">
+        <div class="final-mascot-wrap">
+          <button class="final-mascot" id="finalMascot" type="button" aria-label="RAT Mascot">
+            <svg viewBox="0 0 72 56" fill="none">
+              <ellipse cx="36" cy="48" rx="26" ry="5.5" fill="currentColor" opacity="0.1"/>
+              <g class="mascot-body">
+                <circle cx="21" cy="18" r="10.5" fill="currentColor"/>
+                <circle cx="21.8" cy="18.4" r="5" fill="var(--bg)"/>
+                <circle cx="51" cy="18" r="10.5" fill="currentColor"/>
+                <circle cx="50.2" cy="18.4" r="5" fill="var(--bg)"/>
+                <ellipse cx="36" cy="34" rx="17" ry="14" fill="currentColor"/>
+                <circle cx="29.5" cy="31.5" r="2.7" fill="var(--bg)"/>
+                <circle cx="42.5" cy="31.5" r="2.7" fill="var(--bg)"/>
+                <ellipse cx="36" cy="37" rx="3" ry="2" fill="var(--bg)"/>
+                <path d="M23 36 L14 34.5 M23 39 L15 40.5 M49 36 L58 34.5 M49 39 L57 40.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M51 42 C 61 42, 66 34, 62 29 C 59.5 26, 56 28.5, 58.2 31.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              </g>
+              <polygon points="8,47 18,41 17.5,48.5" fill="var(--cheese)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+              <circle cx="13.8" cy="45.2" r="1.2" fill="var(--cheese-hole)"/>
+              <ellipse cx="26" cy="46.5" rx="3.8" ry="2.2" fill="currentColor"/>
+              <ellipse cx="46" cy="46.5" rx="3.8" ry="2.2" fill="currentColor"/>
+            </svg>
+          </button>
+          <span class="mascot-bubble" id="mascotBubble"></span>
+        </div>
+        <h2 data-i18n="cta.title">把协助码发给 AI，剩下的交给它。</h2>
+        <p class="sub final-sub" data-i18n="cta.desc">完全开源，MIT 协议，单文件开箱即用。</p>
       </div>
     </section>
   </main>
@@ -478,6 +516,7 @@
         <a href="https://github.com/kegechen/remote-assist-tool/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/kegechen/remote-assist-tool/blob/master/README.zh-CN.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.docs">中文文档</a>
         <a href="https://github.com/kegechen/remote-assist-tool/blob/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer">MCP_SETUP.md</a>
+        <a href="https://gh.ifly.qzz.io/remote-assist-tool/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.mcpCf">MCP_SETUP.md (加速)</a>
         <a href="https://github.com/kegechen/remote-assist-tool/blob/master/docs/DEPLOYMENT.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.deploy">部署指南</a>
       </div>
     </div>
