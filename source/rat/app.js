@@ -8,28 +8,35 @@
   const I18N = {
     zh: {
       'meta.title': 'Remote Assist Tool：一个协助码，AI Agent 与 SSH 直达任意远端',
+      'nav.web': 'Web 端',
       'nav.download': '下载',
       'common.copy': '复制',
       'common.copied': '已复制',
       'hero.title': '一个协助码，直达任意远端。<span>AI Agent 与 SSH 都能用。</span>',
       'hero.lede': '无需公网 IP，无需配置 OpenSSH。远端运行 <code>remote</code> 拿到协助码，本地的 AI Agent 或 SSH 就能通过分层加密隧道直接排查日志、执行命令、传输文件与按需操控桌面。',
       'install.cf': 'Cloudflare 加速',
-      'hero.meta': '开源 MIT 协议 · Linux / macOS / Windows 单文件 · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a>',
+      'hero.meta': '开源 MIT 协议 · Linux / macOS / Windows / Android / 在线 Web · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a>',
       'demo.tabMcp': 'MCP 调试',
       'demo.tabSsh': 'SSH 隧道',
       'demo.tabLan': 'LAN 直连',
       'demo.pause': '暂停',
       'demo.resume': '继续',
       'demo.replay': '重播',
-      'ch.eyebrow': '两种通道',
-      'ch.title': 'AI 远程调试，或经典 SSH，一个工具全包。',
-      'ch.sub': '客户端两端用同一个二进制：远端跑 <code>share</code>，本地跑 <code>help</code>。无需在被协助机器上折腾防火墙或安装额外服务端。',
+      'ch.eyebrow': '多端形态',
+      'ch.title': 'CLI、SSH、在线 Web 到 Android，按场景随手选用。',
+      'ch.sub': '同一套加密协助协议覆盖桌面命令行、零安装浏览器与 Android 手机端：无需公网 IP，无需折腾防火墙或额外服务端。',
       'ch.c1Title': '标准 MCP 工具通道',
       'ch.c1Desc': '运行 <code>remote help --mcp-stdio</code> 即成标准 stdio MCP Server，向 Claude Code、Codex、豆包等暴露 21 个远程工具：执行命令、翻日志、正则检索、分块传输与按需看屏操控。',
       'ch.c2Title': '经典 SSH 隧道',
       'ch.c2Desc': '习惯自己进终端？同一条加密隧道直接把远端 SSH 端口映射到本机回环地址，直接 <code>ssh user@127.0.0.1 -p 2222</code> 登入。',
-      'ch.c3Title': '浏览器 WebUI 控制台',
-      'ch.c3Desc': '提供可选的 <code>remote-assist-webui</code>，复用同一套 MCP 工具，不接 AI 也能在浏览器里查看进程、传文件、跑命令，配合 <code>--enable-desktop</code> 还可流畅远程桌面。',
+      'ch.c3Title': '浏览器在线 Web（控制 + 共享）',
+      'ch.c3Desc': 'Go WASM 纯浏览器运行，双端零安装：打开 <code>web.ifly.qzz.io</code> 输入协助码即可远程操控终端、文件与桌面；被协助方打开 <code>/share</code> 无需装任何软件即可共享屏幕、摄像头或目录（支持 WebRTC 局域网直连）。',
+      'ch.c3Action': '打开 Web 控制端',
+      'ch.c3Share': '浏览器零安装共享',
+      'ch.c4Title': 'Android 手机共享端',
+      'ch.c4Desc': '原生零依赖 APK（<code>arm64-v8a</code>），一键生成协助码。支持硬件 H.265/H.264 低延迟投屏、无障碍远程触控、外部存储文件访问，以及 Android 11+ 免电脑无线 ADB 自连提权（<code>uid=2000</code> PTY / <code>logcat</code> / <code>dumpsys</code>）。',
+      'ch.c4Download': '扫码下载 APK（CF 加速）',
+      'ch.c4Repo': 'Android 仓库',
       'desk.badge': '可选能力 · 默认关闭',
       'desk.title': '按需开启 <code>--enable-desktop</code>：让 AI 看屏操作 GUI，也支持低延迟远程桌面。',
       'desk.desc': '默认完全关闭屏幕与键鼠权限；仅在被协助端显式加参数启动时开放 <code>screen_capture</code>、<code>list_windows</code>、<code>focus_window</code> 与 <code>input</code>（支持局部截屏与中文剪贴板输入）。WebUI 桌面流优先走 QUIC DATAGRAM（整帧 AEAD + 自适应 FEC/ABR），每次会话首次看屏与首次操控都会在远端终端醒目提示，随时 <code>Ctrl+C</code> 切断。',
@@ -62,37 +69,59 @@
       'cta.desc': '完全开源，MIT 协议，单文件开箱即用。',
       'cta.dlGh': '下载 {version}（GitHub）',
       'cta.dlCf': '下载 {version}（Cloudflare 加速）',
+      'cta.dlAndroid': 'Android 客户端 {androidVersion}（扫码 · CF 加速）',
+      'cta.webShare': '浏览器零安装共享（Web /share）',
       'cta.mcpDocGh': '查看 MCP_SETUP.md（GitHub）',
       'cta.mcpDocCf': '查看 MCP_SETUP.md（Cloudflare 加速）',
+      'qr.title': '下载 Android 客户端',
+      'qr.sub': '手机相机或微信扫码即可直接下载 APK（Android 8.0+，无需配置）',
+      'qr.mirrorCf': 'Cloudflare 加速（推荐）',
+      'qr.mirrorGh': 'GitHub 直连',
+      'qr.scanHintCf': '当前线路：Cloudflare 加速（国内推荐）',
+      'qr.scanHintGh': '当前线路：GitHub 直连',
+      'qr.fallback': '二维码生成失败，请点击下方按钮直接下载 APK。',
+      'qr.directDl': '直接下载 APK',
+      'qr.allReleases': '全部版本 / SHA256',
       'footer.copy': 'Remote Assist Tool · MIT License · © 2026 kegechen',
+      'footer.web': '在线 Web 端',
+      'footer.webShare': 'Web 共享端',
+      'footer.android': 'Android 下载',
+      'footer.androidGh': 'Android GitHub',
       'footer.docs': '中文文档',
       'footer.mcpCf': 'MCP_SETUP.md (加速)',
       'footer.deploy': '部署指南'
     },
     en: {
       'meta.title': 'Remote Assist Tool: One Assist Code for AI Agents & SSH',
+      'nav.web': 'Web',
       'nav.download': 'Download',
       'common.copy': 'Copy',
       'common.copied': 'Copied',
       'hero.title': 'One assist code, any remote host.<span>For both AI agents and SSH.</span>',
       'hero.lede': 'No public IP, no OpenSSH setup. Run <code>remote</code> on the target machine to get a code—then your AI agent or SSH connects over a layered encrypted tunnel to inspect logs, run commands, transfer files, and optionally control the desktop.',
       'install.cf': 'Cloudflare Mirror',
-      'hero.meta': 'MIT Open Source · Single binary for Linux / macOS / Windows · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">SHA256SUMS verified</a>',
+      'hero.meta': 'MIT Open Source · Linux / macOS / Windows / Android / Online Web · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">SHA256SUMS verified</a>',
       'demo.tabMcp': 'MCP Debug',
       'demo.tabSsh': 'SSH Tunnel',
       'demo.tabLan': 'LAN Direct',
       'demo.pause': 'Pause',
       'demo.resume': 'Resume',
       'demo.replay': 'Replay',
-      'ch.eyebrow': 'Two Channels',
-      'ch.title': 'AI remote debugging or classic SSH—in one binary.',
-      'ch.sub': 'Both sides use the exact same binary: <code>share</code> on the remote host, <code>help</code> locally. Zero firewall changes or extra daemons.',
+      'ch.eyebrow': 'Multi-Platform',
+      'ch.title': 'CLI, SSH, Online Web, and Android—one protocol.',
+      'ch.sub': 'The same encrypted assist protocol spans desktop CLI, zero-install browser apps, and native Android—no public IP or firewall tweaks required.',
       'ch.c1Title': 'Standard MCP Tool Channel',
       'ch.c1Desc': '<code>remote help --mcp-stdio</code> exposes 21 remote tools over standard stdio MCP to Claude Code, Codex, or Doubao: exec, log tailing, regex grep, resumable transfers, and opt-in screen control.',
       'ch.c2Title': 'Classic SSH Tunnel',
       'ch.c2Desc': 'Prefer your own terminal? The same encrypted tunnel forwards the remote SSH port to localhost so you can run <code>ssh user@127.0.0.1 -p 2222</code> directly.',
-      'ch.c3Title': 'Browser WebUI Console',
-      'ch.c3Desc': 'Optional <code>remote-assist-webui</code> wraps the same MCP tools in a local browser UI—inspect processes, transfer files, run commands, and stream remote desktops with <code>--enable-desktop</code>.',
+      'ch.c3Title': 'Online Web (Control + Share)',
+      'ch.c3Desc': 'Zero-install Go WASM apps in any browser: open <code>web.ifly.qzz.io</code> to control remote hosts, or open <code>/share</code> on the target device to share screen, camera, or folders directly (with WebRTC LAN direct streaming).',
+      'ch.c3Action': 'Open Web Console',
+      'ch.c3Share': 'Zero-Install Web Share',
+      'ch.c4Title': 'Android Share App',
+      'ch.c4Desc': 'Native zero-dependency APK (<code>arm64-v8a</code>) with one-tap assist code. Supports hardware H.265/H.264 screen streaming, Accessibility touch, storage browsing, and Android 11+ PC-free Wireless ADB elevation (<code>uid=2000</code> PTY / <code>logcat</code> / <code>dumpsys</code>).',
+      'ch.c4Download': 'Scan / Download APK (CF)',
+      'ch.c4Repo': 'Android Repo',
       'desk.badge': 'Opt-in · Off by Default',
       'desk.title': 'Add <code>--enable-desktop</code> for AI screen control &amp; low-latency remote desktop.',
       'desk.desc': 'Screen viewing and mouse/keyboard injection stay strictly off unless explicitly enabled on the target host. Unlocks <code>screen_capture</code>, <code>list_windows</code>, <code>focus_window</code>, and <code>input</code> (with region cropping &amp; clipboard text paste). WebUI streams over protocol v3 QUIC DATAGRAMs (AEAD + adaptive FEC/ABR), and the remote terminal prints a clear alert on first view or input—press <code>Ctrl+C</code> anytime to sever.',
@@ -125,9 +154,24 @@
       'cta.desc': '100% open source under MIT, single binary out of the box.',
       'cta.dlGh': 'Download {version} (GitHub)',
       'cta.dlCf': 'Download {version} (Cloudflare)',
+      'cta.dlAndroid': 'Android App {androidVersion} (QR · Cloudflare)',
+      'cta.webShare': 'Zero-Install Web Share (/share)',
       'cta.mcpDocGh': 'MCP_SETUP.md (GitHub)',
       'cta.mcpDocCf': 'MCP_SETUP.md (Cloudflare)',
+      'qr.title': 'Download Android App',
+      'qr.sub': 'Scan with your phone camera to download the APK directly (Android 8.0+, zero setup).',
+      'qr.mirrorCf': 'Cloudflare Mirror (Recommended)',
+      'qr.mirrorGh': 'GitHub Direct',
+      'qr.scanHintCf': 'Mirror: Cloudflare Accelerated',
+      'qr.scanHintGh': 'Mirror: GitHub Direct',
+      'qr.fallback': 'Unable to render QR code. Use the download button below.',
+      'qr.directDl': 'Download APK',
+      'qr.allReleases': 'All Releases / SHA256',
       'footer.copy': 'Remote Assist Tool · MIT License · © 2026 kegechen',
+      'footer.web': 'Web Console',
+      'footer.webShare': 'Web Share',
+      'footer.android': 'Android APK',
+      'footer.androidGh': 'Android GitHub',
       'footer.docs': 'Chinese Docs',
       'footer.mcpCf': 'MCP_SETUP.md (CF)',
       'footer.deploy': 'Deployment Guide'
@@ -142,23 +186,32 @@
 
   let currentLang = 'zh';
   let latestVersion = 'v2.0.3';
+  let latestAndroidVersion = 'v0.0.1';
+  let currentQrMirror = 'cf';
   try {
     const saved = localStorage.getItem('rat_lang');
     if (saved === 'en' || saved === 'zh') currentLang = saved;
   } catch {}
 
   function formatCopy(str) {
-    return str.includes('{version}') ? str.replaceAll('{version}', latestVersion) : str;
+    let out = str;
+    if (out.includes('{version}')) out = out.replaceAll('{version}', latestVersion);
+    if (out.includes('{androidVersion}')) out = out.replaceAll('{androidVersion}', latestAndroidVersion);
+    return out;
   }
 
-  function applyVersionText() {
+  function applyVersionText(syncAndroidModal) {
     const dict = I18N[currentLang];
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (dict[key] && dict[key].includes('{version}')) {
+      if (dict[key] && (dict[key].includes('{version}') || dict[key].includes('{androidVersion}'))) {
         el.textContent = formatCopy(dict[key]);
       }
     });
+    if (syncAndroidModal) {
+      const modal = document.getElementById('androidQrModal');
+      if (modal && !modal.hidden) updateAndroidQrModal();
+    }
   }
 
   function applyI18n(lang) {
@@ -187,6 +240,7 @@
 
     updateThemeTooltip();
     updateArchMode(currentArchMode);
+    updateAndroidQrModal();
     runDemo(currentDemo);
   }
 
@@ -209,14 +263,13 @@
       }
     } catch {}
 
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 5000);
       const res = await fetch('https://api.github.com/repos/kegechen/remote-assist-tool/releases/latest', {
         headers: { Accept: 'application/vnd.github+json' },
         signal: ctrl.signal
       });
-      clearTimeout(timer);
       if (!res.ok) return;
       const data = await res.json();
       if (typeof data.tag_name === 'string' && VERSION_RE.test(data.tag_name)) {
@@ -224,11 +277,203 @@
         try {
           sessionStorage.setItem(CACHE_KEY, JSON.stringify({ tag: latestVersion, ts: Date.now() }));
         } catch {}
-        applyVersionText();
+        applyVersionText(false);
       }
     } catch {
       // Offline or rate-limited: silently keep fallback version
+    } finally {
+      clearTimeout(timer);
     }
+  }
+
+  // --- Auto-fetch Latest Android Release Tag (with 10m sessionStorage cache) ---
+  async function fetchLatestAndroidRelease() {
+    const CACHE_KEY = 'rat_android_latest_release';
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+      if (
+        cached &&
+        typeof cached.tag === 'string' &&
+        VERSION_RE.test(cached.tag) &&
+        Date.now() - cached.ts < 10 * 60 * 1000
+      ) {
+        if (cached.tag !== latestAndroidVersion) {
+          latestAndroidVersion = cached.tag;
+          applyVersionText(true);
+        }
+        return;
+      }
+    } catch {}
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    try {
+      const res = await fetch('https://api.github.com/repos/kegechen/remote-assist-android/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: ctrl.signal
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.tag_name === 'string' && VERSION_RE.test(data.tag_name)) {
+        latestAndroidVersion = data.tag_name;
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ tag: latestAndroidVersion, ts: Date.now() }));
+        } catch {}
+        applyVersionText(true);
+      }
+    } catch {
+      // Offline or rate-limited: silently keep fallback version
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // --- Android QR Download Modal ---
+  function getAndroidApkUrl(mirror) {
+    const file = `remote-assist-android-${latestAndroidVersion}-arm64-v8a.apk`;
+    if (mirror === 'github') {
+      return `https://github.com/kegechen/remote-assist-android/releases/download/${latestAndroidVersion}/${file}`;
+    }
+    return `https://gh.ifly.qzz.io/remote-assist-android/download/${latestAndroidVersion}/${file}`;
+  }
+
+  function getAndroidReleasesUrl(mirror) {
+    return mirror === 'github'
+      ? 'https://github.com/kegechen/remote-assist-android/releases/latest'
+      : 'https://gh.ifly.qzz.io/remote-assist-android/download/latest';
+  }
+
+  function updateAndroidQrModal() {
+    const badge = document.getElementById('qrVersionBadge');
+    const svgWrap = document.getElementById('qrSvgWrap');
+    const urlEl = document.getElementById('qrUrlText');
+    const dlBtn = document.getElementById('qrDownloadBtn');
+    const relBtn = document.getElementById('qrReleasesBtn');
+    const hintEl = document.getElementById('qrScanHint');
+    if (!svgWrap || !urlEl) return;
+
+    const apkUrl = getAndroidApkUrl(currentQrMirror);
+    const relUrl = getAndroidReleasesUrl(currentQrMirror);
+
+    if (badge) badge.textContent = `${latestAndroidVersion} · arm64-v8a`;
+    urlEl.textContent = apkUrl;
+    if (dlBtn) {
+      dlBtn.href = apkUrl;
+      dlBtn.classList.toggle('btn-cf', currentQrMirror === 'cf');
+      dlBtn.classList.toggle('btn-primary', currentQrMirror !== 'cf');
+    }
+    if (relBtn) relBtn.href = relUrl;
+    if (hintEl) {
+      const key = currentQrMirror === 'cf' ? 'qr.scanHintCf' : 'qr.scanHintGh';
+      hintEl.textContent = I18N[currentLang][key] || '';
+    }
+
+    document.querySelectorAll('[data-qr-src]').forEach((tab) => {
+      const active = tab.getAttribute('data-qr-src') === currentQrMirror;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    const copyBtn = document.getElementById('qrCopyBtn');
+    if (copyBtn) resetCopyBtnState(copyBtn);
+
+    let rendered = false;
+    if (window.RatQR && typeof window.RatQR.toSvg === 'function') {
+      try {
+        svgWrap.innerHTML = window.RatQR.toSvg(apkUrl, 3);
+        rendered = true;
+      } catch {}
+    }
+    if (!rendered) {
+      svgWrap.textContent = '';
+      const fb = document.createElement('div');
+      fb.className = 'qr-fallback';
+      fb.textContent = I18N[currentLang]['qr.fallback'] || '';
+      svgWrap.appendChild(fb);
+    }
+  }
+
+  let lastQrTriggerEl = null;
+
+  function setBackgroundInert(on) {
+    document.querySelectorAll('body > nav, body > main, body > footer').forEach((el) => {
+      if ('inert' in el) el.inert = on;
+      if (on) el.setAttribute('aria-hidden', 'true');
+      else el.removeAttribute('aria-hidden');
+    });
+  }
+
+  function openAndroidQrModal(preferredMirror, triggerEl) {
+    const modal = document.getElementById('androidQrModal');
+    if (!modal) return;
+    if (preferredMirror === 'cf' || preferredMirror === 'github') {
+      currentQrMirror = preferredMirror;
+    }
+    lastQrTriggerEl = triggerEl || document.activeElement;
+    updateAndroidQrModal();
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    setBackgroundInert(true);
+    const closeBtn = document.getElementById('qrCloseBtn');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeAndroidQrModal() {
+    const modal = document.getElementById('androidQrModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    setBackgroundInert(false);
+    if (lastQrTriggerEl && typeof lastQrTriggerEl.focus === 'function') {
+      lastQrTriggerEl.focus();
+    }
+    lastQrTriggerEl = null;
+  }
+
+  function initAndroidQrModal() {
+    document.querySelectorAll('[data-open-android-qr]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAndroidQrModal(el.getAttribute('data-open-android-qr') || 'cf', el);
+      });
+    });
+
+    document.querySelectorAll('[data-close-qr]').forEach((el) => {
+      el.addEventListener('click', closeAndroidQrModal);
+    });
+
+    document.querySelectorAll('[data-qr-src]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const src = tab.getAttribute('data-qr-src');
+        if (src !== 'cf' && src !== 'github') return;
+        currentQrMirror = src;
+        updateAndroidQrModal();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('androidQrModal');
+      if (!modal || modal.hidden) return;
+      if (e.key === 'Escape') {
+        closeAndroidQrModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(
+          modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
   }
 
   // --- Theme Cycle (system -> light -> dark) ---
@@ -261,19 +506,29 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // --- Copy Buttons ---
+  // --- Copy Buttons (with per-button timer debounce) ---
+  const copyTimers = new WeakMap();
+  function resetCopyBtnState(btn) {
+    const prev = copyTimers.get(btn);
+    if (prev) {
+      clearTimeout(prev);
+      copyTimers.delete(btn);
+    }
+    btn.classList.remove('copied');
+    btn.textContent = I18N[currentLang]['common.copy'];
+  }
+
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const el = document.getElementById(btn.getAttribute('data-copy-target'));
       if (!el) return;
       try {
         await navigator.clipboard.writeText(el.textContent.trim());
+        const prev = copyTimers.get(btn);
+        if (prev) clearTimeout(prev);
         btn.classList.add('copied');
         btn.textContent = I18N[currentLang]['common.copied'];
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          btn.textContent = I18N[currentLang]['common.copy'];
-        }, 1600);
+        copyTimers.set(btn, setTimeout(() => resetCopyBtnState(btn), 1600));
       } catch {
         const r = document.createRange();
         r.selectNodeContents(el);
@@ -1130,8 +1385,10 @@
   }
 
   // --- Initialize ---
+  initAndroidQrModal();
   applyI18n(currentLang);
   fetchLatestRelease();
+  fetchLatestAndroidRelease();
   startTunnelRat();
   initCatAndMouse();
   initScrollReveal();

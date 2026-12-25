@@ -83,6 +83,8 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
         </a>
 
+        <a class="btn small btn-web-nav" href="https://web.ifly.qzz.io" target="_blank" rel="noopener noreferrer" data-i18n="nav.web">Web 端</a>
+
         <a class="btn small" href="#download" data-i18n="nav.download">下载</a>
       </div>
     </div>
@@ -148,6 +150,16 @@
               <a class="btn btn-cf" href="https://gh.ifly.qzz.io/remote-assist-tool/download/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.dlCf">下载 v2.0.3（Cloudflare 加速）</a>
               <a class="btn ghost" href="https://gh.ifly.qzz.io/remote-assist-tool/master/MCP_SETUP.md" target="_blank" rel="noopener noreferrer" data-i18n="cta.mcpDocCf">查看 MCP_SETUP.md（Cloudflare 加速）</a>
             </div>
+            <div class="cta-row">
+              <button class="btn btn-android" type="button" data-open-android-qr="cf">
+                <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/></svg>
+                <span data-i18n="cta.dlAndroid">Android 客户端 v0.0.1（扫码 · CF 加速）</span>
+              </button>
+              <a class="btn btn-web-share" href="https://web.ifly.qzz.io/share/" target="_blank" rel="noopener noreferrer">
+                <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>
+                <span data-i18n="cta.webShare">浏览器零安装共享（Web /share）</span>
+              </a>
+            </div>
           </div>
 
           <div class="install-card">
@@ -163,7 +175,7 @@
             </div>
           </div>
 
-          <p class="meta" data-i18n-html="hero.meta">开源 MIT 协议 · Linux / macOS / Windows 单文件 · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a></p>
+          <p class="meta" data-i18n-html="hero.meta">开源 MIT 协议 · Linux / macOS / Windows / Android / 在线 Web · <a href="https://github.com/kegechen/remote-assist-tool/releases/latest" target="_blank" rel="noopener noreferrer">含 SHA256 校验</a></p>
         </div>
 
         <!-- Flagship Interactive Live Stage -->
@@ -238,12 +250,12 @@
     <section class="band band-surface" id="channels">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow" data-i18n="ch.eyebrow">两种通道</p>
-          <h2 data-i18n="ch.title">AI 远程调试，或经典 SSH，一个工具全包。</h2>
-          <p class="sub" data-i18n-html="ch.sub">客户端两端用同一个二进制：远端跑 <code>share</code>，本地跑 <code>help</code>。无需在被协助机器上折腾防火墙或安装额外服务端。</p>
+          <p class="eyebrow" data-i18n="ch.eyebrow">多端形态</p>
+          <h2 data-i18n="ch.title">CLI、SSH、在线 Web 到 Android，按场景随手选用。</h2>
+          <p class="sub" data-i18n-html="ch.sub">同一套加密协助协议覆盖桌面命令行、零安装浏览器与 Android 手机端：无需公网 IP，无需折腾防火墙或额外服务端。</p>
         </div>
 
-        <div class="bento-grid bento-3">
+        <div class="bento-grid bento-2">
           <article class="bento-card reveal">
             <div class="bento-top">
               <span class="bento-icon" aria-hidden="true">
@@ -271,10 +283,41 @@
               <span class="bento-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
               </span>
-              <span class="bento-metric">WebUI</span>
+              <span class="bento-metric">Web</span>
             </div>
-            <h3 data-i18n="ch.c3Title">浏览器 WebUI 控制台</h3>
-            <p data-i18n-html="ch.c3Desc">提供可选的 <code>remote-assist-webui</code>，复用同一套 MCP 工具，不接 AI 也能在浏览器里查看进程、传文件、跑命令，配合 <code>--enable-desktop</code> 还可流畅远程桌面。</p>
+            <h3 data-i18n="ch.c3Title">浏览器在线 Web（控制 + 共享）</h3>
+            <p data-i18n-html="ch.c3Desc">Go WASM 纯浏览器运行，双端零安装：打开 <code>web.ifly.qzz.io</code> 输入协助码即可远程操控终端、文件与桌面；被协助方打开 <code>/share</code> 无需装任何软件即可共享屏幕、摄像头或目录（支持 WebRTC 局域网直连）。</p>
+            <div class="bento-action">
+              <a class="bento-link" href="https://web.ifly.qzz.io" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="ch.c3Action">打开 Web 控制端</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="bento-link bento-link-sub" href="https://web.ifly.qzz.io/share/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="ch.c3Share">浏览器零安装共享</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="bento-icon bento-icon-android" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M10 6h4"/></svg>
+              </span>
+              <span class="bento-metric">Android</span>
+            </div>
+            <h3 data-i18n="ch.c4Title">Android 手机共享端</h3>
+            <p data-i18n-html="ch.c4Desc">原生零依赖 APK（<code>arm64-v8a</code>），一键生成协助码。支持硬件 H.265/H.264 低延迟投屏、无障碍远程触控、外部存储文件访问，以及 Android 11+ 免电脑无线 ADB 自连提权（<code>uid=2000</code> PTY / <code>logcat</code> / <code>dumpsys</code>）。</p>
+            <div class="bento-action">
+              <button class="bento-link bento-link-android" type="button" data-open-android-qr="cf">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/></svg>
+                <span data-i18n="ch.c4Download">扫码下载 APK（CF 加速）</span>
+              </button>
+              <a class="bento-link bento-link-sub" href="https://github.com/kegechen/remote-assist-android" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="ch.c4Repo">Android 仓库</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
           </article>
         </div>
 
@@ -512,6 +555,10 @@
     <div class="wrap foot-wrap">
       <span data-i18n="footer.copy">Remote Assist Tool · MIT License · © 2026 kegechen</span>
       <div class="foot-links">
+        <a href="https://web.ifly.qzz.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.web">在线 Web 端</a>
+        <a href="https://web.ifly.qzz.io/share/" target="_blank" rel="noopener noreferrer" data-i18n="footer.webShare">Web 共享端</a>
+        <a href="https://gh.ifly.qzz.io/remote-assist-android/download/latest" target="_blank" rel="noopener noreferrer" data-open-android-qr="cf" data-i18n="footer.android">Android 下载</a>
+        <a href="https://github.com/kegechen/remote-assist-android" target="_blank" rel="noopener noreferrer" data-i18n="footer.androidGh">Android GitHub</a>
         <a href="https://github.com/kegechen/remote-assist-tool" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/kegechen/remote-assist-tool/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/kegechen/remote-assist-tool/blob/master/README.zh-CN.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.docs">中文文档</a>
@@ -522,6 +569,47 @@
     </div>
   </footer>
 
+  <!-- Android APK QR Download Modal -->
+  <div class="qr-modal" id="androidQrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+    <div class="qr-backdrop" data-close-qr></div>
+    <div class="qr-sheet">
+      <div class="qr-head">
+        <div class="qr-title-wrap">
+          <h3 id="qrModalTitle" data-i18n="qr.title">下载 Android 客户端</h3>
+          <span class="qr-ver-badge" id="qrVersionBadge">v0.0.1 · arm64-v8a</span>
+        </div>
+        <button class="qr-close" id="qrCloseBtn" type="button" data-close-qr aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <p class="qr-sub" data-i18n="qr.sub">手机相机或微信扫码即可直接下载 APK（Android 8.0+，无需配置）</p>
+
+      <div class="qr-mirror-bar">
+        <div class="seg" role="tablist" aria-label="Android download mirror">
+          <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-qr-src="cf" data-i18n="qr.mirrorCf">Cloudflare 加速（推荐）</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-qr-src="github" data-i18n="qr.mirrorGh">GitHub 直连</button>
+        </div>
+      </div>
+
+      <div class="qr-stage">
+        <div class="qr-frame" id="qrSvgWrap"></div>
+        <div class="qr-scan-hint" id="qrScanHint" aria-live="polite">当前线路：Cloudflare 加速（国内推荐）</div>
+      </div>
+
+      <div class="qr-url-box">
+        <code id="qrUrlText">https://gh.ifly.qzz.io/remote-assist-android/download/v0.0.1/remote-assist-android-v0.0.1-arm64-v8a.apk</code>
+        <button class="copy" id="qrCopyBtn" data-copy-target="qrUrlText" type="button" data-i18n="common.copy">复制</button>
+      </div>
+
+      <div class="qr-actions">
+        <a class="btn btn-cf" id="qrDownloadBtn" href="https://gh.ifly.qzz.io/remote-assist-android/download/v0.0.1/remote-assist-android-v0.0.1-arm64-v8a.apk" target="_blank" rel="noopener noreferrer" data-i18n="qr.directDl">直接下载 APK</a>
+        <a class="btn ghost" id="qrReleasesBtn" href="https://gh.ifly.qzz.io/remote-assist-android/download/latest" target="_blank" rel="noopener noreferrer" data-i18n="qr.allReleases">全部版本 / SHA256</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
