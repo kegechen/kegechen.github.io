@@ -1,0 +1,745 @@
+/* ==========================================================================
+   iFlyTerm — Interactive Demo Stage, Architecture Switcher, QR Modal & i18n
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const REPO = 'kegechen/iflyterm';
+  const CF_PREFIX = 'https://gh.ifly.qzz.io/';
+  const VERSION_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+  let currentLang = 'zh';
+  let latestVersion = 'v0.5.0';
+  let currentQrMirror = 'cf';
+  let currentInstallOs = 'win';
+  let currentDemo = 'chat';
+  let currentDemoOs = 'win';
+  let currentArchMode = 'relay';
+  let demoPaused = false;
+  let demoTimers = [];
+
+  try {
+    const saved = localStorage.getItem('iflyterm_lang');
+    if (saved === 'en' || saved === 'zh') currentLang = saved;
+  } catch {}
+
+  const I18N = {
+    zh: {
+      'meta.title': 'iFlyTerm：把桌面终端与 AI 对话，装进口袋',
+      'nav.qr': '扫码装 App',
+      'nav.download': '下载',
+      'common.copy': '复制',
+      'common.copied': '已复制',
+      'hero.badge': '{version} · Windows / macOS / Linux + Android 多主机随行',
+      'hero.title': '把桌面终端与 AI 对话，装进口袋。<span>离开工位，思路不断线。</span>',
+      'hero.lede': '零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。无需公网 IP，支持<b>零信任 E2EE 中转</b>、<b>内置 Tailscale</b> 与<b>局域网直连</b>，多台电脑毫秒热切。',
+      'cta.dlAndroid': 'Android 客户端 {version}（扫码 · CF 加速）',
+      'cta.dlWinCf': 'Windows 服务端 {version}（CF 加速）',
+      'cta.dlAllGh': '全部平台包 / SHA256（GitHub Releases）',
+      'cta.e2eeDoc': '阅读零信任 E2EE 架构文档',
+      'install.relay': '自建 Relay',
+      'hero.meta': 'MIT 开源协议 · Windows / macOS / Linux 零依赖单文件 + 原生 Android · <a href="https://github.com/kegechen/iflyterm/releases/latest" target="_blank" rel="noopener noreferrer">官方签名与 SHA256SUMS 校验</a>',
+      'demo.tabChat': 'AI 对话与发图',
+      'demo.tabHosts': '多主机热切',
+      'demo.tabTerm': '原生终端视图',
+      'demo.pause': '暂停',
+      'demo.resume': '继续',
+      'demo.replay': '重播',
+      'exp.eyebrow': '原生移动体验',
+      'exp.title': '不只是把终端缩小，而是为手机重做交互。',
+      'exp.sub': '桌面端保持你的原有工作流不动，手机端自动将 AI CLI 输出解析为可读、可点、可复制、可发图的原生体验。',
+      'exp.c1Title': '多 CLI 对话流 + 横滑/卡片表格',
+      'exp.c1Desc': '原生支持 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code>、<code>pi</code>：思考过程可折叠、连续工具调用自动归并计数、代码块独立复制；宽表格支持<b>横向滚动、一键切卡片视图与全屏浏览</b>，6 列也不再挤成竖排。',
+      'exp.c2Title': '截图直传 Agent + 后台下载管理',
+      'exp.c2Desc': '手机一次选最多 4 张截图/照片，自动 EXIF 校正并加密上传到当前主机喂给 AI 分析，气泡内直接渲染缩略图；电脑文件与应用更新统一接入<b>后台下载管理</b>，支持 Range 断点续传与通知栏进度。',
+      'exp.c3Title': '跨平台多主机管理与无缝热切',
+      'exp.c3Desc': '同时绑定多台 Windows、macOS、Linux 电脑，首页顶部胶囊一键切换：自动按主机隔离 <code>0600</code> 凭据、WebSocket、下载队列、WebView 存储与系统通知，内置 <code>tsnet</code> 复用实现毫秒级热切。',
+      'exp.c4Title': '内置 xterm.js 终端 + 状态通知',
+      'exp.c4Desc': '随时从对话一键切入原始交互终端，配备 <code>Ctrl+C</code> / <code>Esc</code> / <code>Alt+M</code> / 方向键快捷条；支持待发送队列、中途引导插话，以及<b>完成 / 需审核 / 出错</b>本地推送提醒与 Context Token 监控。',
+      'relay.badge': '零信任 E2EE 中转 · 无需 VPN',
+      'relay.title': '自建单文件 <code>tailterm-relay</code>：公网无感穿透，中继节点零明文可见。',
+      'relay.desc': '中继服务只是不可信的哑管道——手机与电脑端到端直建 <b>TLS 1.3 双向 SPKI 指纹钉扎 mTLS</b>（禁用 Session Tickets），配对采用 128-bit 通道绑定一次性链接，手机扫码即连，可随时 <code>devices revoke</code> 毫秒级吊销；还内置私网/Tailscale 专属实时运维看板（<code>--admin-listen</code>）。',
+      'relay.cmdLabel': '电脑端一键开启 5 分钟配对窗口',
+      'relay.p1': '<b>零明文泄露：</b>公网中继仅转发密文帧，无法解密任何终端内容或文件',
+      'relay.p2': '<b>极低资源占用：</b>单文件静态 Go 二进制，systemd 硬限 <code>GOMEMLIMIT=96MiB</code>',
+      'relay.p3': '<b>私网统计看板：</b><code>--admin-listen</code> 仅允许回环/内网/Tailscale 查看在线节点与流量趋势',
+      'tr.eyebrow': '三种连接模式',
+      'tr.title': '公网、Tailscale、局域网，每台主机独立选用。',
+      'tr.sub': '无需改变电脑网络环境：家里电脑走零信任公网中转，公司内网机器走内置 Tailscale，同一 Wi-Fi 下直接局域网直连。',
+      'tr.modeRelay': '零信任 E2EE 中转',
+      'tr.modeTsnet': '内置 Tailscale (tsnet)',
+      'tr.modeDirect': '局域网 / 反代直连',
+      'sec.eyebrow': '安全与工程细节',
+      'sec.title': '为长期日常使用打磨每一处边界。',
+      'sec.sub': '把你的开发机暴露给手机不是小事——从密码学钉扎、文件下载防护到自升级强校验，每一层默认按 Fail-Closed 设计。',
+      'sec.f1Title': '指纹钉扎与 MITM 变更告警',
+      'sec.f1Desc': '配对时核对电脑 64 位 SPKI 公钥指纹并本地钉扎；若相同节点 ID 出现指纹变化立即弹出高危警告，阻断中间人冒充。',
+      'sec.f2Title': '三端零依赖一键托管',
+      'sec.f2Desc': 'Go 纯静态编译，覆盖 Win/macOS/Linux；附带 <code>install.ps1</code> 与 <code>install.sh</code>，自动注册 Windows 计划任务、macOS <code>launchd</code> 或 Linux <code>systemd --user</code>。',
+      'sec.f3Title': '文件传输纵深防护',
+      'sec.f3Desc': '下载接口拦截 <code>.ssh</code>、<code>.aws</code>、<code>.env</code>、密钥与符号链接逃逸，防 FIFO 阻塞与 TOCTOU；图片上传按魔数严控格式并自动定期清理。',
+      'sec.f4Title': '三级加速自升级 + 强校验',
+      'sec.f4Desc': '优先 Cloudflare 加速，失败自动降级公共代理与 GitHub 直连；更新包存私有目录并在下载完成与安装前两次比对权威 SHA-256。',
+      'sec.f5Title': '克制统一的深浅主题卡片',
+      'sec.f5Desc': '浅色/深色/跟随系统一键切换，全应用零原生割裂弹窗，统一底部卡片交互；公网短时抖动原地静默重连不打扰。',
+      'sec.f6Title': '全开源与自动化正式构建',
+      'sec.f6Desc': '服务端、中继与 Android 源码全部 MIT 开源；GitHub Actions 自动跑三端 -race 单测、编 16KB 页对齐 .so 并签署正式 APK。',
+      'cta.title': '离开工位，不中断每一次构建与对话。',
+      'cta.desc': '完全开源，MIT 协议，扫码装上 App，一分钟连上你的主力开发机。',
+      'cta.finalQr': '扫码下载 Android APK',
+      'cta.finalRepo': 'GitHub 仓库',
+      'footer.copy': 'iFlyTerm · MIT License · © 2026 kegechen',
+      'footer.android': 'Android 扫码下载',
+      'footer.e2ee': 'E2EE 协议设计',
+      'footer.multiHost': '跨平台多主机架构',
+      'footer.rat': 'Remote Assist Tool',
+      'footer.blog': '返回博客',
+      'qr.title': '下载 iFlyTerm Android 客户端',
+      'qr.sub': '手机相机或浏览器扫码即可直接下载官方签名 APK（Android 7.0+，支持应用内后续自动检查更新）',
+      'qr.mirrorCf': 'Cloudflare 加速（推荐）',
+      'qr.mirrorGh': 'GitHub 直连',
+      'qr.scanHintCf': '当前线路：Cloudflare 加速（国内推荐）',
+      'qr.scanHintGh': '当前线路：GitHub 直连',
+      'qr.directDl': '直接下载 APK',
+      'qr.allReleases': '全部平台 / SHA256'
+    },
+    en: {
+      'meta.title': 'iFlyTerm: Carry Your Desktop Terminal & AI Chats in Your Pocket',
+      'nav.qr': 'Get App',
+      'nav.download': 'Download',
+      'common.copy': 'Copy',
+      'common.copied': 'Copied',
+      'hero.badge': '{version} · Windows / macOS / Linux + Native Android Multi-Host',
+      'hero.title': 'Carry your desktop terminal & AI chats.<span>Never lose momentum away from your desk.</span>',
+      'hero.lede': 'Zero-intrusion terminal mirroring for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>. Connect over <b>Zero-Trust E2EE Relay</b>, <b>embedded Tailscale</b>, or <b>LAN Direct</b> with sub-50ms multi-host hot switching.',
+      'cta.dlAndroid': 'Android App {version} (QR · Cloudflare)',
+      'cta.dlWinCf': 'Windows Server {version} (Cloudflare)',
+      'cta.dlAllGh': 'All Platforms / SHA256 (GitHub Releases)',
+      'cta.e2eeDoc': 'Read Zero-Trust E2EE Architecture',
+      'install.relay': 'Self-Host Relay',
+      'hero.meta': 'MIT Open Source · Zero-dependency Go binaries (Win/macOS/Linux) + Native Android · <a href="https://github.com/kegechen/iflyterm/releases/latest" target="_blank" rel="noopener noreferrer">Official Signed &amp; SHA256SUMS</a>',
+      'demo.tabChat': 'AI Chat & Images',
+      'demo.tabHosts': 'Multi-Host Swap',
+      'demo.tabTerm': 'Raw Terminal',
+      'demo.pause': 'Pause',
+      'demo.resume': 'Resume',
+      'demo.replay': 'Replay',
+      'exp.eyebrow': 'Mobile-First Experience',
+      'exp.title': 'Not a tiny shrunken terminal—rebuilt for your phone.',
+      'exp.sub': 'Keep your desktop workflow untouched while iFlyTerm turns AI CLI sessions into readable, tappable, image-ready native conversations.',
+      'exp.c1Title': 'Multi-CLI Chat + Scrollable/Card Tables',
+      'exp.c1Desc': 'Native support for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>: collapsible thinking blocks, folded tool-call counters, per-block copyable code cards, and <b>horizontal-scroll / card-mode / fullscreen Markdown tables</b>.',
+      'exp.c2Title': 'Screenshot Upload + Background Download Manager',
+      'exp.c2Desc': 'Send up to 4 screenshots or photos per message with automatic EXIF rotation and bubble thumbnails; host file downloads and app self-updates run non-blocking in the <b>Download Manager</b> with HTTP Range resume.',
+      'exp.c3Title': 'Cross-Platform Multi-Host Hot Switching',
+      'exp.c3Desc': 'Bind multiple Windows, macOS, and Linux machines and switch from the header pill in milliseconds—with strict per-host isolation for <code>0600</code> tokens, WebSockets, WebView cookies, downloads, and notifications.',
+      'exp.c4Title': 'Embedded xterm.js + Live State Alerts',
+      'exp.c4Desc': 'Drop into the live interactive PTY anytime with mobile shortcut keys (<code>Ctrl+C</code>, <code>Esc</code>, <code>Alt+M</code>, arrows), queued/steer prompts, Context Token telemetry, and local Done / Review / Error notifications.',
+      'relay.badge': 'Zero-Trust E2EE Relay · No VPN',
+      'relay.title': 'Single-binary <code>tailterm-relay</code>: public traversal with zero plaintext visibility.',
+      'relay.desc': 'The relay acts strictly as an untrusted dumb pipe—phone and PC establish end-to-end <b>TLS 1.3 mutual SPKI-pinned Ed25519 mTLS</b> (Session Tickets disabled) over yamux, paired once via 128-bit channel-bound QR and revocable in milliseconds, plus a private-only <code>--admin-listen</code> dashboard.',
+      'relay.cmdLabel': 'Open a 5-minute one-time E2EE pairing window',
+      'relay.p1': '<b>Zero Plaintext Exposure:</b> Public relay forwards only ciphertext frames and cannot inspect payloads',
+      'relay.p2': '<b>Tiny Footprint:</b> Single static Go binary hardened with <code>GOMEMLIMIT=96MiB</code>',
+      'relay.p3': '<b>Private Admin Dashboard:</b> <code>--admin-listen</code> restricted to loopback/RFC1918/Tailscale for live telemetry',
+      'tr.eyebrow': 'Three Transport Modes',
+      'tr.title': 'Public Relay, Embedded Tailscale, or LAN—chosen per host.',
+      'tr.sub': 'Match every machine to its network: zero-trust relay for home workstations, embedded tsnet for private tailnets, or direct LAN on local Wi-Fi.',
+      'tr.modeRelay': 'Zero-Trust E2EE Relay',
+      'tr.modeTsnet': 'Embedded Tailscale (tsnet)',
+      'tr.modeDirect': 'LAN / Reverse Proxy',
+      'sec.eyebrow': 'Security & Craft',
+      'sec.title': 'Engineered fail-closed for daily developer machines.',
+      'sec.sub': 'From cryptographic fingerprint pinning to file-transfer sandboxing and verified self-updates, every boundary is hardened by default.',
+      'sec.f1Title': 'SPKI Pinning & MITM Change Alerts',
+      'sec.f1Desc': 'Verify and pin the host 64-hex Ed25519 SPKI fingerprint on pairing; any unexpected fingerprint change on the same node triggers a high-severity warning.',
+      'sec.f2Title': 'Zero-CGO Cross-Platform Daemons',
+      'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux with one-click <code>install.ps1</code> / <code>install.sh</code> for Scheduled Tasks, <code>launchd</code>, and <code>systemd --user</code>.',
+      'sec.f3Title': 'Hardened File & Image Transfers',
+      'sec.f3Desc': 'Downloads block <code>.ssh</code>, <code>.aws</code>, <code>.env</code>, symlink escapes, FIFOs, and TOCTOU; image uploads enforce raster magic bytes and automatic retention pruning.',
+      'sec.f4Title': '3-Tier Verified Self-Updates',
+      'sec.f4Desc': 'Cloudflare mirror first with automatic fallback to public proxies and GitHub Direct; APKs stay in app-private storage with double Fail-Closed SHA-256 verification.',
+      'sec.f5Title': 'Unified DayNight Sheet UI',
+      'sec.f5Desc': 'System, Light, and Dark themes with zero jarring native AlertDialogs; brief network blips reconnect quietly in place without intrusive popups.',
+      'sec.f6Title': '100% Open Source & Signed CI',
+      'sec.f6Desc': 'Server, relay, and Android app under MIT; GitHub Actions runs 3-OS -race tests, builds 16KB-aligned libtsnetbridge.so, and signs every official APK.',
+      'cta.title': 'Step away from your desk. Stay in flow.',
+      'cta.desc': '100% open source under MIT. Scan to install the Android app and pair your workstation in a minute.',
+      'cta.finalQr': 'Scan to Download Android APK',
+      'cta.finalRepo': 'GitHub Repo',
+      'footer.copy': 'iFlyTerm · MIT License · © 2026 kegechen',
+      'footer.android': 'Android APK (QR)',
+      'footer.e2ee': 'E2EE Design Spec',
+      'footer.multiHost': 'Cross-Platform Spec',
+      'footer.rat': 'Remote Assist Tool',
+      'footer.blog': 'Back to Blog',
+      'qr.title': 'Download iFlyTerm for Android',
+      'qr.sub': 'Scan with your phone camera to download the official signed APK (Android 7.0+, with built-in auto-updates).',
+      'qr.mirrorCf': 'Cloudflare Mirror (Fast)',
+      'qr.mirrorGh': 'GitHub Direct',
+      'qr.scanHintCf': 'Mirror: Cloudflare Accelerated',
+      'qr.scanHintGh': 'Mirror: GitHub Direct',
+      'qr.directDl': 'Download APK',
+      'qr.allReleases': 'All Releases / SHA256'
+    }
+  };
+
+  function formatCopy(str) {
+    return str.replaceAll('{version}', latestVersion);
+  }
+
+  function getApkUrl(mirror) {
+    const file = `iFlyTerm-${latestVersion}-arm64-release.apk`;
+    const raw = `https://github.com/${REPO}/releases/download/${latestVersion}/${file}`;
+    return mirror === 'github' ? raw : CF_PREFIX + raw;
+  }
+
+  function getWinServerUrl(mirror) {
+    const file = `iFlyTerm-server-${latestVersion}-windows-amd64.zip`;
+    const raw = `https://github.com/${REPO}/releases/download/${latestVersion}/${file}`;
+    return mirror === 'github' ? raw : CF_PREFIX + raw;
+  }
+
+  function updateVersionBoundElements() {
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k] && dict[k].includes('{version}')) {
+        el.textContent = formatCopy(dict[k]);
+      }
+    });
+    const winBtn = document.getElementById('btnServerCf');
+    if (winBtn) winBtn.href = getWinServerUrl('cf');
+    const footerApk = document.getElementById('footerAndroidLink');
+    if (footerApk) footerApk.href = getApkUrl('cf');
+    const modal = document.getElementById('androidQrModal');
+    if (modal && !modal.hidden) updateAndroidQrModal();
+  }
+
+  async function fetchLatestRelease() {
+    const CACHE_KEY = 'iflyterm_latest_release';
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && typeof cached.tag === 'string' && VERSION_RE.test(cached.tag) && Date.now() - cached.ts < 600000) {
+        if (cached.tag !== latestVersion) {
+          latestVersion = cached.tag;
+          updateVersionBoundElements();
+        }
+        return;
+      }
+    } catch {}
+    const endpoints = [
+      `${CF_PREFIX}https://api.github.com/repos/${REPO}/releases/latest`,
+      `https://api.github.com/repos/${REPO}/releases/latest`
+    ];
+    for (const url of endpoints) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        const res = await fetch(url, {
+          headers: { Accept: 'application/vnd.github+json' },
+          signal: ctrl.signal
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (typeof data.tag_name === 'string' && VERSION_RE.test(data.tag_name)) {
+          latestVersion = data.tag_name;
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ tag: latestVersion, ts: Date.now() })); } catch {}
+          updateVersionBoundElements();
+          return;
+        }
+      } catch {} finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+
+  // --- Install Command Capsule ---
+  const INSTALL_CMDS = {
+    win: '.\\scripts\\install.ps1 && tailterm pair --relay --wait',
+    unix: './install.sh && tailterm pair --relay --wait',
+    relay: 'sudo bash server/deploy/relay/install-relay.sh --public-host relay.example.com --admin-listen 127.0.0.1:18446'
+  };
+
+  const copyTimers = new WeakMap();
+  function resetCopyBtnState(btn) {
+    const prev = copyTimers.get(btn);
+    if (prev) {
+      clearTimeout(prev);
+      copyTimers.delete(btn);
+    }
+    btn.classList.remove('copied');
+    btn.textContent = I18N[currentLang]['common.copy'];
+  }
+
+  function resetAllCopyButtons() {
+    document.querySelectorAll('[data-copy-target]').forEach(resetCopyBtnState);
+  }
+
+  function updateInstallCmd(os) {
+    currentInstallOs = os;
+    const codeEl = document.getElementById('installCmd');
+    if (codeEl) codeEl.textContent = INSTALL_CMDS[os] || INSTALL_CMDS.win;
+    document.querySelectorAll('[data-install-os]').forEach((b) => {
+      const active = b.getAttribute('data-install-os') === os;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    const copyBtn = document.querySelector('[data-copy-target="installCmd"]');
+    if (copyBtn) resetCopyBtnState(copyBtn);
+  }
+
+  // --- Copy Buttons ---
+  async function writeClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  function initCopyButtons() {
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        try {
+          await writeClipboard(target.textContent.trim());
+          const prev = copyTimers.get(btn);
+          if (prev) clearTimeout(prev);
+          btn.classList.add('copied');
+          btn.textContent = I18N[currentLang]['common.copied'];
+          copyTimers.set(btn, setTimeout(() => resetCopyBtnState(btn), 1500));
+        } catch {}
+      });
+    });
+  }
+
+  // --- Interactive Live Dual-Pane Demo ---
+  const OS_META = {
+    win: { host: 'WIN11-WORK · ConPTY', prompt: 'PS D:\\src\\app>', hostPill: '● Win-Work' },
+    mac: { host: 'MacBook-M3 · POSIX PTY', prompt: 'mike@macbook ~/app %', hostPill: '● MacBook-M3' },
+    linux: { host: 'ubuntu-arm64 · POSIX PTY', prompt: 'dev@arm64:~/app$', hostPill: '● Linux-Arm64' }
+  };
+
+  function buildDemoSteps(mode, os, lang) {
+    const m = OS_META[os] || OS_META.win;
+    const zh = lang === 'zh';
+    if (mode === 'chat') {
+      return {
+        state: zh ? '执行中 · 3 个工具' : 'Running · 3 tools',
+        rightHost: 'E2EE · Connected',
+        steps: [
+          { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">claude</span>` },
+          { side: 'left', delay: 550, html: `<span class="t-green">✓</span> <span class="t-muted">tailterm mirrored session · PID 14956 · E2EE tunnel ready</span>` },
+          { side: 'right', delay: 900, html: `<div class="m-user"><div class="m-thumb-chip">🖼️ table_bug.png · 284 KB</div>${zh ? '这个 6 列表格在手机上被挤扁了，帮我改成横向滚动 + 卡片视图' : 'This 6-column table is squished on mobile—add horizontal scroll + card mode'}</div>` },
+          { side: 'left', delay: 1350, html: `<div class="t-box t-box-accent"><span class="t-accent">POST /api/agy/upload</span> → img_20261226_a8f2.png (EXIF OK)<br><span class="t-muted">Injected image path into active PTY via bracketed paste</span></div>` },
+          { side: 'right', delay: 1850, html: `<div class="m-tool"><span>⚡ <b>${zh ? '调用了 3 个工具' : '3 tool calls'}</b> · read_file / edit_file / compile</span><span>▸</span></div>` },
+          { side: 'right', delay: 2450, html: `<div class="m-ai">${zh ? '已改为原生横滑表格，点击右上角可一键切卡片视图：' : 'Switched to native scrollable table with one-tap card view:'}<div class="m-table-wrap"><div class="m-table-head"><span>${zh ? '表格 · 4列×2行 · 可横滑' : 'Table · 4×2 · Scrollable'}</span><span>${zh ? '卡片视图 · 全屏' : 'Card · Fullscreen'}</span></div><div class="m-table-scroll"><table class="m-table"><thead><tr><th>Platform</th><th>PTY</th><th>Transport</th><th>Status</th></tr></thead><tbody><tr><td>Windows</td><td>ConPTY</td><td>E2EE / TS</td><td>✓ Ready</td></tr><tr><td>macOS / Linux</td><td>POSIX</td><td>E2EE / TS</td><td>✓ Ready</td></tr></tbody></table></div></div></div>` }
+        ]
+      };
+    }
+    if (mode === 'hosts') {
+      return {
+        state: zh ? '热切 <50ms' : 'Hot Swap <50ms',
+        rightHost: '3 Hosts · Isolated',
+        steps: [
+          { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">tailterm list</span>` },
+          { side: 'left', delay: 650, html: `<div class="t-box"><span class="t-strong">[1]</span> claude — feature/v0.5.0 <span class="t-green">● running</span><br><span class="t-strong">[2]</span> pwsh — winbuild release <span class="t-muted">○ idle</span></div>` },
+          { side: 'right', delay: 1050, html: `<div class="m-host-row active"><div><b>Win-Work</b><div class="m-host-meta">Windows · E2EE Relay · Ed25519 ✓</div></div><span class="t-green">●</span></div>` },
+          { side: 'right', delay: 1550, html: `<div class="m-host-row"><div><b>MacBook-M3</b><div class="m-host-meta">macOS · tsnet 100.x · &lt;50ms swap</div></div><span class="t-muted">${zh ? '切入' : 'Switch'}</span></div>` },
+          { side: 'right', delay: 2050, html: `<div class="m-host-row"><div><b>Linux-Arm64</b><div class="m-host-meta">Linux · LAN Direct · bash</div></div><span class="t-muted">${zh ? '切入' : 'Switch'}</span></div>` },
+          { side: 'left', delay: 2550, html: `<span class="t-accent">→</span> <span class="t-muted">${zh ? '切换主机时自动取消旧 epoch 请求、隔离 Cookie 与下载队列' : 'Epoch guard cancels stale requests and isolates cookies & downloads'}</span>` }
+        ]
+      };
+    }
+    return {
+      state: zh ? '原始终端 · PTY' : 'Raw PTY Live',
+      rightHost: 'xterm.js WebView',
+      steps: [
+        { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">go test -race ./...</span>` },
+        { side: 'left', delay: 750, html: `<span class="t-green">ok</span>  wt-mirror          4.82s<br><span class="t-green">ok</span>  cmd/tailterm-relay 1.94s<br><span class="t-green">ok</span>  internal/relayproto 0.71s` },
+        { side: 'right', delay: 1150, html: `<div class="m-xterm">$ go test -race ./...<br><span style="color:#3fb950">PASS</span> all 3 packages · 0 data races<br>$ tailterm pair --relay --wait<br><span style="color:#58a6ff">E2EE fingerprint: 2e88fe82…a15a</span></div>` },
+        { side: 'right', delay: 1750, html: `<div class="m-keybar"><span class="m-key">Ctrl+C</span><span class="m-key">Esc</span><span class="m-key">Alt+M</span><span class="m-key">Tab</span><span class="m-key">↑</span><span class="m-key">↓</span></div>` },
+        { side: 'right', delay: 2250, html: `<div class="m-tool"><span>⬇ <b>iFlyTerm-v0.5.0.apk</b> · 100% SHA-256 ✓</span><span class="t-accent">${zh ? '安装' : 'Install'}</span></div>` }
+      ]
+    };
+  }
+
+  function clearDemoTimers() {
+    demoTimers.forEach((id) => clearTimeout(id));
+    demoTimers = [];
+  }
+
+  function runDemo(mode) {
+    currentDemo = mode;
+    clearDemoTimers();
+    const left = document.getElementById('demoLeft');
+    const right = document.getElementById('demoRight');
+    const leftHost = document.getElementById('demoLeftHost');
+    const rightHost = document.getElementById('demoRightHost');
+    const hostPill = document.getElementById('phoneHostPill');
+    const statePill = document.getElementById('phoneStatePill');
+    const card = document.getElementById('stageCard');
+    if (!left || !right) return;
+
+    const meta = OS_META[currentDemoOs] || OS_META.win;
+    const plan = buildDemoSteps(mode, currentDemoOs, currentLang);
+    if (card) card.dataset.os = currentDemoOs;
+    if (leftHost) leftHost.textContent = meta.host;
+    if (rightHost) rightHost.textContent = plan.rightHost;
+    if (hostPill) hostPill.textContent = meta.hostPill;
+    if (statePill) statePill.textContent = plan.state;
+
+    document.querySelectorAll('[data-demo]').forEach((b) => {
+      const active = b.getAttribute('data-demo') === mode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-demo-os]').forEach((b) => {
+      const active = b.getAttribute('data-demo-os') === currentDemoOs;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    left.innerHTML = '';
+    right.innerHTML = '';
+    const appendStep = (step) => {
+      const el = document.createElement('div');
+      el.className = step.side === 'left' ? 't-line' : 'm-item';
+      el.innerHTML = step.html;
+      (step.side === 'left' ? left : right).appendChild(el);
+    };
+    if (demoPaused) {
+      // Preserve a complete localized snapshot when paused instead of clearing the stage.
+      plan.steps.forEach(appendStep);
+      return;
+    }
+    plan.steps.forEach((step) => {
+      const t = setTimeout(() => {
+        if (demoPaused) return;
+        appendStep(step);
+      }, step.delay);
+      demoTimers.push(t);
+    });
+  }
+
+  // --- Transport Architecture Interactive Switcher ---
+  const ARCH_DATA = {
+    relay: {
+      status: 'TLS 1.3 Ed25519 mTLS · E2EE',
+      midOpacity: '1',
+      directOpacity: '1',
+      midKicker: 'RELAY · WSS :443 / :18445',
+      midTitle: 'tailterm-relay (Zero-Trust)',
+      midSub: 'Stateless Dumb Pipe · Stealth 404',
+      midLabel: 'WSS Ciphertext Relay · Zero Plaintext Access',
+      directLabel: 'Inner E2EE: TLS 1.3 mTLS + yamux',
+      leftSub: 'HostStore · Ed25519 Pinning',
+      zh: '<b>推荐公网模式（无需 VPN）：</b>手机与电脑均主动出站连接自建 <code>tailterm-relay</code>，在不可信中继之上直接协商 <b>TLS 1.3 双向 Ed25519 SPKI 指纹钉扎 mTLS</b> + yamux 多路复用，中继节点零明文可见。',
+      en: '<b>Recommended over Public Internet (No VPN):</b> Both phone and PC dial out to <code>tailterm-relay</code> and negotiate end-to-end <b>TLS 1.3 mutual Ed25519 SPKI-pinned mTLS</b> over yamux—the relay never sees plaintext.'
+    },
+    tsnet: {
+      status: 'Embedded tsnet · <50ms Hot Swap',
+      midOpacity: '0.45',
+      directOpacity: '1',
+      midKicker: 'TAILSCALE · DERP / COORD',
+      midTitle: 'WireGuard NAT Traversal',
+      midSub: 'Direct Peer-to-Peer Mesh',
+      midLabel: 'Signaling & DERP Fallback When Needed',
+      directLabel: 'Embedded libtsnetbridge.so · WireGuard Direct',
+      leftSub: 'tsnet.Server Reused Across Hosts',
+      zh: '<b>内置 Tailscale 引擎（无需系统 VPN）：</b>通过 16KB 页对齐的 <code>libtsnetbridge.so</code> 把 Tailscale 嵌入 App 内部，多台 Tailscale 主机间复用健康态 <code>tsnet.Server</code> 实现 <b>&lt;50ms 热切换</b>。',
+      en: '<b>Embedded Tailscale (No System VPN App):</b> Runs <code>tsnet</code> inside Android via 16KB-aligned <code>libtsnetbridge.so</code> and reuses the healthy <code>tsnet.Server</code> across hosts for <b>&lt;50ms hot switching</b>.'
+    },
+    direct: {
+      status: 'Direct LAN / HTTPS Proxy',
+      midOpacity: '0.16',
+      directOpacity: '1',
+      midKicker: 'NO RELAY REQUIRED',
+      midTitle: 'Zero External Hop',
+      midSub: 'Stays Inside Private Network',
+      midLabel: 'Bypassed in Direct Mode',
+      directLabel: 'Direct LAN (192.168.x.x) or Self-Hosted HTTPS',
+      leftSub: 'Cleartext Public HTTP Blocked',
+      zh: '<b>局域网 / 反代直连：</b>同一 Wi-Fi 下直连私网地址（如 <code>http://192.168.x.x:7681</code>）或自有 HTTPS 反向代理，零中间跳延迟；公网明文 HTTP 在客户端强制拦截。',
+      en: '<b>Direct LAN / HTTPS Proxy:</b> Connect straight to a private LAN IP or your own HTTPS reverse proxy with zero extra hops; cleartext HTTP to public hosts is strictly blocked.'
+    }
+  };
+
+  function updateArchMode(mode) {
+    currentArchMode = mode;
+    const d = ARCH_DATA[mode] || ARCH_DATA.relay;
+    const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const setOp = (id, v) => { const el = document.getElementById(id); if (el) el.style.opacity = v; };
+
+    setText('archStatus', d.status);
+    setText('svgMidKicker', d.midKicker);
+    setText('svgMidTitle', d.midTitle);
+    setText('svgMidSub', d.midSub);
+    setText('svgMidLabel', d.midLabel);
+    setText('svgDirectLabel', d.directLabel);
+    setText('svgLeftSub', d.leftSub);
+    setOp('svgMidNode', d.midOpacity);
+    setOp('svgMidPaths', d.midOpacity);
+    setOp('svgMidBadge', d.midOpacity);
+    setOp('svgDirectGroup', d.directOpacity);
+    setOp('svgDirectBadge', d.directOpacity);
+
+    const cap = document.getElementById('archCaption');
+    if (cap) cap.innerHTML = d[currentLang];
+
+    document.querySelectorAll('[data-arch]').forEach((b) => {
+      const active = b.getAttribute('data-arch') === mode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  // --- Android QR Download Modal ---
+  let lastQrTriggerEl = null;
+
+  function setBackgroundInert(on) {
+    document.querySelectorAll('body > nav, body > main, body > footer').forEach((el) => {
+      if ('inert' in el) el.inert = on;
+      if (on) el.setAttribute('aria-hidden', 'true');
+      else el.removeAttribute('aria-hidden');
+    });
+  }
+
+  function updateAndroidQrModal() {
+    const badge = document.getElementById('qrVersionBadge');
+    const svgWrap = document.getElementById('qrSvgWrap');
+    const urlEl = document.getElementById('qrUrlText');
+    const dlBtn = document.getElementById('qrDownloadBtn');
+    const hintEl = document.getElementById('qrScanHint');
+    if (!svgWrap || !urlEl) return;
+
+    const apkUrl = getApkUrl(currentQrMirror);
+    if (badge) badge.textContent = `${latestVersion} · arm64-v8a`;
+    urlEl.textContent = apkUrl;
+    if (dlBtn) {
+      dlBtn.href = apkUrl;
+      dlBtn.classList.toggle('btn-cf', currentQrMirror === 'cf');
+      dlBtn.classList.toggle('btn-primary', currentQrMirror !== 'cf');
+    }
+    if (hintEl) {
+      hintEl.textContent = I18N[currentLang][currentQrMirror === 'cf' ? 'qr.scanHintCf' : 'qr.scanHintGh'];
+    }
+    document.querySelectorAll('[data-qr-src]').forEach((tab) => {
+      const active = tab.getAttribute('data-qr-src') === currentQrMirror;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    const qrCopyBtn = document.getElementById('qrCopyBtn');
+    if (qrCopyBtn) resetCopyBtnState(qrCopyBtn);
+
+    if (window.RatQR && typeof window.RatQR.toSvg === 'function') {
+      try {
+        svgWrap.innerHTML = window.RatQR.toSvg(apkUrl, 3);
+      } catch {
+        svgWrap.textContent = apkUrl;
+      }
+    }
+  }
+
+  function openAndroidQrModal(preferredMirror, triggerEl) {
+    const modal = document.getElementById('androidQrModal');
+    if (!modal) return;
+    if (preferredMirror === 'cf' || preferredMirror === 'github') currentQrMirror = preferredMirror;
+    lastQrTriggerEl = triggerEl || document.activeElement;
+    updateAndroidQrModal();
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    setBackgroundInert(true);
+    const closeBtn = document.getElementById('qrCloseBtn');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeAndroidQrModal() {
+    const modal = document.getElementById('androidQrModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    setBackgroundInert(false);
+    if (lastQrTriggerEl && typeof lastQrTriggerEl.focus === 'function') lastQrTriggerEl.focus();
+    lastQrTriggerEl = null;
+  }
+
+  // --- Theme & Language ---
+  const THEME_ORDER = ['system', 'light', 'dark'];
+  function updateThemeTooltip() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn || !window.getThemeMode) return;
+    const mode = window.getThemeMode();
+    const labels = currentLang === 'zh'
+      ? { system: '主题：跟随系统', light: '主题：浅色', dark: '主题：深色' }
+      : { system: 'Theme: System', light: 'Theme: Light', dark: 'Theme: Dark' };
+    btn.title = labels[mode];
+    btn.dataset.mode = mode;
+  }
+
+  function applyI18n(lang) {
+    currentLang = lang;
+    try { localStorage.setItem('iflyterm_lang', lang); } catch {}
+    const dict = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = dict['meta.title'];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) el.textContent = formatCopy(dict[k]);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-html');
+      if (dict[k] !== undefined) el.innerHTML = formatCopy(dict[k]);
+    });
+    const langBtn = document.getElementById('langToggle');
+    if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    resetAllCopyButtons();
+    updateThemeTooltip();
+    updatePauseBtn();
+    updateArchMode(currentArchMode);
+    updateAndroidQrModal();
+    runDemo(currentDemo);
+  }
+
+  // --- Wire Events ---
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const cur = window.getThemeMode ? window.getThemeMode() : 'system';
+    const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
+    if (window.setThemeMode) window.setThemeMode(next);
+    updateThemeTooltip();
+  });
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    applyI18n(currentLang === 'zh' ? 'en' : 'zh');
+  });
+
+  document.querySelectorAll('[data-install-os]').forEach((b) => {
+    b.addEventListener('click', () => updateInstallCmd(b.getAttribute('data-install-os')));
+  });
+
+  document.querySelectorAll('[data-demo]').forEach((b) => {
+    b.addEventListener('click', () => {
+      demoPaused = false;
+      updatePauseBtn();
+      runDemo(b.getAttribute('data-demo'));
+    });
+  });
+
+  document.querySelectorAll('[data-demo-os]').forEach((b) => {
+    b.addEventListener('click', () => {
+      currentDemoOs = b.getAttribute('data-demo-os');
+      demoPaused = false;
+      updatePauseBtn();
+      runDemo(currentDemo);
+    });
+  });
+
+  function updatePauseBtn() {
+    const btn = document.getElementById('toggleDemo');
+    if (!btn) return;
+    btn.classList.toggle('playing', !demoPaused);
+    const span = btn.querySelector('span');
+    if (span) span.textContent = I18N[currentLang][demoPaused ? 'demo.resume' : 'demo.pause'];
+  }
+
+  document.getElementById('toggleDemo').addEventListener('click', () => {
+    demoPaused = !demoPaused;
+    if (demoPaused) clearDemoTimers();
+    updatePauseBtn();
+    if (!demoPaused) runDemo(currentDemo);
+  });
+
+  document.getElementById('replayDemo').addEventListener('click', () => {
+    demoPaused = false;
+    updatePauseBtn();
+    runDemo(currentDemo);
+  });
+
+  document.querySelectorAll('[data-arch]').forEach((b) => {
+    b.addEventListener('click', () => updateArchMode(b.getAttribute('data-arch')));
+  });
+
+  document.querySelectorAll('[data-open-android-qr]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openAndroidQrModal(el.getAttribute('data-open-android-qr') || 'cf', el);
+    });
+  });
+
+  document.querySelectorAll('[data-close-qr]').forEach((el) => {
+    el.addEventListener('click', closeAndroidQrModal);
+  });
+
+  document.querySelectorAll('[data-qr-src]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const src = tab.getAttribute('data-qr-src');
+      if (src === 'cf' || src === 'github') {
+        currentQrMirror = src;
+        updateAndroidQrModal();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('androidQrModal');
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') {
+      closeAndroidQrModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(
+        modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Navbar scroll shadow & Scroll Reveal
+  const nav = document.getElementById('nav');
+  const onScroll = () => { if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+
+  initCopyButtons();
+  updateInstallCmd('win');
+  applyI18n(currentLang);
+  fetchLatestRelease();
+})();
