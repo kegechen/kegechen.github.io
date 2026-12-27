@@ -89,7 +89,12 @@
       'footer.androidGh': 'Android GitHub',
       'footer.docs': '中文文档',
       'footer.mcpCf': 'MCP_SETUP.md (加速)',
-      'footer.deploy': '部署指南'
+      'footer.deploy': '部署指南',
+      'footer.iflyterm': 'iFlyTerm',
+      'footer.blog': '返回博客',
+      'friend.eyebrow': '友情链接 · 姊妹项目',
+      'friend.desc': '把桌面终端与 AI 对话装进口袋：Windows / macOS / Linux 零依赖服务端 + 原生 Android 客户端，E2EE 加密随时接力。',
+      'friend.cta': '前往了解 →'
     },
     en: {
       'meta.title': 'Remote Assist Tool: One Assist Code for AI Agents & SSH',
@@ -174,7 +179,12 @@
       'footer.androidGh': 'Android GitHub',
       'footer.docs': 'Chinese Docs',
       'footer.mcpCf': 'MCP_SETUP.md (CF)',
-      'footer.deploy': 'Deployment Guide'
+      'footer.deploy': 'Deployment Guide',
+      'footer.iflyterm': 'iFlyTerm',
+      'footer.blog': 'Back to Blog',
+      'friend.eyebrow': 'Sister Project · Friend Link',
+      'friend.desc': 'Carry your desktop terminal & AI chats in your pocket: zero-dependency Windows/macOS/Linux server + native Android app over E2EE relay.',
+      'friend.cta': 'Explore →'
     }
   };
 
