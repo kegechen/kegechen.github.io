@@ -106,7 +106,7 @@
               <button class="copy" data-copy-target="installCmd" type="button" data-i18n="common.copy">复制</button>
             </div>
             <div class="install">
-              <code id="installCmd">.\scripts\install.ps1 &amp;&amp; tailterm pair --relay --wait</code>
+              <code id="installCmd">.\scripts\install.ps1 &amp;&amp; iflyterm pair --relay --wait</code>
             </div>
           </div>
 
@@ -160,7 +160,7 @@
               <div class="term-pane">
                 <div class="pane-label">
                   <span class="dot-live"></span>
-                  <span>DESKTOP · tailterm</span>
+                  <span>DESKTOP · iflyterm</span>
                   <span class="pane-host" id="demoLeftHost">WIN11-WORK · ConPTY</span>
                 </div>
                 <div class="term-lines" id="demoLeft"></div>
@@ -249,13 +249,13 @@
               <span class="callout-pill" data-i18n="relay.badge">零信任 E2EE 中转 · 无需 VPN</span>
               <span class="callout-platforms">TLS 1.3 · Ed25519 mTLS · yamux</span>
             </div>
-            <h3 data-i18n-html="relay.title">自建单文件 <code>tailterm-relay</code>：公网无感穿透，中继节点零明文可见。</h3>
+            <h3 data-i18n-html="relay.title">自建单文件 <code>iflyterm-relay</code>：公网无感穿透，中继节点零明文可见。</h3>
             <p data-i18n-html="relay.desc">中继服务只是不可信的哑管道——手机与电脑端到端直建 <b>TLS 1.3 双向 SPKI 指纹钉扎 mTLS</b>（禁用 Session Tickets），配对采用 128-bit 通道绑定一次性链接，手机扫码即连，可随时 <code>devices revoke</code> 毫秒级吊销；还内置私网/Tailscale 专属实时运维看板（<code>--admin-listen</code>）。</p>
           </div>
           <div class="spotlight-cmd">
             <span class="callout-cmd-label" data-i18n="relay.cmdLabel">电脑端一键开启 5 分钟配对窗口</span>
             <div class="callout-cmd-box">
-              <code id="pairRelayCmd">tailterm pair --relay --relay-url wss://relay.example.com/v1 --wait</code>
+              <code id="pairRelayCmd">iflyterm pair --relay --relay-url wss://relay.example.com/v1 --wait</code>
               <button class="copy" data-copy-target="pairRelayCmd" type="button" data-i18n="common.copy">复制</button>
             </div>
             <ul class="callout-points">
@@ -302,7 +302,7 @@
               <g class="svg-node svg-fade" id="svgMidNode">
                 <rect x="336" y="12" width="248" height="92" rx="16" class="svg-card"/>
                 <text x="356" y="39" class="svg-kicker" id="svgMidKicker">RELAY · WSS :443 / :18445</text>
-                <text x="356" y="63" class="svg-heading" id="svgMidTitle">tailterm-relay (Zero-Trust)</text>
+                <text x="356" y="63" class="svg-heading" id="svgMidTitle">iflyterm-relay (Zero-Trust)</text>
                 <text x="356" y="85" class="svg-mono" id="svgMidSub">Stateless Dumb Pipe · Stealth 404</text>
               </g>
 
@@ -310,7 +310,7 @@
               <g class="svg-node">
                 <rect x="660" y="102" width="244" height="122" rx="16" class="svg-card"/>
                 <text x="680" y="131" class="svg-kicker">HOST · WIN / MAC / LINUX</text>
-                <text x="680" y="156" class="svg-heading">tailterm Daemon</text>
+                <text x="680" y="156" class="svg-heading">iflyterm Daemon</text>
                 <text x="680" y="179" class="svg-mono">ConPTY / POSIX PTY · HTTP/WS</text>
                 <text x="680" y="200" class="svg-muted">agy · claude · codex · pi</text>
               </g>
@@ -401,8 +401,8 @@
               </span>
               <span class="bento-tag">SHA-256</span>
             </div>
-            <h3 data-i18n="sec.f4Title">三级加速自升级 + 强校验</h3>
-            <p data-i18n="sec.f4Desc">优先 Cloudflare 加速，失败自动降级公共代理与 GitHub 直连；更新包存私有目录并在下载完成与安装前两次比对权威 SHA-256。</p>
+            <h3 data-i18n="sec.f4Title">全端三级加速自升级 + 强校验</h3>
+            <p data-i18n-html="sec.f4Desc">手机与电脑服务端均支持 Cloudflare 优先加速与自动降级；服务端支持后台静默下载、下次启动自动切换及 <code>iflyterm upgrade</code>，全程权威 SHA-256 强校验。</p>
           </article>
 
           <article class="bento-card reveal">
