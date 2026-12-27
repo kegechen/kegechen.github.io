@@ -58,7 +58,7 @@
       'exp.c4Title': '内置 xterm.js 终端 + 状态通知',
       'exp.c4Desc': '随时从对话一键切入原始交互终端，配备 <code>Ctrl+C</code> / <code>Esc</code> / <code>Alt+M</code> / 方向键快捷条；支持待发送队列、中途引导插话，以及<b>完成 / 需审核 / 出错</b>本地推送提醒与 Context Token 监控。',
       'relay.badge': '零信任 E2EE 中转 · 无需 VPN',
-      'relay.title': '自建单文件 <code>tailterm-relay</code>：公网无感穿透，中继节点零明文可见。',
+      'relay.title': '自建单文件 <code>iflyterm-relay</code>：公网无感穿透，中继节点零明文可见。',
       'relay.desc': '中继服务只是不可信的哑管道——手机与电脑端到端直建 <b>TLS 1.3 双向 SPKI 指纹钉扎 mTLS</b>（禁用 Session Tickets），配对采用 128-bit 通道绑定一次性链接，手机扫码即连，可随时 <code>devices revoke</code> 毫秒级吊销；还内置私网/Tailscale 专属实时运维看板（<code>--admin-listen</code>）。',
       'relay.cmdLabel': '电脑端一键开启 5 分钟配对窗口',
       'relay.p1': '<b>零明文泄露：</b>公网中继仅转发密文帧，无法解密任何终端内容或文件',
@@ -79,8 +79,8 @@
       'sec.f2Desc': 'Go 纯静态编译，覆盖 Win/macOS/Linux；附带 <code>install.ps1</code> 与 <code>install.sh</code>，自动注册 Windows 计划任务、macOS <code>launchd</code> 或 Linux <code>systemd --user</code>。',
       'sec.f3Title': '文件传输纵深防护',
       'sec.f3Desc': '下载接口拦截 <code>.ssh</code>、<code>.aws</code>、<code>.env</code>、密钥与符号链接逃逸，防 FIFO 阻塞与 TOCTOU；图片上传按魔数严控格式并自动定期清理。',
-      'sec.f4Title': '三级加速自升级 + 强校验',
-      'sec.f4Desc': '优先 Cloudflare 加速，失败自动降级公共代理与 GitHub 直连；更新包存私有目录并在下载完成与安装前两次比对权威 SHA-256。',
+      'sec.f4Title': '全端三级加速自升级 + 强校验',
+      'sec.f4Desc': '手机与电脑服务端均支持 Cloudflare 优先加速与自动降级；服务端支持后台静默下载、下次启动自动切换及 <code>iflyterm upgrade</code>，全程权威 SHA-256 强校验。',
       'sec.f5Title': '克制统一的深浅主题卡片',
       'sec.f5Desc': '浅色/深色/跟随系统一键切换，全应用零原生割裂弹窗，统一底部卡片交互；公网短时抖动原地静默重连不打扰。',
       'sec.f6Title': '全开源与自动化正式构建',
@@ -137,7 +137,7 @@
       'exp.c4Title': 'Embedded xterm.js + Live State Alerts',
       'exp.c4Desc': 'Drop into the live interactive PTY anytime with mobile shortcut keys (<code>Ctrl+C</code>, <code>Esc</code>, <code>Alt+M</code>, arrows), queued/steer prompts, Context Token telemetry, and local Done / Review / Error notifications.',
       'relay.badge': 'Zero-Trust E2EE Relay · No VPN',
-      'relay.title': 'Single-binary <code>tailterm-relay</code>: public traversal with zero plaintext visibility.',
+      'relay.title': 'Single-binary <code>iflyterm-relay</code>: public traversal with zero plaintext visibility.',
       'relay.desc': 'The relay acts strictly as an untrusted dumb pipe—phone and PC establish end-to-end <b>TLS 1.3 mutual SPKI-pinned Ed25519 mTLS</b> (Session Tickets disabled) over yamux, paired once via 128-bit channel-bound QR and revocable in milliseconds, plus a private-only <code>--admin-listen</code> dashboard.',
       'relay.cmdLabel': 'Open a 5-minute one-time E2EE pairing window',
       'relay.p1': '<b>Zero Plaintext Exposure:</b> Public relay forwards only ciphertext frames and cannot inspect payloads',
@@ -158,8 +158,8 @@
       'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux with one-click <code>install.ps1</code> / <code>install.sh</code> for Scheduled Tasks, <code>launchd</code>, and <code>systemd --user</code>.',
       'sec.f3Title': 'Hardened File & Image Transfers',
       'sec.f3Desc': 'Downloads block <code>.ssh</code>, <code>.aws</code>, <code>.env</code>, symlink escapes, FIFOs, and TOCTOU; image uploads enforce raster magic bytes and automatic retention pruning.',
-      'sec.f4Title': '3-Tier Verified Self-Updates',
-      'sec.f4Desc': 'Cloudflare mirror first with automatic fallback to public proxies and GitHub Direct; APKs stay in app-private storage with double Fail-Closed SHA-256 verification.',
+      'sec.f4Title': 'Full-Stack Verified Self-Updates',
+      'sec.f4Desc': 'Both Android and desktop servers use Cloudflare-first 3-tier mirrors with Fail-Closed SHA-256 verification; desktop daemons stage updates silently and switch automatically on next startup or via <code>iflyterm upgrade</code>.',
       'sec.f5Title': 'Unified DayNight Sheet UI',
       'sec.f5Desc': 'System, Light, and Dark themes with zero jarring native AlertDialogs; brief network blips reconnect quietly in place without intrusive popups.',
       'sec.f6Title': '100% Open Source & Signed CI',
@@ -257,8 +257,8 @@
 
   // --- Install Command Capsule ---
   const INSTALL_CMDS = {
-    win: '.\\scripts\\install.ps1 && tailterm pair --relay --wait',
-    unix: './install.sh && tailterm pair --relay --wait',
+    win: '.\\scripts\\install.ps1 && iflyterm pair --relay --wait',
+    unix: './scripts/install.sh && iflyterm pair --relay --wait',
     relay: 'sudo bash server/deploy/relay/install-relay.sh --public-host relay.example.com --admin-listen 127.0.0.1:18446'
   };
 
@@ -343,7 +343,7 @@
         rightHost: 'E2EE · Connected',
         steps: [
           { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">claude</span>` },
-          { side: 'left', delay: 550, html: `<span class="t-green">✓</span> <span class="t-muted">tailterm mirrored session · PID 14956 · E2EE tunnel ready</span>` },
+          { side: 'left', delay: 550, html: `<span class="t-green">✓</span> <span class="t-muted">iflyterm mirrored session · PID 14956 · E2EE tunnel ready</span>` },
           { side: 'right', delay: 900, html: `<div class="m-user"><div class="m-thumb-chip">🖼️ table_bug.png · 284 KB</div>${zh ? '这个 6 列表格在手机上被挤扁了，帮我改成横向滚动 + 卡片视图' : 'This 6-column table is squished on mobile—add horizontal scroll + card mode'}</div>` },
           { side: 'left', delay: 1350, html: `<div class="t-box t-box-accent"><span class="t-accent">POST /api/agy/upload</span> → img_20261226_a8f2.png (EXIF OK)<br><span class="t-muted">Injected image path into active PTY via bracketed paste</span></div>` },
           { side: 'right', delay: 1850, html: `<div class="m-tool"><span>⚡ <b>${zh ? '调用了 3 个工具' : '3 tool calls'}</b> · read_file / edit_file / compile</span><span>▸</span></div>` },
@@ -356,7 +356,7 @@
         state: zh ? '热切 <50ms' : 'Hot Swap <50ms',
         rightHost: '3 Hosts · Isolated',
         steps: [
-          { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">tailterm list</span>` },
+          { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">iflyterm list</span>` },
           { side: 'left', delay: 650, html: `<div class="t-box"><span class="t-strong">[1]</span> claude — feature/v0.5.0 <span class="t-green">● running</span><br><span class="t-strong">[2]</span> pwsh — winbuild release <span class="t-muted">○ idle</span></div>` },
           { side: 'right', delay: 1050, html: `<div class="m-host-row active"><div><b>Win-Work</b><div class="m-host-meta">Windows · E2EE Relay · Ed25519 ✓</div></div><span class="t-green">●</span></div>` },
           { side: 'right', delay: 1550, html: `<div class="m-host-row"><div><b>MacBook-M3</b><div class="m-host-meta">macOS · tsnet 100.x · &lt;50ms swap</div></div><span class="t-muted">${zh ? '切入' : 'Switch'}</span></div>` },
@@ -370,8 +370,8 @@
       rightHost: 'xterm.js WebView',
       steps: [
         { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">go test -race ./...</span>` },
-        { side: 'left', delay: 750, html: `<span class="t-green">ok</span>  wt-mirror          4.82s<br><span class="t-green">ok</span>  cmd/tailterm-relay 1.94s<br><span class="t-green">ok</span>  internal/relayproto 0.71s` },
-        { side: 'right', delay: 1150, html: `<div class="m-xterm">$ go test -race ./...<br><span style="color:#3fb950">PASS</span> all 3 packages · 0 data races<br>$ tailterm pair --relay --wait<br><span style="color:#58a6ff">E2EE fingerprint: 2e88fe82…a15a</span></div>` },
+        { side: 'left', delay: 750, html: `<span class="t-green">ok</span>  iflyterm/server    4.82s<br><span class="t-green">ok</span>  iflyterm-relay     1.94s<br><span class="t-green">ok</span>  internal/relayproto 0.71s` },
+        { side: 'right', delay: 1150, html: `<div class="m-xterm">$ go test -race ./...<br><span style="color:#3fb950">PASS</span> all 3 packages · 0 data races<br>$ iflyterm pair --relay --wait<br><span style="color:#58a6ff">E2EE fingerprint: 2e88fe82…a15a</span></div>` },
         { side: 'right', delay: 1750, html: `<div class="m-keybar"><span class="m-key">Ctrl+C</span><span class="m-key">Esc</span><span class="m-key">Alt+M</span><span class="m-key">Tab</span><span class="m-key">↑</span><span class="m-key">↓</span></div>` },
         { side: 'right', delay: 2250, html: `<div class="m-tool"><span>⬇ <b>iFlyTerm-v0.5.0.apk</b> · 100% SHA-256 ✓</span><span class="t-accent">${zh ? '安装' : 'Install'}</span></div>` }
       ]
@@ -443,13 +443,13 @@
       midOpacity: '1',
       directOpacity: '1',
       midKicker: 'RELAY · WSS :443 / :18445',
-      midTitle: 'tailterm-relay (Zero-Trust)',
+      midTitle: 'iflyterm-relay (Zero-Trust)',
       midSub: 'Stateless Dumb Pipe · Stealth 404',
       midLabel: 'WSS Ciphertext Relay · Zero Plaintext Access',
       directLabel: 'Inner E2EE: TLS 1.3 mTLS + yamux',
       leftSub: 'HostStore · Ed25519 Pinning',
-      zh: '<b>推荐公网模式（无需 VPN）：</b>手机与电脑均主动出站连接自建 <code>tailterm-relay</code>，在不可信中继之上直接协商 <b>TLS 1.3 双向 Ed25519 SPKI 指纹钉扎 mTLS</b> + yamux 多路复用，中继节点零明文可见。',
-      en: '<b>Recommended over Public Internet (No VPN):</b> Both phone and PC dial out to <code>tailterm-relay</code> and negotiate end-to-end <b>TLS 1.3 mutual Ed25519 SPKI-pinned mTLS</b> over yamux—the relay never sees plaintext.'
+      zh: '<b>推荐公网模式（无需 VPN）：</b>手机与电脑均主动出站连接自建 <code>iflyterm-relay</code>，在不可信中继之上直接协商 <b>TLS 1.3 双向 Ed25519 SPKI 指纹钉扎 mTLS</b> + yamux 多路复用，中继节点零明文可见。',
+      en: '<b>Recommended over Public Internet (No VPN):</b> Both phone and PC dial out to <code>iflyterm-relay</code> and negotiate end-to-end <b>TLS 1.3 mutual Ed25519 SPKI-pinned mTLS</b> over yamux—the relay never sees plaintext.'
     },
     tsnet: {
       status: 'Embedded tsnet · <50ms Hot Swap',
