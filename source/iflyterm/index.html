@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-i18n="meta.title">iFlyTerm：把桌面终端与 AI 对话，装进口袋</title>
-  <meta name="description" content="开源跨平台终端镜像与移动端 AI 对话接力工具：Windows / macOS / Linux 零依赖服务端 + 原生 Android 客户端，支持零信任 E2EE 公网中转、内置 Tailscale 与局域网直连，随时接力 agy、Claude Code、Codex、pi 对话与实时终端。" />
+  <meta name="description" content="开源跨平台终端镜像与移动端 AI 对话接力工具：Windows / macOS / Linux 零依赖服务端 + 原生 Android 客户端，零 Tailscale 强依赖，支持零信任 E2EE 公网中转、局域网直连与可选内置 Tailscale，随时接力 agy、Claude Code、Codex、pi 对话与实时终端。" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322C55E'/%3E%3Cstop offset='.52' stop-color='%2310B981'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cg transform='translate(52 53) scale(1.26) translate(-54 -54)'%3E%3Crect x='29.5' y='31' width='36' height='29' rx='6' fill='%23064E3B' fill-opacity='.38' stroke='%23D1FAE5' stroke-opacity='.65' stroke-width='2.2'/%3E%3Cpath d='M34.8 37.5L39.5 41.8L34.8 46.1M42.5 46.1H47.2' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M62 44C73.6 44 83 50.9 83 59.5C83 68.1 73.6 75 62 75C58.4 75 55 74.3 52 73.1C49.7 75.6 47 78.1 45.7 79.2C45 79.8 44.2 79.2 44.5 78.3C45.3 75.9 46.4 73.1 46.8 70.7C43.2 67.9 41 63.9 41 59.5C41 50.9 50.4 44 62 44Z' fill='%23fff'/%3E%3Ccircle cx='52.5' cy='59.5' r='3' fill='%2310B981'/%3E%3Ccircle cx='62' cy='59.5' r='3' fill='%2310B981'/%3E%3Ccircle cx='71.5' cy='59.5' r='3' fill='%2310B981'/%3E%3C/g%3E%3C/svg%3E" />
   <script>
     (() => {
       let mode = 'system';
@@ -39,11 +40,35 @@
     <div class="wrap nav-wrap">
       <a class="brand" href="#" id="brandLogo">
         <span class="term-brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <rect x="2" y="3" width="24" height="22" rx="6.5" stroke="currentColor" stroke-width="2"/>
-            <path d="M8.5 11.2 12.6 14.5 8.5 17.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M14.5 17.8h5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-            <circle class="brand-pulse" cx="20.6" cy="8.4" r="1.7" fill="#30d158"/>
+          <svg viewBox="0 0 108 108" fill="none">
+            <defs>
+              <linearGradient id="iftNavBg" x1="4" y1="4" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#22C55E"/>
+                <stop offset="0.52" stop-color="#10B981"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+              <radialGradient id="iftNavGlow" cx="26" cy="22" r="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="iftNavBub" x1="44" y1="44" x2="80" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#ECFDF5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="100" height="100" rx="22" fill="url(#iftNavBg)"/>
+            <rect x="4" y="4" width="100" height="100" rx="22" fill="url(#iftNavGlow)"/>
+            <g transform="translate(52 53) scale(1.26) translate(-54 -54)">
+              <rect x="31" y="33" width="36" height="29" rx="6" fill="#064E3B" fill-opacity="0.16"/>
+              <rect x="29.5" y="31" width="36" height="29" rx="6" fill="#064E3B" fill-opacity="0.36" stroke="#D1FAE5" stroke-opacity="0.62" stroke-width="2.2"/>
+              <path d="M34.8 37.5L39.5 41.8L34.8 46.1" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M42.5 46.1H47.2" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M63 46.2C74.6 46.2 84 53.1 84 61.7C84 70.3 74.6 77.2 63 77.2C59.4 77.2 56 76.5 53 75.3C50.7 77.8 48 80.3 46.7 81.4C46 82 45.2 81.4 45.5 80.5C46.3 78.1 47.4 75.3 47.8 72.9C44.2 70.1 42 66.1 42 61.7C42 53.1 51.4 46.2 63 46.2Z" fill="#064E3B" fill-opacity="0.2"/>
+              <path d="M62 44C73.6 44 83 50.9 83 59.5C83 68.1 73.6 75 62 75C58.4 75 55 74.3 52 73.1C49.7 75.6 47 78.1 45.7 79.2C45 79.8 44.2 79.2 44.5 78.3C45.3 75.9 46.4 73.1 46.8 70.7C43.2 67.9 41 63.9 41 59.5C41 50.9 50.4 44 62 44Z" fill="url(#iftNavBub)"/>
+              <circle cx="52.5" cy="59.5" r="3" fill="#10B981"/>
+              <circle cx="62" cy="59.5" r="3" fill="#10B981"/>
+              <circle cx="71.5" cy="59.5" r="3" fill="#10B981"/>
+            </g>
           </svg>
         </span>
         <span>iFlyTerm</span>
@@ -75,19 +100,19 @@
         <div class="hero-copy">
           <div class="hero-badge">
             <span class="hero-badge-dot"></span>
-            <span id="heroBadgeText" data-i18n="hero.badge">v0.5.0 · Windows / macOS / Linux + Android 多主机随行</span>
+            <span id="heroBadgeText" data-i18n="hero.badge">v0.6.0 · Windows / macOS / Linux + Android 多主机随行</span>
           </div>
 
           <h1 data-i18n-html="hero.title">把桌面终端与 AI 对话，装进口袋。<span>离开工位，思路不断线。</span></h1>
-          <p class="lede" data-i18n-html="hero.lede">零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。无需公网 IP，支持<b>零信任 E2EE 中转</b>、<b>内置 Tailscale</b> 与<b>局域网直连</b>，多台电脑毫秒热切。</p>
+          <p class="lede" data-i18n-html="hero.lede">零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。零 Tailscale 强依赖，支持<b>零信任 E2EE 中转</b>、<b>局域网直连</b>与可选<b>内置 Tailscale</b>，多台电脑毫秒热切。</p>
 
           <div class="cta-rows" id="download">
             <div class="cta-row">
               <button class="btn btn-android" type="button" data-open-android-qr="cf">
                 <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/></svg>
-                <span data-i18n="cta.dlAndroid">Android 客户端 v0.5.0（扫码 · CF 加速）</span>
+                <span data-i18n="cta.dlAndroid">Android 客户端 v0.6.0（扫码 · CF 加速）</span>
               </button>
-              <a class="btn btn-cf" id="btnServerCf" href="https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.5.0/iFlyTerm-server-v0.5.0-windows-amd64.zip" target="_blank" rel="noopener noreferrer" data-i18n="cta.dlWinCf">Windows 服务端 v0.5.0（CF 加速）</a>
+              <a class="btn btn-cf" id="btnServerCf" href="https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.6.0/iFlyTerm-server-v0.6.0-windows-amd64.zip" target="_blank" rel="noopener noreferrer" data-i18n="cta.dlWinCf">Windows 服务端 v0.6.0（CF 加速）</a>
             </div>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://github.com/kegechen/iflyterm/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.dlAllGh">全部平台包 / SHA256（GitHub Releases）</a>
@@ -204,8 +229,8 @@
               </span>
               <span class="bento-metric">AI Chat</span>
             </div>
-            <h3 data-i18n="exp.c1Title">多 CLI 对话流 + 横滑/卡片表格</h3>
-            <p data-i18n-html="exp.c1Desc">原生支持 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code>、<code>pi</code>：思考过程可折叠、连续工具调用自动归并计数、代码块独立复制；宽表格支持<b>横向滚动、一键切卡片视图与全屏浏览</b>，6 列也不再挤成竖排。</p>
+            <h3 data-i18n="exp.c1Title">多 CLI 对话流 · / 补全 · @ 短码引用</h3>
+            <p data-i18n-html="exp.c1Desc">原生支持 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code>、<code>pi</code>：实时 <code>/</code> 斜杠与参数补全、4 位短码 <code>#xxxx</code> 跨会话 <code>@</code> 补全、<b>电脑端持久化草稿同步</b>，以及横滑/卡片/全屏宽表格。</p>
           </article>
 
           <article class="bento-card reveal">
@@ -213,10 +238,10 @@
               <span class="bento-icon bento-icon-android" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
               </span>
-              <span class="bento-metric">v0.5.0</span>
+              <span class="bento-metric">v0.6.0</span>
             </div>
-            <h3 data-i18n="exp.c2Title">截图直传 Agent + 后台下载管理</h3>
-            <p data-i18n-html="exp.c2Desc">手机一次选最多 4 张截图/照片，自动 EXIF 校正并加密上传到当前主机喂给 AI 分析，气泡内直接渲染缩略图；电脑文件与应用更新统一接入<b>后台下载管理</b>，支持 Range 断点续传与通知栏进度。</p>
+            <h3 data-i18n="exp.c2Title">直点预览 · 断点下载 · 独立语音提醒</h3>
+            <p data-i18n-html="exp.c2Desc">图片与代码/Markdown <b>单击直开应用内预览</b>并支持顶栏一键下载；支持 HTTP Range 断点续传与时间戳卡片，内置 <b>OpenPeon 按需语音包</b>（无需电脑 Hook），完成/需审核/下载完成即时播报。</p>
           </article>
 
           <article class="bento-card reveal">
@@ -226,8 +251,8 @@
               </span>
               <span class="bento-metric">&lt;50ms</span>
             </div>
-            <h3 data-i18n="exp.c3Title">跨平台多主机管理与无缝热切</h3>
-            <p data-i18n-html="exp.c3Desc">同时绑定多台 Windows、macOS、Linux 电脑，首页顶部胶囊一键切换：自动按主机隔离 <code>0600</code> 凭据、WebSocket、下载队列、WebView 存储与系统通知，内置 <code>tsnet</code> 复用实现毫秒级热切。</p>
+            <h3 data-i18n="exp.c3Title">跨平台多主机热切 + 右滑历史归档</h3>
+            <p data-i18n-html="exp.c3Desc">同时绑定多台 Windows、macOS、Linux 电脑，按主机严格隔离凭据与队列；精简首页顶栏呈现网络类型与信号状态，历史会话支持<b>右滑标记完成</b>并收拢到更多历史（不回填旧记录）。</p>
           </article>
 
           <article class="bento-card reveal">
@@ -237,8 +262,8 @@
               </span>
               <span class="bento-metric">PTY</span>
             </div>
-            <h3 data-i18n="exp.c4Title">内置 xterm.js 终端 + 状态通知</h3>
-            <p data-i18n-html="exp.c4Desc">随时从对话一键切入原始交互终端，配备 <code>Ctrl+C</code> / <code>Esc</code> / <code>Alt+M</code> / 方向键快捷条；支持待发送队列、中途引导插话，以及<b>完成 / 需审核 / 出错</b>本地推送提醒与 Context Token 监控。</p>
+            <h3 data-i18n="exp.c4Title">顺滑 xterm.js 终端 + 任务脉冲监控</h3>
+            <p data-i18n-html="exp.c4Desc">优化移动端触控滑动与输入法弹起，对话与终端均配备<b>静止自动渐隐回底悬浮钮</b>；主会话与子 Agent/后台任务统一运行态并带脉冲监控面板，随时查 Context Token 与实时日志。</p>
           </article>
         </div>
 
@@ -399,10 +424,10 @@
               <span class="bento-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
               </span>
-              <span class="bento-tag">SHA-256</span>
+              <span class="bento-tag">Ed25519 + SHA-256</span>
             </div>
             <h3 data-i18n="sec.f4Title">全端三级加速自升级 + 强校验</h3>
-            <p data-i18n-html="sec.f4Desc">手机与电脑服务端均支持 Cloudflare 优先加速与自动降级；服务端支持后台静默下载、下次启动自动切换及 <code>iflyterm upgrade</code>，全程权威 SHA-256 强校验。</p>
+            <p data-i18n-html="sec.f4Desc">手机与电脑服务端均支持 Cloudflare 优先加速与自动降级；电脑服务端强制验证 <b>Ed25519 签名（<code>.sig</code>）</b>与 SHA-256 并支持下次启动自动切换，Android 端校验 SHA-256 与官方 APK 签名。</p>
           </article>
 
           <article class="bento-card reveal">
@@ -434,11 +459,35 @@
     <section class="band band-plain final">
       <div class="wrap reveal">
         <div class="final-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <rect x="6" y="10" width="52" height="44" rx="14" stroke="currentColor" stroke-width="2.6"/>
-            <path d="M20 26 29 33 20 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M33 40h12" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="47" cy="21" r="3.2" fill="#30d158"/>
+          <svg viewBox="0 0 108 108" fill="none">
+            <defs>
+              <linearGradient id="iftFinBg" x1="4" y1="4" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#22C55E"/>
+                <stop offset="0.52" stop-color="#10B981"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+              <radialGradient id="iftFinGlow" cx="26" cy="22" r="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="iftFinBub" x1="44" y1="44" x2="80" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#ECFDF5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="100" height="100" rx="22" fill="url(#iftFinBg)"/>
+            <rect x="4" y="4" width="100" height="100" rx="22" fill="url(#iftFinGlow)"/>
+            <g transform="translate(52 53) scale(1.26) translate(-54 -54)">
+              <rect x="31" y="33" width="36" height="29" rx="6" fill="#064E3B" fill-opacity="0.16"/>
+              <rect x="29.5" y="31" width="36" height="29" rx="6" fill="#064E3B" fill-opacity="0.36" stroke="#D1FAE5" stroke-opacity="0.62" stroke-width="2.2"/>
+              <path d="M34.8 37.5L39.5 41.8L34.8 46.1" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M42.5 46.1H47.2" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M63 46.2C74.6 46.2 84 53.1 84 61.7C84 70.3 74.6 77.2 63 77.2C59.4 77.2 56 76.5 53 75.3C50.7 77.8 48 80.3 46.7 81.4C46 82 45.2 81.4 45.5 80.5C46.3 78.1 47.4 75.3 47.8 72.9C44.2 70.1 42 66.1 42 61.7C42 53.1 51.4 46.2 63 46.2Z" fill="#064E3B" fill-opacity="0.2"/>
+              <path d="M62 44C73.6 44 83 50.9 83 59.5C83 68.1 73.6 75 62 75C58.4 75 55 74.3 52 73.1C49.7 75.6 47 78.1 45.7 79.2C45 79.8 44.2 79.2 44.5 78.3C45.3 75.9 46.4 73.1 46.8 70.7C43.2 67.9 41 63.9 41 59.5C41 50.9 50.4 44 62 44Z" fill="url(#iftFinBub)"/>
+              <circle cx="52.5" cy="59.5" r="3" fill="#10B981"/>
+              <circle cx="62" cy="59.5" r="3" fill="#10B981"/>
+              <circle cx="71.5" cy="59.5" r="3" fill="#10B981"/>
+            </g>
           </svg>
         </div>
         <h2 data-i18n="cta.title">离开工位，不中断每一次构建与对话。</h2>
@@ -478,7 +527,7 @@
       <div class="foot-links">
         <a href="https://github.com/kegechen/iflyterm" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/kegechen/iflyterm/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a id="footerAndroidLink" href="https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.5.0/iFlyTerm-v0.5.0-arm64-release.apk" target="_blank" rel="noopener noreferrer" data-open-android-qr="cf" data-i18n="footer.android">Android 扫码下载</a>
+        <a id="footerAndroidLink" href="https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.6.0/iFlyTerm-v0.6.0-arm64-release.apk" target="_blank" rel="noopener noreferrer" data-open-android-qr="cf" data-i18n="footer.android">Android 扫码下载</a>
         <a href="https://github.com/kegechen/iflyterm/blob/main/docs/relay-e2ee-design.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.e2ee">E2EE 协议设计</a>
         <a href="https://github.com/kegechen/iflyterm/blob/main/docs/cross-platform-multi-host-design.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.multiHost">跨平台多主机架构</a>
         <a href="https://kegechen.github.io/rat/" target="_blank" rel="noopener noreferrer" data-i18n="footer.rat">Remote Assist Tool</a>
@@ -494,7 +543,7 @@
       <div class="qr-head">
         <div class="qr-title-wrap">
           <h3 id="qrModalTitle" data-i18n="qr.title">下载 iFlyTerm Android 客户端</h3>
-          <span class="qr-ver-badge" id="qrVersionBadge">v0.5.0 · arm64-v8a</span>
+          <span class="qr-ver-badge" id="qrVersionBadge">v0.6.0 · arm64-v8a</span>
         </div>
         <button class="qr-close" id="qrCloseBtn" type="button" data-close-qr aria-label="Close">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -516,12 +565,12 @@
       </div>
 
       <div class="qr-url-box">
-        <code id="qrUrlText">https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.5.0/iFlyTerm-v0.5.0-arm64-release.apk</code>
+        <code id="qrUrlText">https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.6.0/iFlyTerm-v0.6.0-arm64-release.apk</code>
         <button class="copy" id="qrCopyBtn" data-copy-target="qrUrlText" type="button" data-i18n="common.copy">复制</button>
       </div>
 
       <div class="qr-actions">
-        <a class="btn btn-cf" id="qrDownloadBtn" href="https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.5.0/iFlyTerm-v0.5.0-arm64-release.apk" target="_blank" rel="noopener noreferrer" data-i18n="qr.directDl">直接下载 APK</a>
+        <a class="btn btn-cf" id="qrDownloadBtn" href="https://gh.ifly.qzz.io/https://github.com/kegechen/iflyterm/releases/download/v0.6.0/iFlyTerm-v0.6.0-arm64-release.apk" target="_blank" rel="noopener noreferrer" data-i18n="qr.directDl">直接下载 APK</a>
         <a class="btn ghost" id="qrReleasesBtn" href="https://github.com/kegechen/iflyterm/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="qr.allReleases">全部平台 / SHA256</a>
       </div>
     </div>
