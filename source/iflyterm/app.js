@@ -10,7 +10,7 @@
   const VERSION_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
   let currentLang = 'zh';
-  let latestVersion = 'v0.6.0';
+  let latestVersion = 'v0.7.0';
   let currentQrMirror = 'cf';
   let currentInstallOs = 'win';
   let currentDemo = 'chat';
