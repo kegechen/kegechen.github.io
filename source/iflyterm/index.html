@@ -131,7 +131,7 @@
               <button class="copy" data-copy-target="installCmd" type="button" data-i18n="common.copy">复制</button>
             </div>
             <div class="install">
-              <code id="installCmd">.\scripts\install.ps1 -Pair</code>
+              <code id="installCmd">irm https://gh.ifly.qzz.io/iflyterm/main/server/scripts/get.ps1 | iex</code>
             </div>
           </div>
 
@@ -404,8 +404,8 @@
               </span>
               <span class="bento-tag">CGO=0</span>
             </div>
-            <h3 data-i18n="sec.f2Title">三端零依赖一键托管</h3>
-            <p data-i18n-html="sec.f2Desc">Go 纯静态编译，覆盖 Win/macOS/Linux；附带 <code>install.ps1</code> 与 <code>install.sh</code>，自动注册 Windows 计划任务、macOS <code>launchd</code> 或 Linux <code>systemd --user</code>。</p>
+            <h3 data-i18n="sec.f2Title">一行命令全自动安装与交互引导</h3>
+            <p data-i18n-html="sec.f2Desc">Go 纯静态编译，覆盖 Win/macOS/Linux；一行命令通过 Cloudflare 加速下载并校验 SHA-256，交互选择中转 / Tailscale / 局域网直连，自动托管后台服务、放行私网防火墙并输出扫码二维码。</p>
           </article>
 
           <article class="bento-card reveal">

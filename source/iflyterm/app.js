@@ -75,8 +75,8 @@
       'sec.sub': '把你的开发机暴露给手机不是小事——从密码学钉扎、文件下载防护到自升级强校验，每一层默认按 Fail-Closed 设计。',
       'sec.f1Title': '指纹钉扎与 MITM 变更告警',
       'sec.f1Desc': '配对时核对电脑 64 位 SPKI 公钥指纹并本地钉扎；若相同节点 ID 出现指纹变化立即弹出高危警告，阻断中间人冒充。',
-      'sec.f2Title': '三端零依赖一键托管',
-      'sec.f2Desc': 'Go 纯静态编译，覆盖 Win/macOS/Linux；附带 <code>install.ps1</code> 与 <code>install.sh</code>，自动注册 Windows 计划任务、macOS <code>launchd</code> 或 Linux <code>systemd --user</code>。',
+      'sec.f2Title': '一行命令全自动安装与交互引导',
+      'sec.f2Desc': 'Go 纯静态编译，覆盖 Win/macOS/Linux；一行命令通过 Cloudflare 加速下载并校验 SHA-256，交互选择中转 / Tailscale / 局域网直连，自动托管后台服务、放行私网防火墙并输出扫码二维码。',
       'sec.f3Title': '文件传输纵深防护',
       'sec.f3Desc': '下载接口拦截 <code>.ssh</code>、<code>.aws</code>、<code>.env</code>、密钥与符号链接逃逸，防 FIFO 阻塞与 TOCTOU；图片上传按魔数严控格式并自动定期清理。',
       'sec.f4Title': '全端三级加速自升级 + 强校验',
@@ -158,8 +158,8 @@
       'sec.sub': 'From cryptographic fingerprint pinning to file-transfer sandboxing and verified self-updates, every boundary is hardened by default.',
       'sec.f1Title': 'SPKI Pinning & MITM Change Alerts',
       'sec.f1Desc': 'Verify and pin the host 64-hex Ed25519 SPKI fingerprint on pairing; any unexpected fingerprint change on the same node triggers a high-severity warning.',
-      'sec.f2Title': 'Zero-CGO Cross-Platform Daemons',
-      'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux with one-click <code>install.ps1</code> / <code>install.sh</code> for Scheduled Tasks, <code>launchd</code>, and <code>systemd --user</code>.',
+      'sec.f2Title': 'One-Line Auto Installer & Setup Wizard',
+      'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux: one command downloads via Cloudflare with SHA-256 verification, registers background daemons & private-only firewall rules, and prints a pairing QR for Relay, Tailscale, or LAN Direct.',
       'sec.f3Title': 'Hardened File & Image Transfers',
       'sec.f3Desc': 'Downloads block <code>.ssh</code>, <code>.aws</code>, <code>.env</code>, symlink escapes, FIFOs, and TOCTOU; image uploads enforce raster magic bytes and automatic retention pruning.',
       'sec.f4Title': 'Verified Full-Stack Self-Updates',
@@ -265,8 +265,8 @@
 
   // --- Install Command Capsule ---
   const INSTALL_CMDS = {
-    win: '.\\scripts\\install.ps1 -Pair',
-    unix: './scripts/install.sh --pair',
+    win: 'irm https://gh.ifly.qzz.io/iflyterm/main/server/scripts/get.ps1 | iex',
+    unix: 'curl -fsSL https://gh.ifly.qzz.io/iflyterm/main/server/scripts/install.sh | bash',
     relay: 'sudo bash server/deploy/relay/install-relay.sh --public-host relay.example.com --tls-cert /etc/iflyterm-relay/certs/fullchain.pem --tls-key /etc/iflyterm-relay/certs/privkey.pem --admin-listen 127.0.0.1:18446'
   };
 
@@ -469,8 +469,8 @@
       midLabel: 'Signaling & DERP Fallback When Needed',
       directLabel: 'Embedded libtsnetbridge.so · WireGuard Direct',
       leftSub: 'tsnet.Server Reused Across Hosts',
-      zh: '<b>内置 Tailscale 引擎（无需系统 VPN）：</b>通过 16KB 页对齐的 <code>libtsnetbridge.so</code> 把 Tailscale 嵌入 App 内部，多台 Tailscale 主机间复用健康态 <code>tsnet.Server</code> 实现 <b>&lt;50ms 热切换</b>。',
-      en: '<b>Embedded Tailscale (No System VPN App):</b> Runs <code>tsnet</code> inside Android via 16KB-aligned <code>libtsnetbridge.so</code> and reuses the healthy <code>tsnet.Server</code> across hosts for <b>&lt;50ms hot switching</b>.'
+      zh: '<b>内置 Tailscale 引擎（无需系统 VPN）：</b>安装向导自动检测 Tailscale 并输出 <code>iflyterm pair</code> 终端扫码二维码；手机端通过 16KB 页对齐的 <code>libtsnetbridge.so</code> 内置 Tailscale，多主机复用健康态 <code>tsnet.Server</code> 实现 <b>&lt;50ms 热切换</b>。',
+      en: '<b>Embedded Tailscale (No System VPN App):</b> The setup wizard auto-detects Tailscale and prints a terminal QR via <code>iflyterm pair</code>; Android runs <code>tsnet</code> inside 16KB-aligned <code>libtsnetbridge.so</code> for <b>&lt;50ms multi-host hot switching</b>.'
     },
     direct: {
       status: 'Direct LAN / HTTPS Proxy',
@@ -482,8 +482,8 @@
       midLabel: 'Bypassed in Direct Mode',
       directLabel: 'Direct LAN (192.168.x.x) or Self-Hosted HTTPS',
       leftSub: 'Cleartext Public HTTP Blocked',
-      zh: '<b>局域网 / 反代直连：</b>同一 Wi-Fi 下直连私网地址（如 <code>http://192.168.x.x:7681</code>）或自有 HTTPS 反向代理，零中间跳延迟；公网明文 HTTP 在客户端强制拦截。',
-      en: '<b>Direct LAN / HTTPS Proxy:</b> Connect straight to a private LAN IP or your own HTTPS reverse proxy with zero extra hops; cleartext HTTP to public hosts is strictly blocked.'
+      zh: '<b>局域网 / 反代直连：</b>安装向导自动选定私网 IP、开启 <code>--allow-lan</code>（仅放行 RFC1918 私网 IPv4）与私网防火墙，并由 <code>iflyterm pair --direct</code> 输出扫码二维码，零中间跳延迟；公网明文 HTTP 在客户端强制拦截。',
+      en: '<b>Direct LAN / HTTPS Proxy:</b> The setup wizard detects your LAN IP, enables opt-in <code>--allow-lan</code> (RFC1918 IPv4 only) + private firewall rules, and prints a QR via <code>iflyterm pair --direct</code> with zero extra hops; public cleartext HTTP is strictly blocked.'
     }
   };
 
