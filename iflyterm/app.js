@@ -10,7 +10,7 @@
   const VERSION_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
   let currentLang = 'zh';
-  let latestVersion = 'v0.6.0';
+  let latestVersion = 'v0.7.0';
   let currentQrMirror = 'cf';
   let currentInstallOs = 'win';
   let currentDemo = 'chat';
@@ -33,7 +33,7 @@
       'common.copied': '已复制',
       'hero.badge': '{version} · Windows / macOS / Linux + Android 多主机随行',
       'hero.title': '把桌面终端与 AI 对话，装进口袋。<span>离开工位，思路不断线。</span>',
-      'hero.lede': '零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。零 Tailscale 强依赖，支持<b>零信任 E2EE 中转</b>、<b>局域网直连</b>与可选<b>内置 Tailscale</b>，多台电脑毫秒热切。',
+      'hero.lede': '零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。内置<b>官方零信任 E2EE 公网中转</b>（免自建服务器、免 Tailscale），亦支持<b>自建中转</b>、<b>局域网直连</b>与可选<b>内置 Tailscale</b>，多台电脑毫秒热切。',
       'cta.dlAndroid': 'Android 客户端 {version}（扫码 · CF 加速）',
       'cta.dlWinCf': 'Windows 服务端 {version}（CF 加速）',
       'cta.dlAllGh': '全部平台包 / SHA256（GitHub Releases）',
@@ -57,13 +57,13 @@
       'exp.c3Desc': '同时绑定多台 Windows、macOS、Linux 电脑，按主机严格隔离凭据与队列；精简首页顶栏呈现网络类型与信号状态，历史会话支持<b>右滑标记完成</b>并收拢到更多历史（不回填旧记录）。',
       'exp.c4Title': '顺滑 xterm.js 终端 + 任务脉冲监控',
       'exp.c4Desc': '优化移动端触控滑动与输入法弹起，对话与终端均配备<b>静止自动渐隐回底悬浮钮</b>；主会话与子 Agent/后台任务统一运行态并带脉冲监控面板，随时查 Context Token 与实时日志。',
-      'relay.badge': '零信任 E2EE 中转 · 无需 VPN',
-      'relay.title': '自建单文件 <code>iflyterm-relay</code>：公网无感穿透，中继节点零明文可见。',
-      'relay.desc': '中继服务只是不可信的哑管道——手机与电脑端到端直建 <b>TLS 1.3 双向 SPKI 指纹钉扎 mTLS</b>（禁用 Session Tickets），配对采用 128-bit 通道绑定一次性链接，手机扫码即连，可随时 <code>devices revoke</code> 毫秒级吊销；还内置私网/Tailscale 专属实时运维看板（<code>--admin-listen</code>）。',
-      'relay.cmdLabel': '电脑端一键开启 5 分钟配对窗口',
-      'relay.p1': '<b>零明文泄露：</b>公网中继仅转发密文帧，无法解密任何终端内容或文件',
-      'relay.p2': '<b>极低资源占用：</b>单文件静态 Go 二进制，systemd 硬限 <code>GOMEMLIMIT=96MiB</code>',
-      'relay.p3': '<b>私网统计看板：</b><code>--admin-listen</code> 仅允许回环/内网/Tailscale 查看在线节点与流量趋势',
+      'relay.badge': '官方零信任 E2EE 中转 · 免自建 / 无需 VPN',
+      'relay.title': '内置官方公网 E2EE 中转：一行命令跨网直连，中继节点零明文可见。',
+      'relay.desc': '无需自己买 VPS 或部署中继——首次运行按提示 GitHub 点 Star 或输入邀请码，即可免费领取个人通行证（免费绑定 <b>3 台主机</b>，每周后台静默自动续期，支持手机端随时解绑释放名额）。中继仅为不可信哑管道，手机与电脑直建 <b>TLS 1.3 双向 SPKI 指纹钉扎 mTLS</b>，也完整保留 <code>--relay-url</code> 自建单文件 <code>iflyterm-relay</code> 能力。',
+      'relay.cmdLabel': '电脑端一键开启官方公网 E2EE 配对（首次自动引导领证）',
+      'relay.p1': '<b>开箱即用 · 3 台免费名额：</b>GitHub 点 Star 或邀请码领取个人通行证，第 2/3 台电脑手机扫码免浏览器秒批，支持手机主动解绑',
+      'relay.p2': '<b>零明文泄露 · 双向钉扎：</b>公网中继仅转发密文帧，无法解密任何终端内容或文件，<code>devices revoke</code> 毫秒级吊销',
+      'relay.p3': '<b>完整保留自建与多节点目录：</b>支持 <code>--relay-url</code> 指向自建 <code>iflyterm-relay</code>，官方节点经离线双根签名校验',
       'tr.eyebrow': '三种连接模式',
       'tr.title': '公网、Tailscale、局域网，每台主机独立选用。',
       'tr.sub': '无需改变电脑网络环境：家里电脑走零信任公网中转，公司内网机器走内置 Tailscale，同一 Wi-Fi 下直接局域网直连。',
@@ -75,8 +75,8 @@
       'sec.sub': '把你的开发机暴露给手机不是小事——从密码学钉扎、文件下载防护到自升级强校验，每一层默认按 Fail-Closed 设计。',
       'sec.f1Title': '指纹钉扎与 MITM 变更告警',
       'sec.f1Desc': '配对时核对电脑 64 位 SPKI 公钥指纹并本地钉扎；若相同节点 ID 出现指纹变化立即弹出高危警告，阻断中间人冒充。',
-      'sec.f2Title': '三端零依赖一键托管',
-      'sec.f2Desc': 'Go 纯静态编译，覆盖 Win/macOS/Linux；附带 <code>install.ps1</code> 与 <code>install.sh</code>，自动注册 Windows 计划任务、macOS <code>launchd</code> 或 Linux <code>systemd --user</code>。',
+      'sec.f2Title': '一行命令全自动安装与交互引导',
+      'sec.f2Desc': 'Go 纯静态编译，覆盖 Win/macOS/Linux；一行命令通过 Cloudflare 加速下载并校验 SHA-256，交互选择中转 / Tailscale / 局域网直连，自动托管后台服务、放行私网防火墙并输出扫码二维码。',
       'sec.f3Title': '文件传输纵深防护',
       'sec.f3Desc': '下载接口拦截 <code>.ssh</code>、<code>.aws</code>、<code>.env</code>、密钥与符号链接逃逸，防 FIFO 阻塞与 TOCTOU；图片上传按魔数严控格式并自动定期清理。',
       'sec.f4Title': '全端三级加速自升级 + 强校验',
@@ -95,6 +95,7 @@
       'footer.copy': 'iFlyTerm · MIT License · © 2026 kegechen',
       'footer.android': 'Android 扫码下载',
       'footer.e2ee': 'E2EE 协议设计',
+      'footer.openRelay': '开放公网中转设计',
       'footer.multiHost': '跨平台多主机架构',
       'footer.rat': 'Remote Assist Tool',
       'footer.blog': '返回博客',
@@ -115,7 +116,7 @@
       'common.copied': 'Copied',
       'hero.badge': '{version} · Windows / macOS / Linux + Native Android Multi-Host',
       'hero.title': 'Carry your desktop terminal & AI chats.<span>Never lose momentum away from your desk.</span>',
-      'hero.lede': 'Zero-intrusion terminal mirroring for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>. No hard Tailscale dependency—connect via <b>Zero-Trust E2EE Relay</b>, <b>LAN Direct</b>, or optional <b>embedded Tailscale</b> with sub-50ms multi-host hot switching.',
+      'hero.lede': 'Zero-intrusion terminal mirroring for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>. Ships with a built-in <b>Official Zero-Trust E2EE Public Relay</b> (no VPS or Tailscale needed), plus <b>Self-Host Relay</b>, <b>LAN Direct</b>, and optional <b>embedded Tailscale</b> with sub-50ms multi-host hot switching.',
       'cta.dlAndroid': 'Android App {version} (QR · Cloudflare)',
       'cta.dlWinCf': 'Windows Server {version} (Cloudflare)',
       'cta.dlAllGh': 'All Platforms / SHA256 (GitHub Releases)',
@@ -139,13 +140,13 @@
       'exp.c3Desc': 'Bind multiple Windows, macOS, and Linux machines with strict per-host isolation; streamlined home top bar with transport/signal indicator and <b>right-swipe archive</b> to keep your history list tidy without backfilling older chats.',
       'exp.c4Title': 'Smooth xterm.js + Subagent Pulse Monitor',
       'exp.c4Desc': 'Overhauled mobile terminal scrolling and IME settling, auto-fading scroll-to-bottom FAB in Chat & Terminal, unified running state across subagents/background tasks, and live Context Token & log telemetry.',
-      'relay.badge': 'Zero-Trust E2EE Relay · No VPN',
-      'relay.title': 'Single-binary <code>iflyterm-relay</code>: public traversal with zero plaintext visibility.',
-      'relay.desc': 'The relay acts strictly as an untrusted dumb pipe—phone and PC establish end-to-end <b>TLS 1.3 mutual SPKI-pinned Ed25519 mTLS</b> (Session Tickets disabled) over yamux, paired once via 128-bit channel-bound QR and revocable in milliseconds, plus a private-only <code>--admin-listen</code> dashboard.',
-      'relay.cmdLabel': 'Open a 5-minute one-time E2EE pairing window',
-      'relay.p1': '<b>Zero Plaintext Exposure:</b> Public relay forwards only ciphertext frames and cannot inspect payloads',
-      'relay.p2': '<b>Tiny Footprint:</b> Single static Go binary hardened with <code>GOMEMLIMIT=96MiB</code>',
-      'relay.p3': '<b>Private Admin Dashboard:</b> <code>--admin-listen</code> restricted to loopback/RFC1918/Tailscale for live telemetry',
+      'relay.badge': 'Official Zero-Trust E2EE Relay · No VPS/VPN',
+      'relay.title': 'Built-in public E2EE relay: one command across any network, zero plaintext visibility.',
+      'relay.desc': 'No VPS required—star the repo on GitHub or enter an invite code on first run to claim your personal Ed25519 passport (<b>3 hosts free</b>, weekly silent auto-renewal, one-tap mobile host unbind). The relay stays an untrusted dumb pipe while phone and PC negotiate <b>TLS 1.3 mutual SPKI-pinned mTLS</b>, and <code>--relay-url</code> self-hosting remains fully supported.',
+      'relay.cmdLabel': 'Start official public E2EE pairing (auto-prompts first-time login)',
+      'relay.p1': '<b>Zero-Config · 3 Free Hosts:</b> Claim via GitHub Star or invite code; approve 2nd/3rd PCs by scanning in-app QR and unbind old hosts anytime from mobile',
+      'relay.p2': '<b>Zero Plaintext Exposure:</b> Public relay forwards only ciphertext frames and cannot inspect payloads; revoke phones in milliseconds via <code>devices revoke</code>',
+      'relay.p3': '<b>Self-Hosting &amp; Dual-Root Directory:</b> Point <code>--relay-url</code> to your own <code>iflyterm-relay</code> anytime; official nodes are verified against offline dual roots',
       'tr.eyebrow': 'Three Transport Modes',
       'tr.title': 'Public Relay, Embedded Tailscale, or LAN—chosen per host.',
       'tr.sub': 'Match every machine to its network: zero-trust relay for home workstations, embedded tsnet for private tailnets, or direct LAN on local Wi-Fi.',
@@ -157,8 +158,8 @@
       'sec.sub': 'From cryptographic fingerprint pinning to file-transfer sandboxing and verified self-updates, every boundary is hardened by default.',
       'sec.f1Title': 'SPKI Pinning & MITM Change Alerts',
       'sec.f1Desc': 'Verify and pin the host 64-hex Ed25519 SPKI fingerprint on pairing; any unexpected fingerprint change on the same node triggers a high-severity warning.',
-      'sec.f2Title': 'Zero-CGO Cross-Platform Daemons',
-      'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux with one-click <code>install.ps1</code> / <code>install.sh</code> for Scheduled Tasks, <code>launchd</code>, and <code>systemd --user</code>.',
+      'sec.f2Title': 'One-Line Auto Installer & Setup Wizard',
+      'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux: one command downloads via Cloudflare with SHA-256 verification, registers background daemons & private-only firewall rules, and prints a pairing QR for Relay, Tailscale, or LAN Direct.',
       'sec.f3Title': 'Hardened File & Image Transfers',
       'sec.f3Desc': 'Downloads block <code>.ssh</code>, <code>.aws</code>, <code>.env</code>, symlink escapes, FIFOs, and TOCTOU; image uploads enforce raster magic bytes and automatic retention pruning.',
       'sec.f4Title': 'Verified Full-Stack Self-Updates',
@@ -177,6 +178,7 @@
       'footer.copy': 'iFlyTerm · MIT License · © 2026 kegechen',
       'footer.android': 'Android APK (QR)',
       'footer.e2ee': 'E2EE Design Spec',
+      'footer.openRelay': 'Public Relay Spec',
       'footer.multiHost': 'Cross-Platform Spec',
       'footer.rat': 'Remote Assist Tool',
       'footer.blog': 'Back to Blog',
@@ -263,9 +265,9 @@
 
   // --- Install Command Capsule ---
   const INSTALL_CMDS = {
-    win: '.\\scripts\\install.ps1 && iflyterm pair --relay --wait',
-    unix: './scripts/install.sh && iflyterm pair --relay --wait',
-    relay: 'sudo bash server/deploy/relay/install-relay.sh --public-host relay.example.com --admin-listen 127.0.0.1:18446'
+    win: 'irm https://gh.ifly.qzz.io/iflyterm/main/server/scripts/get.ps1 | iex',
+    unix: 'curl -fsSL https://gh.ifly.qzz.io/iflyterm/main/server/scripts/install.sh | bash',
+    relay: 'sudo bash server/deploy/relay/install-relay.sh --public-host relay.example.com --tls-cert /etc/iflyterm-relay/certs/fullchain.pem --tls-key /etc/iflyterm-relay/certs/privkey.pem --admin-listen 127.0.0.1:18446'
   };
 
   const copyTimers = new WeakMap();
@@ -449,13 +451,13 @@
       midOpacity: '1',
       directOpacity: '1',
       midKicker: 'RELAY · WSS :443 / :18445',
-      midTitle: 'iflyterm-relay (Zero-Trust)',
-      midSub: 'Stateless Dumb Pipe · Stealth 404',
+      midTitle: 'Official / Self-Host Relay',
+      midSub: 'Ed25519 Passport · Stealth 404',
       midLabel: 'WSS Ciphertext Relay · Zero Plaintext Access',
       directLabel: 'Inner E2EE: TLS 1.3 mTLS + yamux',
       leftSub: 'HostStore · Ed25519 Pinning',
-      zh: '<b>推荐公网模式（无需 VPN）：</b>手机与电脑均主动出站连接自建 <code>iflyterm-relay</code>，在不可信中继之上直接协商 <b>TLS 1.3 双向 Ed25519 SPKI 指纹钉扎 mTLS</b> + yamux 多路复用，中继节点零明文可见。',
-      en: '<b>Recommended over Public Internet (No VPN):</b> Both phone and PC dial out to <code>iflyterm-relay</code> and negotiate end-to-end <b>TLS 1.3 mutual Ed25519 SPKI-pinned mTLS</b> over yamux—the relay never sees plaintext.'
+      zh: '<b>推荐公网模式（免自建 / 无需 VPN）：</b>内置官方零信任公网中转（GitHub 点 Star 或邀请码免费绑定 3 台主机，每周静默续期），也完整支持自建 <code>iflyterm-relay</code>；双方在不可信中继之上直接协商 <b>TLS 1.3 双向 Ed25519 SPKI 指纹钉扎 mTLS</b> + yamux，中继节点零明文可见。',
+      en: '<b>Recommended over Public Internet (No VPS/VPN):</b> Uses the built-in official zero-trust relay (3 hosts free via GitHub Star or invite code, weekly silent auto-renew) or your own <code>iflyterm-relay</code>—phone and PC negotiate end-to-end <b>TLS 1.3 mutual Ed25519 SPKI-pinned mTLS</b> over yamux with zero plaintext visibility.'
     },
     tsnet: {
       status: 'Embedded tsnet · <50ms Hot Swap',
@@ -467,8 +469,8 @@
       midLabel: 'Signaling & DERP Fallback When Needed',
       directLabel: 'Embedded libtsnetbridge.so · WireGuard Direct',
       leftSub: 'tsnet.Server Reused Across Hosts',
-      zh: '<b>内置 Tailscale 引擎（无需系统 VPN）：</b>通过 16KB 页对齐的 <code>libtsnetbridge.so</code> 把 Tailscale 嵌入 App 内部，多台 Tailscale 主机间复用健康态 <code>tsnet.Server</code> 实现 <b>&lt;50ms 热切换</b>。',
-      en: '<b>Embedded Tailscale (No System VPN App):</b> Runs <code>tsnet</code> inside Android via 16KB-aligned <code>libtsnetbridge.so</code> and reuses the healthy <code>tsnet.Server</code> across hosts for <b>&lt;50ms hot switching</b>.'
+      zh: '<b>内置 Tailscale 引擎（无需系统 VPN）：</b>安装向导自动检测 Tailscale 并输出 <code>iflyterm pair</code> 终端扫码二维码；手机端通过 16KB 页对齐的 <code>libtsnetbridge.so</code> 内置 Tailscale，多主机复用健康态 <code>tsnet.Server</code> 实现 <b>&lt;50ms 热切换</b>。',
+      en: '<b>Embedded Tailscale (No System VPN App):</b> The setup wizard auto-detects Tailscale and prints a terminal QR via <code>iflyterm pair</code>; Android runs <code>tsnet</code> inside 16KB-aligned <code>libtsnetbridge.so</code> for <b>&lt;50ms multi-host hot switching</b>.'
     },
     direct: {
       status: 'Direct LAN / HTTPS Proxy',
@@ -480,8 +482,8 @@
       midLabel: 'Bypassed in Direct Mode',
       directLabel: 'Direct LAN (192.168.x.x) or Self-Hosted HTTPS',
       leftSub: 'Cleartext Public HTTP Blocked',
-      zh: '<b>局域网 / 反代直连：</b>同一 Wi-Fi 下直连私网地址（如 <code>http://192.168.x.x:7681</code>）或自有 HTTPS 反向代理，零中间跳延迟；公网明文 HTTP 在客户端强制拦截。',
-      en: '<b>Direct LAN / HTTPS Proxy:</b> Connect straight to a private LAN IP or your own HTTPS reverse proxy with zero extra hops; cleartext HTTP to public hosts is strictly blocked.'
+      zh: '<b>局域网 / 反代直连：</b>安装向导自动选定私网 IP、开启 <code>--allow-lan</code>（仅放行 RFC1918 私网 IPv4）与私网防火墙，并由 <code>iflyterm pair --direct</code> 输出扫码二维码，零中间跳延迟；公网明文 HTTP 在客户端强制拦截。',
+      en: '<b>Direct LAN / HTTPS Proxy:</b> The setup wizard detects your LAN IP, enables opt-in <code>--allow-lan</code> (RFC1918 IPv4 only) + private firewall rules, and prints a QR via <code>iflyterm pair --direct</code> with zero extra hops; public cleartext HTTP is strictly blocked.'
     }
   };
 
