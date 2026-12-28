@@ -10,7 +10,7 @@
   const VERSION_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
   let currentLang = 'zh';
-  let latestVersion = 'v0.5.0';
+  let latestVersion = 'v0.6.0';
   let currentQrMirror = 'cf';
   let currentInstallOs = 'win';
   let currentDemo = 'chat';
@@ -33,7 +33,7 @@
       'common.copied': '已复制',
       'hero.badge': '{version} · Windows / macOS / Linux + Android 多主机随行',
       'hero.title': '把桌面终端与 AI 对话，装进口袋。<span>离开工位，思路不断线。</span>',
-      'hero.lede': '零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。无需公网 IP，支持<b>零信任 E2EE 中转</b>、<b>内置 Tailscale</b> 与<b>局域网直连</b>，多台电脑毫秒热切。',
+      'hero.lede': '零入侵镜像本机终端，手机端原生接力 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code> 与 <code>pi</code> 对话。零 Tailscale 强依赖，支持<b>零信任 E2EE 中转</b>、<b>局域网直连</b>与可选<b>内置 Tailscale</b>，多台电脑毫秒热切。',
       'cta.dlAndroid': 'Android 客户端 {version}（扫码 · CF 加速）',
       'cta.dlWinCf': 'Windows 服务端 {version}（CF 加速）',
       'cta.dlAllGh': '全部平台包 / SHA256（GitHub Releases）',
@@ -49,14 +49,14 @@
       'exp.eyebrow': '原生移动体验',
       'exp.title': '不只是把终端缩小，而是为手机重做交互。',
       'exp.sub': '桌面端保持你的原有工作流不动，手机端自动将 AI CLI 输出解析为可读、可点、可复制、可发图的原生体验。',
-      'exp.c1Title': '多 CLI 对话流 + 横滑/卡片表格',
-      'exp.c1Desc': '原生支持 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code>、<code>pi</code>：思考过程可折叠、连续工具调用自动归并计数、代码块独立复制；宽表格支持<b>横向滚动、一键切卡片视图与全屏浏览</b>，6 列也不再挤成竖排。',
-      'exp.c2Title': '截图直传 Agent + 后台下载管理',
-      'exp.c2Desc': '手机一次选最多 4 张截图/照片，自动 EXIF 校正并加密上传到当前主机喂给 AI 分析，气泡内直接渲染缩略图；电脑文件与应用更新统一接入<b>后台下载管理</b>，支持 Range 断点续传与通知栏进度。',
-      'exp.c3Title': '跨平台多主机管理与无缝热切',
-      'exp.c3Desc': '同时绑定多台 Windows、macOS、Linux 电脑，首页顶部胶囊一键切换：自动按主机隔离 <code>0600</code> 凭据、WebSocket、下载队列、WebView 存储与系统通知，内置 <code>tsnet</code> 复用实现毫秒级热切。',
-      'exp.c4Title': '内置 xterm.js 终端 + 状态通知',
-      'exp.c4Desc': '随时从对话一键切入原始交互终端，配备 <code>Ctrl+C</code> / <code>Esc</code> / <code>Alt+M</code> / 方向键快捷条；支持待发送队列、中途引导插话，以及<b>完成 / 需审核 / 出错</b>本地推送提醒与 Context Token 监控。',
+      'exp.c1Title': '多 CLI 对话流 · / 补全 · @ 短码引用',
+      'exp.c1Desc': '原生支持 <code>agy</code>、<code>Claude Code</code>、<code>Codex</code>、<code>pi</code>：实时 <code>/</code> 斜杠与参数补全、4 位短码 <code>#xxxx</code> 跨会话 <code>@</code> 补全、<b>电脑端持久化草稿同步</b>，以及横滑/卡片/全屏宽表格。',
+      'exp.c2Title': '直点预览 · 断点下载 · 独立语音提醒',
+      'exp.c2Desc': '图片与代码/Markdown <b>单击直开应用内预览</b>并支持顶栏一键下载；支持 HTTP Range 断点续传与时间戳卡片，内置 <b>OpenPeon 按需语音包</b>（无需电脑 Hook），完成/需审核/下载完成即时播报。',
+      'exp.c3Title': '跨平台多主机热切 + 右滑历史归档',
+      'exp.c3Desc': '同时绑定多台 Windows、macOS、Linux 电脑，按主机严格隔离凭据与队列；精简首页顶栏呈现网络类型与信号状态，历史会话支持<b>右滑标记完成</b>并收拢到更多历史（不回填旧记录）。',
+      'exp.c4Title': '顺滑 xterm.js 终端 + 任务脉冲监控',
+      'exp.c4Desc': '优化移动端触控滑动与输入法弹起，对话与终端均配备<b>静止自动渐隐回底悬浮钮</b>；主会话与子 Agent/后台任务统一运行态并带脉冲监控面板，随时查 Context Token 与实时日志。',
       'relay.badge': '零信任 E2EE 中转 · 无需 VPN',
       'relay.title': '自建单文件 <code>iflyterm-relay</code>：公网无感穿透，中继节点零明文可见。',
       'relay.desc': '中继服务只是不可信的哑管道——手机与电脑端到端直建 <b>TLS 1.3 双向 SPKI 指纹钉扎 mTLS</b>（禁用 Session Tickets），配对采用 128-bit 通道绑定一次性链接，手机扫码即连，可随时 <code>devices revoke</code> 毫秒级吊销；还内置私网/Tailscale 专属实时运维看板（<code>--admin-listen</code>）。',
@@ -80,7 +80,7 @@
       'sec.f3Title': '文件传输纵深防护',
       'sec.f3Desc': '下载接口拦截 <code>.ssh</code>、<code>.aws</code>、<code>.env</code>、密钥与符号链接逃逸，防 FIFO 阻塞与 TOCTOU；图片上传按魔数严控格式并自动定期清理。',
       'sec.f4Title': '全端三级加速自升级 + 强校验',
-      'sec.f4Desc': '手机与电脑服务端均支持 Cloudflare 优先加速与自动降级；服务端支持后台静默下载、下次启动自动切换及 <code>iflyterm upgrade</code>，全程权威 SHA-256 强校验。',
+      'sec.f4Desc': '手机与电脑服务端均支持 Cloudflare 优先加速与自动降级；电脑服务端强制验证 <b>Ed25519 签名（<code>.sig</code>）</b>与 SHA-256 并支持下次启动自动切换，Android 端校验 SHA-256 与官方 APK 签名。',
       'sec.f5Title': '克制统一的深浅主题卡片',
       'sec.f5Desc': '浅色/深色/跟随系统一键切换，全应用零原生割裂弹窗，统一底部卡片交互；公网短时抖动原地静默重连不打扰。',
       'sec.f6Title': '全开源与自动化正式构建',
@@ -115,7 +115,7 @@
       'common.copied': 'Copied',
       'hero.badge': '{version} · Windows / macOS / Linux + Native Android Multi-Host',
       'hero.title': 'Carry your desktop terminal & AI chats.<span>Never lose momentum away from your desk.</span>',
-      'hero.lede': 'Zero-intrusion terminal mirroring for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>. Connect over <b>Zero-Trust E2EE Relay</b>, <b>embedded Tailscale</b>, or <b>LAN Direct</b> with sub-50ms multi-host hot switching.',
+      'hero.lede': 'Zero-intrusion terminal mirroring for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>. No hard Tailscale dependency—connect via <b>Zero-Trust E2EE Relay</b>, <b>LAN Direct</b>, or optional <b>embedded Tailscale</b> with sub-50ms multi-host hot switching.',
       'cta.dlAndroid': 'Android App {version} (QR · Cloudflare)',
       'cta.dlWinCf': 'Windows Server {version} (Cloudflare)',
       'cta.dlAllGh': 'All Platforms / SHA256 (GitHub Releases)',
@@ -131,14 +131,14 @@
       'exp.eyebrow': 'Mobile-First Experience',
       'exp.title': 'Not a tiny shrunken terminal—rebuilt for your phone.',
       'exp.sub': 'Keep your desktop workflow untouched while iFlyTerm turns AI CLI sessions into readable, tappable, image-ready native conversations.',
-      'exp.c1Title': 'Multi-CLI Chat + Scrollable/Card Tables',
-      'exp.c1Desc': 'Native support for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>: collapsible thinking blocks, folded tool-call counters, per-block copyable code cards, and <b>horizontal-scroll / card-mode / fullscreen Markdown tables</b>.',
-      'exp.c2Title': 'Screenshot Upload + Background Download Manager',
-      'exp.c2Desc': 'Send up to 4 screenshots or photos per message with automatic EXIF rotation and bubble thumbnails; host file downloads and app self-updates run non-blocking in the <b>Download Manager</b> with HTTP Range resume.',
-      'exp.c3Title': 'Cross-Platform Multi-Host Hot Switching',
-      'exp.c3Desc': 'Bind multiple Windows, macOS, and Linux machines and switch from the header pill in milliseconds—with strict per-host isolation for <code>0600</code> tokens, WebSockets, WebView cookies, downloads, and notifications.',
-      'exp.c4Title': 'Embedded xterm.js + Live State Alerts',
-      'exp.c4Desc': 'Drop into the live interactive PTY anytime with mobile shortcut keys (<code>Ctrl+C</code>, <code>Esc</code>, <code>Alt+M</code>, arrows), queued/steer prompts, Context Token telemetry, and local Done / Review / Error notifications.',
+      'exp.c1Title': 'Multi-CLI Chat · / Completion · @ Short Codes',
+      'exp.c1Desc': 'Native support for <code>agy</code>, <code>Claude Code</code>, <code>Codex</code>, and <code>pi</code>: real-time <code>/</code> slash & arg completion, 4-char <code>#xxxx</code> cross-session <code>@</code> mentions, <b>PC-persisted per-session drafts</b>, and scrollable/card/fullscreen tables.',
+      'exp.c2Title': 'One-Tap Preview · Resumable Downloads · Voice Alerts',
+      'exp.c2Desc': 'Tap images, code, or Markdown once to preview in-app with one-tap top-bar download; HTTP Range resume & file cards, plus on-demand <b>OpenPeon standalone voice packs</b> (no PC hook needed) for Done / Review / Download cues.',
+      'exp.c3Title': 'Multi-Host Hot Swap + Swipe History Archiving',
+      'exp.c3Desc': 'Bind multiple Windows, macOS, and Linux machines with strict per-host isolation; streamlined home top bar with transport/signal indicator and <b>right-swipe archive</b> to keep your history list tidy without backfilling older chats.',
+      'exp.c4Title': 'Smooth xterm.js + Subagent Pulse Monitor',
+      'exp.c4Desc': 'Overhauled mobile terminal scrolling and IME settling, auto-fading scroll-to-bottom FAB in Chat & Terminal, unified running state across subagents/background tasks, and live Context Token & log telemetry.',
       'relay.badge': 'Zero-Trust E2EE Relay · No VPN',
       'relay.title': 'Single-binary <code>iflyterm-relay</code>: public traversal with zero plaintext visibility.',
       'relay.desc': 'The relay acts strictly as an untrusted dumb pipe—phone and PC establish end-to-end <b>TLS 1.3 mutual SPKI-pinned Ed25519 mTLS</b> (Session Tickets disabled) over yamux, paired once via 128-bit channel-bound QR and revocable in milliseconds, plus a private-only <code>--admin-listen</code> dashboard.',
@@ -161,8 +161,8 @@
       'sec.f2Desc': 'Static Go binaries for Windows, macOS, and Linux with one-click <code>install.ps1</code> / <code>install.sh</code> for Scheduled Tasks, <code>launchd</code>, and <code>systemd --user</code>.',
       'sec.f3Title': 'Hardened File & Image Transfers',
       'sec.f3Desc': 'Downloads block <code>.ssh</code>, <code>.aws</code>, <code>.env</code>, symlink escapes, FIFOs, and TOCTOU; image uploads enforce raster magic bytes and automatic retention pruning.',
-      'sec.f4Title': 'Full-Stack Verified Self-Updates',
-      'sec.f4Desc': 'Both Android and desktop servers use Cloudflare-first 3-tier mirrors with Fail-Closed SHA-256 verification; desktop daemons stage updates silently and switch automatically on next startup or via <code>iflyterm upgrade</code>.',
+      'sec.f4Title': 'Verified Full-Stack Self-Updates',
+      'sec.f4Desc': 'Both Android and desktop servers use Cloudflare-first 3-tier mirrors: desktop daemons enforce Fail-Closed <b>Ed25519 (<code>.sig</code>)</b> + SHA-256 verification and stage updates silently, while Android verifies SHA-256 and official APK signing.',
       'sec.f5Title': 'Unified DayNight Sheet UI',
       'sec.f5Desc': 'System, Light, and Dark themes with zero jarring native AlertDialogs; brief network blips reconnect quietly in place without intrusive popups.',
       'sec.f6Title': '100% Open Source & Signed CI',
@@ -363,7 +363,7 @@
         rightHost: '3 Hosts · Isolated',
         steps: [
           { side: 'left', delay: 200, html: `<span class="t-muted">${m.prompt}</span> <span class="t-strong">iflyterm list</span>` },
-          { side: 'left', delay: 650, html: `<div class="t-box"><span class="t-strong">[1]</span> claude — feature/v0.5.0 <span class="t-green">● running</span><br><span class="t-strong">[2]</span> pwsh — winbuild release <span class="t-muted">○ idle</span></div>` },
+          { side: 'left', delay: 650, html: `<div class="t-box"><span class="t-strong">[1]</span> claude — feature/v0.6.0 <span class="t-green">● running</span><br><span class="t-strong">[2]</span> pwsh — winbuild release <span class="t-muted">○ idle</span></div>` },
           { side: 'right', delay: 1050, html: `<div class="m-host-row active"><div><b>Win-Work</b><div class="m-host-meta">Windows · E2EE Relay · Ed25519 ✓</div></div><span class="t-green">●</span></div>` },
           { side: 'right', delay: 1550, html: `<div class="m-host-row"><div><b>MacBook-M3</b><div class="m-host-meta">macOS · tsnet 100.x · &lt;50ms swap</div></div><span class="t-muted">${zh ? '切入' : 'Switch'}</span></div>` },
           { side: 'right', delay: 2050, html: `<div class="m-host-row"><div><b>Linux-Arm64</b><div class="m-host-meta">Linux · LAN Direct · bash</div></div><span class="t-muted">${zh ? '切入' : 'Switch'}</span></div>` },
@@ -379,7 +379,7 @@
         { side: 'left', delay: 750, html: `<span class="t-green">ok</span>  iflyterm/server    4.82s<br><span class="t-green">ok</span>  iflyterm-relay     1.94s<br><span class="t-green">ok</span>  internal/relayproto 0.71s` },
         { side: 'right', delay: 1150, html: `<div class="m-xterm">$ go test -race ./...<br><span style="color:#3fb950">PASS</span> all 3 packages · 0 data races<br>$ iflyterm pair --relay --wait<br><span style="color:#58a6ff">E2EE fingerprint: 2e88fe82…a15a</span></div>` },
         { side: 'right', delay: 1750, html: `<div class="m-keybar"><span class="m-key">Ctrl+C</span><span class="m-key">Esc</span><span class="m-key">Alt+M</span><span class="m-key">Tab</span><span class="m-key">↑</span><span class="m-key">↓</span></div>` },
-        { side: 'right', delay: 2250, html: `<div class="m-tool"><span>⬇ <b>iFlyTerm-v0.5.0.apk</b> · 100% SHA-256 ✓</span><span class="t-accent">${zh ? '安装' : 'Install'}</span></div>` }
+        { side: 'right', delay: 2250, html: `<div class="m-tool"><span>⬇ <b>iFlyTerm-v0.6.0.apk</b> · Signed APK + SHA-256 ✓</span><span class="t-accent">${zh ? '安装' : 'Install'}</span></div>` }
       ]
     };
   }
