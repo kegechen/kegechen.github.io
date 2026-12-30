@@ -872,10 +872,12 @@ nav.scrolled { border-bottom-color: var(--line); }
   height: 24px;
   border-radius: 7px;
   padding: 0;
+  line-height: 0;
   display: inline-grid;
   place-items: center;
   cursor: pointer;
   flex: none;
+  flex-shrink: 0;
   transition: background 0.14s ease, color 0.14s ease;
 }
 
@@ -885,6 +887,8 @@ nav.scrolled { border-bottom-color: var(--line); }
 }
 
 .mock-ico-btn svg {
+  display: block;
+  flex-shrink: 0;
   width: 13.5px;
   height: 13.5px;
 }
@@ -2663,8 +2667,19 @@ body.modal-open { overflow: hidden; }
   .quick-note-bar { padding: 14px 15px; border-radius: 15px; }
   .arch-caption { padding: 16px 18px; font-size: 14px; }
   .term-pane, .web-pane, .phone-pane { padding: 14px 12px 18px; }
+  .stage-try-bar { padding: 8px 12px; gap: 7px; }
+  .stage-try-label { font-size: 11.4px; }
+  .try-chip { font-size: 11.2px; padding: 3.5px 9px; }
   .web-mock-body { grid-template-columns: minmax(0, 1fr); }
-  .web-mock-sidebar { border-right: none; border-bottom: 1px solid var(--line); flex-direction: row; overflow-x: auto; }
+  .web-mock-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .web-mock-sidebar::-webkit-scrollbar { display: none; }
+  .web-mock-sidebar .ws-card { flex: 0 0 auto; min-width: 122px; }
   .term-lines { min-height: 168px; }
   .stage-bar-left, .stage-bar-right { max-width: 100%; flex-wrap: wrap; }
   .install-bar { flex-wrap: wrap; }
@@ -2704,6 +2719,19 @@ body.modal-open { overflow: hidden; }
   .band-hero h1 { font-size: 29px; }
   .stage-bar { padding: 10px 12px; gap: 8px; }
   .seg-btn { font-size: 11.5px; padding: 4px 9px; }
+  .web-mock-topbar { padding: 6px 8px; gap: 4px; }
+  .web-session-name { display: none; }
+  .mock-ico-btn { width: 22px; height: 22px; }
+  .mock-ico-btn svg { width: 12.5px; height: 12.5px; }
+  .mock-ico-xs { width: 20px; height: 20px; }
+  .mock-ico-xs svg { width: 11.5px; height: 11.5px; }
+  .term-input-bar { padding: 4px 5px 4px 8px; gap: 5px; }
+  .term-run-btn { padding: 4px 7px; font-size: 11px; white-space: nowrap; }
+  .mock-composer { padding: 5px 6px; gap: 3px; }
+  .mock-composer-input { font-size: 11px; padding: 4px 8px; }
+  .m-msg-footer .m-msg-ico span { display: none; }
+  .demo-tool-head { padding: 5px 7px; gap: 4px; }
+  .demo-tool-dur { display: none; }
   .arch-svg { min-width: 660px; }
   .qr-modal { padding: 12px; }
   .qr-sheet { padding: 18px 16px; border-radius: 22px; }
